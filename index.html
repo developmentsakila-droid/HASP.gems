@@ -28,14 +28,14 @@
         .dark .glass-card { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); }
         .gem-card { transition: all 0.25s ease-in-out; }
         .gem-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); }
-        .btn-gem-primary {
+       .btn-gem-primary {
             background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
             transition: all 0.2s ease-in-out;
         }
         .btn-gem-primary:hover {
             background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
             box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
-        }
+        } 
     </style>
 </head>
 <body class="bg-gradient-to-br from-slate-50 via-slate-100 to-emerald-50/40 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
@@ -81,9 +81,7 @@
             <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
                 <i class="fa-solid fa-right-to-bracket"></i> Log In
             </button>
-            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
-                Seller demo: <span class="font-mono font-bold text-emerald-500">admin / admin123</span> • Or create a customer account.
-            </p>
+           
         </form>
 
         <!-- Register Form -->
@@ -172,7 +170,7 @@
     <!-- ================= MARKETPLACE VIEW ================= -->
     <div id="marketplaceView" class="space-y-6">
         <!-- Hero Banner -->
-        <div class="grid grid-cols-2 md:grid-cols-2 bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-emerald-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
@@ -183,7 +181,7 @@
                     <div class="text-xl font-black" id="statTotalGems">0</div>
                     <div class="text-[10px] font-bold uppercase text-emerald-200">Listed Gems</div>
                 </div>
-                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center cursor-pointer hover:bg-white/15 transition" onclick="switchView('orders')">
+                <div id="od" class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center cursor-pointer hover:bg-white/15 transition" onclick="switchView('orders')">
                     <div class="text-xl font-black" id="statTotalOrders">0</div>
                     <div class="text-[10px] font-bold uppercase text-emerald-200">Orders</div>
                 </div>
@@ -227,7 +225,7 @@
                 <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Orders & Status Tracker</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dashboard overview, status filtering, and live order fulfillment form.</p>
             </div>
-            <button onclick="switchView('marketplace')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold flex items-center gap-2 shrink-0">
+            <button onclick="switchView('marketplace')" class="px-4 py-2.5 rounded-xl bg-rose-100 dark:bg-rose-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold flex items-center gap-2 shrink-0">
                 <i class="fa-solid fa-arrow-left"></i> Back to Marketplace
             </button>
         </div>
@@ -265,12 +263,75 @@
                     <option value="Delivered">Delivered</option>
                     <option value="Cancelled">Cancelled</option>
                 </select>
-                <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
+                <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 bg-emerald-600 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
                     <i class="fa-solid fa-rotate"></i> Refresh Orders
                 </button>
             </form>
 
             <div id="ordersListContainer" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- ================= SEPARATE ORDER DETAILS VIEW ================= -->
+    <section id="orderDetailsView" class="hidden space-y-6">
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500">Order Record</span>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-3 flex-wrap">
+                    <span id="detailOrderId" class="font-mono">ORD-000</span>
+                    <span id="detailStatusBadge" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border">Pending</span>
+                </h2>
+                <p id="detailMetaLine" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                
+                <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-extrabold flex items-center gap-2">
+    <i class="fa-solid fa-print"></i> Print
+</button>
+                <button onclick="switchView('orders')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Orders
+                </button>
+                
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Order Summary & Fulfillment Form -->
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-lg space-y-4">
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">Summary & Status</h3>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
+                        <span class="text-slate-500">Customer</span>
+                        <span id="detailCustomer" class="font-bold text-slate-900 dark:text-white"></span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
+                        <span class="text-slate-500">Date Placed</span>
+                        <span id="detailDate" class="font-mono font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
+                        <span class="text-slate-500">Total Carats</span>
+                        <span id="detailCarats" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span class="text-slate-500 font-bold">Order Total</span>
+                        <span id="detailTotal" class="font-mono font-black text-lg text-emerald-500"></span>
+                    </div>
+                </div>
+
+                <form onsubmit="handleDetailStatusSubmit(event)" class="pt-2 space-y-2.5">
+                    <label class="block text-[10px] font-extrabold uppercase text-slate-400">Update Order Status</label>
+                    <select id="detailStatusSelect" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none"></select>
+                    <button type="submit" class="w-full py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs shadow-md">
+                        Save Status
+                    </button>
+                </form>
+            </div>
+
+            <!-- Itemized Gems -->
+            <div class="lg:col-span-2 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-lg space-y-4">
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">Gemstones in Order</h3>
+                <div id="detailItemsContainer" class="space-y-3"></div>
+            </div>
         </div>
     </section>
 
@@ -394,34 +455,18 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
-
+    
     <div id="cartItemsContainer" class="grow overflow-y-auto p-5 space-y-3"></div>
-
+    
     <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 space-y-3">
-        <div>
-            <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Order Status</label>
-            <select id="cartOrderStatus" class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
-                <option value="Pending">Pending</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="Processing">Processing</option>
-                <option value="Shipped">Shipped</option>
-                <option value="Delivered">Delivered</option>
-            </select>
-        </div>
-
         <div class="flex items-center justify-between text-sm font-bold">
             <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
             <span id="cartSubtotal" class="text-xl font-black text-emerald-600 dark:text-emerald-400 font-mono">$0.00</span>
         </div>
-
-        <div class="grid grid-cols-1 gap-2">
-            <button onclick="checkoutCart('Pending')" id="checkoutBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 disabled:opacity-50" disabled>
-                <i class="fa-solid fa-shield-halved"></i> Place Order
-            </button>
-            <button onclick="checkoutCartWithSelectedStatus()" id="checkoutStatusBtn" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-2xl text-xs shadow-md flex items-center justify-center gap-2 disabled:opacity-50" disabled>
-                <i class="fa-solid fa-list-check"></i> Place Order with Status
-            </button>
-        </div>
+        
+        <button onclick="checkoutCart('Pending')" id="checkoutBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 disabled:opacity-50" disabled>
+            <i class="fa-solid fa-shield-halved"></i> Place Order
+        </button>
     </div>
 </aside>
 
@@ -469,6 +514,7 @@
     let activeCategory = "ALL";
     let currentUser = null;
     let pendingDeleteGemId = null;
+    let activeOrderDetailId = null;
 
     const DEFAULT_GEMS = [
         {
@@ -544,22 +590,37 @@
     // ================= VIEW NAVIGATION =================
     function switchView(view) {
         const isOrders = view === 'orders';
-        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders);
+        const isDetails = view === 'order-details';
+
+        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders || isDetails);
         document.getElementById('ordersView').classList.toggle('hidden', !isOrders);
+        document.getElementById('orderDetailsView').classList.toggle('hidden', !isDetails);
 
         const marketBtn = document.getElementById('navMarketBtn');
         const ordersBtn = document.getElementById('navOrdersBtn');
+        const activeClass = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
+        const idleClass = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
+
+        if (isOrders || isDetails) {
+            ordersBtn.className = activeClass;
+            marketBtn.className = idleClass;
+        } else {
+            marketBtn.className = activeClass;
+            ordersBtn.className = idleClass;
+        }
 
         if (isOrders) {
-            ordersBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
-            marketBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
             renderOrdersDashboard();
             renderOrders();
-        } else {
-            marketBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
-            ordersBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
+        } else if (isDetails && activeOrderDetailId) {
+            renderOrderDetails(activeOrderDetailId);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openOrderDetails(orderId) {
+        activeOrderDetailId = String(orderId);
+        switchView('order-details');
     }
 
     // ================= SERVER SYNC =================
@@ -587,6 +648,9 @@
             renderGems();
             renderOrdersDashboard();
             renderOrders();
+            if (activeOrderDetailId && !document.getElementById('orderDetailsView').classList.contains('hidden')) {
+                renderOrderDetails(activeOrderDetailId);
+            }
             updateStats();
             showToast('Synced with Google Sheets!');
         } catch (err) {
@@ -710,8 +774,8 @@
         const addBtn = document.getElementById('addPostHeaderBtn');
         const oBtn = document.getElementById('navOrdersBtn');
         const mpBtn = document.getElementById('navMarketBtn');
-        
-        
+        const odBtn = document.getElementById('od');
+
         if (user.role === 'admin') {
             addBtn.classList.remove('hidden');
             addBtn.classList.add('flex');
@@ -719,7 +783,9 @@
             oBtn.classList.add('flex');
             mpBtn.classList.remove('hidden');
             mpBtn.classList.add('flex');
-            
+            odBtn.classList.remove('hidden');
+            odBtn.classList.add('flex');
+
         } else {
             addBtn.classList.add('hidden');
             addBtn.classList.remove('flex');
@@ -727,7 +793,9 @@
             oBtn.classList.remove('flex');
             mpBtn.classList.add('hidden');
             mpBtn.classList.remove('flex');
-            
+            odBtn.classList.add('hidden');
+            odBtn.classList.remove('flex');
+
         }
         renderCategories();
         renderGems();
@@ -825,7 +893,7 @@
                             <div class="text-[10px] font-extrabold uppercase text-slate-400">Price</div>
                             <div class="text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">$${Number(g.price).toLocaleString()}</div>
                         </div>
-                        <button onclick="addToCart('${g.id}')" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-md">
+                        <button onclick="addToCart('${g.id}')" class="px-4 py-2.5 bg-emerald-600 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-md">
                             <i class="fa-solid fa-cart-plus"></i> Add to Cart
                         </button>
                     </div>
@@ -960,86 +1028,85 @@
     }
 
     function renderCart() {
-        const cart = getCart();
-        const count = cart.reduce((s, i) => s + i.qty, 0);
-        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+const cart = getCart();
+const count = cart.reduce((s, i) => s + i.qty, 0);
+const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-        document.getElementById('cartCountBadge').textContent = count;
-        document.getElementById('cartSubtotal').textContent = '$' + subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const emptyCart = cart.length === 0;
-        document.getElementById('checkoutBtn').disabled = emptyCart;
-        document.getElementById('checkoutStatusBtn').disabled = emptyCart;
+document.getElementById('cartCountBadge').textContent = count;
+document.getElementById('cartSubtotal').textContent = '$' + subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const emptyCart = cart.length === 0;
+const checkoutBtn = document.getElementById('checkoutBtn');
+if (checkoutBtn) checkoutBtn.disabled = emptyCart;
 
-        const container = document.getElementById('cartItemsContainer');
-        if (emptyCart) {
-            container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>Your cart is empty.</div>`;
-            return;
-        }
+const container = document.getElementById('cartItemsContainer');
+if (emptyCart) {
+container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>Your cart is empty.</div>`;
+return;
+}
 
-        container.innerHTML = cart.map(item => `
-            <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <img src="${item.image || 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=200&q=80'}" class="w-16 h-16 rounded-xl object-cover shrink-0">
-                <div class="grow min-w-0">
-                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${item.title}</div>
-                    <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • $${Number(item.price).toLocaleString()}</div>
-                    <div class="flex items-center justify-between mt-2">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
-                            <span class="text-xs font-bold px-1">${item.qty}</span>
-                            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
-                        </div>
-                        <button onclick="removeFromCart('${item.id}')" class="text-rose-500 text-xs hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </div>
+container.innerHTML = cart.map(item => `
+<div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+    <img src="${item.image || 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=200&q=80'}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+    <div class="grow min-w-0">
+        <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${item.title}</div>
+        <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • $${Number(item.price).toLocaleString()}</div>
+        <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-1.5">
+                <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
+                <span class="text-xs font-bold px-1">${item.qty}</span>
+                <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
             </div>
-        `).join('');
-    }
+            <button onclick="removeFromCart('${item.id}')" class="text-rose-500 text-xs hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+        </div>
+    </div>
+</div>
+`).join('');
+}
+
 
     function checkoutCartWithSelectedStatus() {
         const status = document.getElementById('cartOrderStatus').value || 'Confirmed';
         checkoutCart(status);
     }
 
-    async function checkoutCart(status = 'Pending') {
-        const cart = getCart();
-        if (cart.length === 0) return;
-        const btn = document.getElementById('checkoutBtn');
-        const statusBtn = document.getElementById('checkoutStatusBtn');
-        btn.disabled = true;
-        statusBtn.disabled = true;
+async function checkoutCart(status = 'Pending') {
+const cart = getCart();
+if (cart.length === 0) return;
+const btn = document.getElementById('checkoutBtn');
+if (btn) btn.disabled = true;
 
-        const order = {
-            orderId: 'ORD-' + Date.now(),
-            customer: currentUser?.username || 'guest',
-            items: cart,
-            total: cart.reduce((s, i) => s + i.price * i.qty, 0),
-            status,
-            createdAt: new Date().toISOString()
-        };
+const order = {
+orderId: 'ORD-' + Date.now(),
+customer: currentUser?.username || 'guest',
+items: cart,
+total: cart.reduce((s, i) => s + i.price * i.qty, 0),
+status,
+createdAt: new Date().toISOString()
+};
 
-        try {
-            if (isApiConfigured()) {
-                await apiPost('placeOrder', order);
-            }
-            const orders = loadState(STORAGE_KEYS.ORDERS, []);
-            orders.unshift(order);
-            saveState(STORAGE_KEYS.ORDERS, orders);
-            saveState(STORAGE_KEYS.CART, []);
-            renderCart();
-            renderOrdersDashboard();
-            renderOrders();
-            updateStats();
-            toggleCartDrawer(false);
-            showToast(`Order placed (${status})! Total: $${order.total.toLocaleString()}`);
-        } catch {
-            showToast('Order failed to sync. Try again.');
-        } finally {
-            btn.disabled = false;
-            statusBtn.disabled = false;
-        }
-    }
+try {
+if (isApiConfigured()) {
+await apiPost('placeOrder', order);
+}
+const orders = loadState(STORAGE_KEYS.ORDERS, []);
+orders.unshift(order);
+saveState(STORAGE_KEYS.ORDERS, orders);
+saveState(STORAGE_KEYS.CART, []);
+renderCart();
+renderOrdersDashboard();
+renderOrders();
+updateStats();
+toggleCartDrawer(false);
+showToast(`Order placed (${status})! Total: $${order.total.toLocaleString()}`);
+} catch {
+showToast('Order failed to sync. Try again.');
+} finally {
+if (btn) btn.disabled = false;
+}
+}
 
-    // ================= ORDERS DASHBOARD & FORM =================
+
+    // ================= ORDERS DASHBOARD, FORM & DETAILS =================
     function getStatusBadgeClass(status) {
         switch (status) {
             case 'Delivered': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
@@ -1050,6 +1117,7 @@
             default: return 'bg-slate-500/15 text-slate-300 border-slate-500/30';
         }
     }
+
 
     function renderOrdersDashboard() {
         const orders = loadState(STORAGE_KEYS.ORDERS, []);
@@ -1064,65 +1132,244 @@
         document.getElementById('dashDeliveredOrders').textContent = deliveredCount;
     }
 
-    function renderOrders() {
-        const orders = loadState(STORAGE_KEYS.ORDERS, []);
-        const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
-        const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+  function formatOrderDate(rawDate) {
+    if (!rawDate) return 'N/A';
+    const d = new Date(rawDate);
+    if (Number.isNaN(d.getTime())) return String(rawDate);
+    return d.toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
 
-        const filtered = orders.filter((o, idx) => {
-            const id = String(o.orderId || o.id || `ORD-${idx}`);
+function getOrderTimestamp(rawDate) {
+    if (!rawDate) return 0;
+    const t = new Date(rawDate).getTime();
+    return Number.isNaN(t) ? 0 : t;
+}
+
+function renderOrders() {
+    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+    const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
+    const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+    
+    const filtered = orders
+        .filter((o) => {
+            const id = o.orderId;
             const status = o.status || 'Pending';
             const matchStatus = statusFilter === 'ALL' || status === statusFilter;
-            const blob = `${id} ${o.customer || ''} ${status}`.toLowerCase();
+            const dateText = formatOrderDate(o.createdAt);
+            const blob = `${id} ${o.customer || ''} ${status} ${dateText}`.toLowerCase();
             return matchStatus && (!query || blob.includes(query));
-        });
-
-        const container = document.getElementById('ordersListContainer');
-        if (!filtered.length) {
-            container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
-            return;
-        }
-
-        container.innerHTML = filtered.map((o, idx) => {
-            const id = o.orderId || o.id || `ORD-${idx}`;
-            const status = o.status || 'Pending';
-            const options = ORDER_STATUSES.map(s => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`).join('');
-            return `
-                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-mono font-black text-xs text-slate-900 dark:text-white">${id}</span>
-                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(status)}">${status}</span>
-                        </div>
-                        <div class="text-[11px] text-slate-500">Customer: <span class="font-semibold">${o.customer || 'guest'}</span> • Total: <span class="font-mono font-bold text-emerald-500">$${Number(o.total || 0).toLocaleString()}</span></div>
+        })
+        .sort((a, b) => getOrderTimestamp(b.createdAt) - getOrderTimestamp(a.createdAt)); // Z → A (Newest first)
+    
+    const container = document.getElementById('ordersListContainer');
+    if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
+        return;
+    }
+    
+    container.innerHTML = filtered.map((o) => {
+        const id = o.orderId;
+        const status = o.status || 'Pending';
+        const customer = o.customer || 'guest';
+        const itemCount = o.items.reduce((s, i) => s + Number(i.qty || 1), 0);
+        const total = getOrderTotal(o, o.items);
+        const createdAtLabel = formatOrderDate(o.createdAt);
+        const options = ORDER_STATUSES.map(s => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`).join('');
+        
+        return `
+            <div class="p-4 rounded-1xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${id}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(status)}">${status}</span>
+                        <span class="text-[10px] font-bold text-slate-400">${itemCount} item(s)</span>
                     </div>
-                    <select onchange="updateOrderStatus('${id}', this.value)" class="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
-                        ${options}
-                    </select>
+                    <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span>Customer: <strong class="text-slate-700 dark:text-slate-200 text-sm font-semibold">${customer}</strong></span>
+                        <span>Total: <strong class="font-mono font-bold text-emerald-500">$${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
+                        <span>Order Date: <strong class="font-mono text-slate-600 dark:text-slate-300">${createdAtLabel}</strong></span>
+                    </div>
                 </div>
-            `;
-        }).join('');
+                <div class="flex items-center gap-2">
+                    
+                    
+                    <button onclick="openOrderDetails('${id}')" class="px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-400 border border-emerald-500/30 text-xs font-extrabold flex items-center gap-1.5 transition">
+    <i class="fa-solid fa-up-right-from-square"></i> Open Details
+</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+
+function renderOrderDetails(orderId) {
+    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+    const order = orders.find(o => String(o.orderId) === String(orderId));
+    if (!order) {
+        switchView('orders');
+        showToast('Order not found.');
+        return;
+    }
+    
+    const items = order.items;
+    const totalCarats = items.reduce((s, i) => s + i.carat * i.qty, 0);
+    const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString() : 'N/A';
+    
+    document.getElementById('detailOrderId').textContent = order.orderId;
+    const badge = document.getElementById('detailStatusBadge');
+    badge.textContent = order.status;
+    badge.className = `px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(order.status)}`;
+    
+    document.getElementById('detailMetaLine').textContent = `Customer: ${order.customer} • Placed: ${dateStr}`;
+    document.getElementById('detailCustomer').textContent = order.customer;
+    document.getElementById('detailDate').textContent = dateStr;
+    document.getElementById('detailCarats').textContent = totalCarats.toFixed(2) + ' ct';
+    document.getElementById('detailTotal').textContent = '$' + order.total.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    
+    document.getElementById('detailStatusSelect').innerHTML = ORDER_STATUSES
+        .map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`)
+        .join('');
+    
+    const itemsContainer = document.getElementById('detailItemsContainer');
+    if (!items.length) {
+        itemsContainer.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">No itemized gem records attached to this order.</div>`;
+        return;
+    }
+    
+    itemsContainer.innerHTML = items.map(item => `
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <img src="${item.image || 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=200&q=80'}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+            <div class="grow min-w-0">
+                <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${item.title}</div>
+                <div class="text-xs text-slate-500 font-mono mt-0.5">${item.carat.toFixed(2)} ct • $${item.price.toLocaleString()} × ${item.qty}</div>
+            </div>
+            <div class="text-right font-mono font-black text-emerald-500 text-sm">
+                $${(item.price * item.qty).toLocaleString()}
+            </div>
+        </div>
+    `).join('');
+}
+
+
+function parseNumber(val) {
+    if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+    if (!val) return 0;
+    const cleaned = String(val).replace(/[^0-9.-]/g, '');
+    const num = Number(cleaned);
+    return Number.isFinite(num) ? num : 0;
+}
+
+function normalizeOrderItems(order = {}) {
+    const raw = order.items ?? order.orderItems ?? order.itemsJson ?? order.gems ?? order.products ?? [];
+    
+    let parsed = raw;
+    if (typeof raw === 'string') {
+        const trimmed = raw.trim();
+        if (!trimmed) return [];
+        try {
+            parsed = JSON.parse(trimmed);
+        } catch {
+            return [];
+        }
+    }
+    
+    if (!Array.isArray(parsed)) return [];
+    
+    return parsed.map((item) => ({
+        id: item.id ?? item.gemId ?? '',
+        title: item.title ?? item.name ?? item.gemTitle ?? 'Gemstone',
+        carat: parseNumber(item.carat ?? item.weight ?? 0),
+        price: parseNumber(item.price ?? item.unitPrice ?? 0),
+        qty: Math.max(1, Math.round(parseNumber(item.qty ?? item.quantity ?? 1))),
+        image: item.image ?? item.imageUrl ?? ''
+    }));
+}
+
+function getOrderTotal(order = {}, items = null) {
+    const list = items ?? normalizeOrderItems(order);
+    const direct = parseNumber(
+        order.total ?? order.totalAmount ?? order.grandTotal ?? order.subtotal ?? order.amount ?? 0
+    );
+    if (direct > 0) return direct;
+    
+    return list.reduce((sum, item) => sum + parseNumber(item.price) * Math.max(1, Number(item.qty || 1)), 0);
+}
+
+function normalizeOrderRecord(raw = {}, idx = 0) {
+    const items = normalizeOrderItems(raw);
+    const orderId = String(raw.orderId ?? raw.id ?? raw.OrderId ?? `ORD-${idx + 1}`);
+    const customer = raw.customer ?? raw.Customer ?? raw.user ?? 'guest';
+    const status = raw.status ?? raw.Status ?? 'Pending';
+    const createdAt = raw.createdAt ?? raw.CreatedAt ?? raw.date ?? '';
+    const total = getOrderTotal(raw, items);
+    
+    return {
+        ...raw,
+        orderId,
+        customer,
+        status,
+        createdAt,
+        items,
+        total
+    };
+}
+
+
+    function handleDetailStatusSubmit(e) {
+        e.preventDefault();
+        if (!activeOrderDetailId) return;
+        const status = document.getElementById('detailStatusSelect').value;
+        updateOrderStatus(activeOrderDetailId, status);
     }
 
     async function updateOrderStatus(orderId, status) {
-        const orders = loadState(STORAGE_KEYS.ORDERS, []);
-        const target = orders.find(o => String(o.orderId || o.id) === String(orderId));
-        if (!target) return;
-        target.status = status;
+    const orders = loadState(STORAGE_KEYS.ORDERS, []);
+    const target = orders.find(o => String(o.orderId ?? o.id ?? o.OrderId) === String(orderId));
+    if (!target) return;
+    
+    const previousStatus = target.status;
+    target.status = status;
+    saveState(STORAGE_KEYS.ORDERS, orders);
+    renderOrdersDashboard();
+    renderOrders();
+    if (String(activeOrderDetailId) === String(orderId)) {
+        renderOrderDetails(orderId);
+    }
+    
+    if (!isApiConfigured()) {
+        showToast(`Updated locally to ${status} (API not configured)`);
+        return;
+    }
+    
+    try {
+        const res = await apiPost('updateOrderStatus', { orderId: String(orderId), status });
+        if (!res || res.ok === false) {
+            throw new Error(res?.error || 'Apps Script rejected updateOrderStatus');
+        }
+        showToast(`Order ${orderId} → ${status} (saved to Sheet)`);
+    } catch (err) {
+        console.error('updateOrderStatus failed:', err);
+        target.status = previousStatus;
         saveState(STORAGE_KEYS.ORDERS, orders);
         renderOrdersDashboard();
         renderOrders();
-
-        if (isApiConfigured()) {
-            try {
-                await apiPost('updateOrderStatus', { orderId, status });
-            } catch {
-                showToast('Status saved locally; server sync failed.');
-                return;
-            }
+        if (String(activeOrderDetailId) === String(orderId)) {
+            renderOrderDetails(orderId);
         }
-        showToast(`Order ${orderId} → ${status}`);
+        showToast(`Sheet update failed: ${err.message}`);
     }
+}
+
 
     function updateStats() {
         document.getElementById('statTotalGems').textContent = getGems().length;
