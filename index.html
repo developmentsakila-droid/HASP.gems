@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Gems - Fine Gemstone Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); }
+        .dark .glass-card { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); }
+        .gem-card { transition: all 0.25s ease-in-out; }
+        .gem-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); }
+        .btn-gem-primary {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-gem-primary:hover {
+            background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+            box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-slate-100 to-emerald-50/40 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
+
+<!-- ================= CUSTOMER LOGIN / REGISTER OVERLAY ================= -->
+<div id="authOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-emerald-600/30 mx-auto">
+                <i class="fa-solid fa-gem"></i>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Ceylon Gems Portal</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Authentic Natural Gemstones • Sign in to shop or list</p>
+        </div>
+
+        <!-- Tabs: Login / Register -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">
+                Customer Login
+            </button>
+            <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 transition">
+                Create Account
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username or Email</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
+                    <input type="text" id="loginUser" required placeholder="e.g. admin or customer" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                    <input type="password" id="loginPass" required placeholder="Enter password" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+            </div>
+            <div id="authError" class="text-xs font-bold text-rose-500 text-center hidden">Invalid credentials.</div>
+            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-to-bracket"></i> Log In
+            </button>
+            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+                Seller demo: <span class="font-mono font-bold text-emerald-500">admin / admin123</span> • Or create a customer account.
+            </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Full Name</label>
+                <input type="text" id="regName" required placeholder="Your full name" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username / Email</label>
+                <input type="text" id="regUser" required placeholder="e.g. kamal@example.com" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password</label>
+                <input type="password" id="regPass" required placeholder="Create password" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <button type="submit" id="registerSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-user-plus"></i> Register & Enter
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ================= STICKY HEADER NAVIGATION ================= -->
+<header class="sticky top-0 z-30 glass-card dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('marketplace')">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white text-xl shadow-lg shadow-emerald-600/30 shrink-0">
+                <i class="fa-solid fa-gem"></i>
+            </div>
+            <div>
+                <h1 class="font-black text-sm sm:text-base md:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">
+                    Ceylon Gems Marketplace
+                </h1>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5 mt-0.5">
+                    <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                    <span id="userGreeting">Welcome</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- View Switcher: Marketplace / Orders Form -->
+            <button id="navMarketBtn" onclick="switchView('marketplace')" class="px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition">
+                <i class="fa-solid fa-store"></i>
+                <span class="hidden sm:inline">Marketplace</span>
+            </button>
+            <button id="navOrdersBtn" onclick="switchView('orders')" class="px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+                <i class="fa-solid fa-clipboard-list text-amber-500"></i>
+                <span class="hidden sm:inline">Orders</span>
+            </button>
+
+            <!-- Refresh from Google Sheets -->
+            <button onclick="syncFromServer()" title="Sync from Google Sheets" class="w-9 h-9 flex items-center justify-center rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+                <i class="fa-solid fa-rotate" id="syncIcon"></i>
+            </button>
+
+            <!-- Add Post Button (Visible to Seller/Admin) -->
+            <button id="addPostHeaderBtn" onclick="openAddGemModal()" class="hidden px-3.5 py-2 btn-gem-primary text-white font-extrabold rounded-xl text-xs items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Add Gem Post</span>
+            </button>
+
+            <!-- Cart Drawer Toggle -->
+            <button onclick="toggleCartDrawer(true)" class="relative px-3.5 py-2 flex items-center gap-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+                <i class="fa-solid fa-cart-shopping text-emerald-500"></i>
+                <span class="hidden sm:inline">Cart</span>
+                <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-500 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+                <i class="fa-solid fa-moon text-base" id="themeIcon"></i>
+            </button>
+
+            <!-- Logout -->
+            <button onclick="logout()" title="Logout" class="w-9 h-9 flex items-center justify-center text-xs bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-200 dark:border-rose-900/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 shadow-sm transition">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- ================= MARKETPLACE VIEW ================= -->
+    <div id="marketplaceView" class="space-y-6">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center sm:text-left">
+                <span class="bg-black/25 text-emerald-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
+                <p class="text-xs sm:text-sm text-emerald-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas with secure cart checkout.</p>
+            </div>
+            <div class="flex gap-3 shrink-0">
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center">
+                    <div class="text-xl font-black" id="statTotalGems">0</div>
+                    <div class="text-[10px] font-bold uppercase text-emerald-200">Listed Gems</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center cursor-pointer hover:bg-white/15 transition" onclick="switchView('orders')">
+                    <div class="text-xl font-black" id="statTotalOrders">0</div>
+                    <div class="text-[10px] font-bold uppercase text-emerald-200">Orders</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <section class="glass-card dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 shadow-lg space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative grow">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <select id="gemSortSelect" onchange="renderGems()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
+                    <option value="newest">Sort: Newest Listed</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="carat-high">Carat: Highest First</option>
+                </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
+        </section>
+
+        <!-- Gemstones Grid -->
+        <section id="gemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+        <!-- Empty State -->
+        <div id="emptyGemsState" class="hidden text-center py-16 px-4 glass-card dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+            <i class="fa-solid fa-gem text-4xl text-slate-400 mb-3"></i>
+            <h3 class="text-lg font-extrabold">No Gemstones Found</h3>
+            <p class="text-xs text-slate-500 mt-1">Try clearing your search or selecting another category.</p>
+        </div>
+    </div>
+
+    <!-- ================= ORDERS & STATUS TRACKER FORM + DASHBOARD ================= -->
+    <section id="ordersView" class="hidden space-y-6">
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500">Operations Workspace</span>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Orders & Status Tracker</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dashboard overview, status filtering, and live order fulfillment form.</p>
+            </div>
+            <button onclick="switchView('marketplace')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-arrow-left"></i> Back to Marketplace
+            </button>
+        </div>
+
+        <!-- Dashboard KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-slate-400">Total Orders</div>
+                <div id="dashTotalOrders" class="text-2xl font-black text-slate-900 dark:text-white mt-1 font-mono">0</div>
+            </div>
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-emerald-500">Total Revenue</div>
+                <div id="dashRevenue" class="text-2xl font-black text-emerald-500 mt-1 font-mono">$0</div>
+            </div>
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-amber-500">Active / In Progress</div>
+                <div id="dashActiveOrders" class="text-2xl font-black text-amber-500 mt-1 font-mono">0</div>
+            </div>
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-sky-400">Delivered</div>
+                <div id="dashDeliveredOrders" class="text-2xl font-black text-sky-400 mt-1 font-mono">0</div>
+            </div>
+        </div>
+
+        <!-- Orders Filter Form -->
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
+            <form onsubmit="event.preventDefault(); renderOrders();" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" id="orderSearchInput" oninput="renderOrders()" placeholder="Search Order ID or customer..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="orderStatusFilter" onchange="renderOrders()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate"></i> Refresh Orders
+                </button>
+            </form>
+
+            <div id="ordersListContainer" class="space-y-3"></div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= ADD GEM POST MODAL ================= -->
+<div id="addGemModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="font-extrabold text-base flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-emerald-500"></i> List New Gemstone Post
+            </h3>
+            <button onclick="closeAddGemModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form onsubmit="handleAddGemPost(event)" class="space-y-3">
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Gem Title *</label>
+                <input type="text" id="postTitle" required placeholder="e.g. Royal Blue Ceylon Sapphire" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Category *</label>
+                    <select id="postCategory" required class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                        <option value="Blue Sapphire">Blue Sapphire</option>
+                        <option value="Ruby">Ruby</option>
+                        <option value="Padparadscha">Padparadscha</option>
+                        <option value="Yellow Sapphire">Yellow Sapphire</option>
+                        <option value="Emerald">Emerald</option>
+                        <option value="Cat's Eye">Cat's Eye</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Carat Weight *</label>
+                    <input type="number" id="postCarat" step="0.01" min="0.1" required placeholder="e.g. 2.45" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Price (USD) *</label>
+                    <input type="number" id="postPrice" min="1" step="0.01" required placeholder="e.g. 1250" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Origin</label>
+                    <input type="text" id="postOrigin" value="Ratnapura, Sri Lanka" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Certification</label>
+                    <input type="text" id="postCert" placeholder="e.g. GIA / NGJA Certified" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Treatment</label>
+                    <select id="postTreatment" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                        <option value="Unheated / Natural">Unheated / Natural</option>
+                        <option value="Heated">Heated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Image URL (optional)</label>
+                <input type="url" id="postImage" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs outline-none">
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Description</label>
+                <textarea id="postDesc" rows="2" placeholder="Clarity, cut, luster, and additional notes..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs outline-none"></textarea>
+            </div>
+
+            <div class="pt-2 flex gap-3">
+                <button type="button" onclick="closeAddGemModal()" class="w-1/2 py-3 border border-slate-200 dark:border-slate-800 rounded-xl font-bold text-xs">Cancel</button>
+                <button type="submit" id="publishGemBtn" class="w-1/2 py-3 btn-gem-primary text-white font-extrabold rounded-xl text-xs shadow-md">Publish Gem Post</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= PASSWORD DELETE MODAL ================= -->
+<div id="deleteAuthModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="font-extrabold text-base flex items-center gap-2 text-rose-500">
+                <i class="fa-solid fa-lock"></i> Confirm Delete
+            </h3>
+            <button onclick="closeDeleteAuthModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400">Enter the delete password to remove this gemstone listing.</p>
+
+        <form onsubmit="confirmDeleteWithPassword(event)" class="space-y-3">
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Delete Password</label>
+                <input type="password" id="deletePasswordInput" required placeholder="Enter password" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-rose-500">
+            </div>
+            <div id="deleteAuthError" class="text-xs font-bold text-rose-500 hidden">Incorrect delete password.</div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeDeleteAuthModal()" class="w-1/2 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl font-bold text-xs">Cancel</button>
+                <button type="submit" class="w-1/2 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl text-xs shadow-md">Delete Listing</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= SLIDE-OVER SHOPPING CART DRAWER ================= -->
+<div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden"></div>
+<aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md glass-card dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+            <i class="fa-solid fa-cart-shopping text-emerald-500"></i> Your Gem Cart
+        </h3>
+        <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div id="cartItemsContainer" class="grow overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 space-y-3">
+        <div>
+            <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Order Status</label>
+            <select id="cartOrderStatus" class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+        </div>
+
+        <div class="flex items-center justify-between text-sm font-bold">
+            <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+            <span id="cartSubtotal" class="text-xl font-black text-emerald-600 dark:text-emerald-400 font-mono">$0.00</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+            <button onclick="checkoutCart('Pending')" id="checkoutBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 disabled:opacity-50" disabled>
+                <i class="fa-solid fa-shield-halved"></i> Place Order
+            </button>
+            <button onclick="checkoutCartWithSelectedStatus()" id="checkoutStatusBtn" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-2xl text-xs shadow-md flex items-center justify-center gap-2 disabled:opacity-50" disabled>
+                <i class="fa-solid fa-list-check"></i> Place Order with Status
+            </button>
+        </div>
+    </div>
+</aside>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-extrabold shadow-2xl hidden"></div>
+
+<script>
+    // ================= API CONFIGURATION =================
+    const API_URL = "https://script.google.com/macros/s/AKfycbwB6d2j_ob4yHjjnxfwIzV_7419PVTa6ChhCVlr86Wc1cDX6xihW9B_tDkIhflFN9hQbg/exec";
+    const API_KEY = "";
+    const DELETE_PASSWORD = "admin"; // Change this to your desired delete password
+
+    const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"];
+
+    const isApiConfigured = () => Boolean(API_URL && API_URL.startsWith("https://script.google.com/macros/s/") && !API_URL.includes("YOUR_SCRIPT_ID_HERE"));
+
+    async function apiGet(action) {
+        const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : "";
+        const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}${keyParam}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    }
+
+    async function apiPost(action, payload = {}) {
+        const body = { action, ...payload };
+        if (API_KEY) body.apiKey = API_KEY;
+        const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    }
+
+    const STORAGE_KEYS = {
+        USERS: 'ceylon_gems_users_v1',
+        SESSION: 'ceylon_gems_session_v1',
+        GEMS: 'ceylon_gems_listings_v1',
+        CART: 'ceylon_gems_cart_v1',
+        ORDERS: 'ceylon_gems_orders_v1'
+    };
+
+    const CATEGORIES = ["ALL", "Blue Sapphire", "Ruby", "Padparadscha", "Yellow Sapphire", "Emerald", "Cat's Eye"];
+    let activeCategory = "ALL";
+    let currentUser = null;
+    let pendingDeleteGemId = null;
+
+    const DEFAULT_GEMS = [
+        {
+            id: 'gem-101',
+            title: 'Royal Blue Ceylon Sapphire',
+            category: 'Blue Sapphire',
+            carat: 2.65,
+            price: 2450,
+            origin: 'Ratnapura, Sri Lanka',
+            cert: 'GIA Certified',
+            treatment: 'Unheated / Natural',
+            image: 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=800&q=80',
+            desc: 'Velvety cornflower to royal blue hue with exceptional eye-clean clarity and precision oval cut.',
+            createdAt: Date.now() - 500000
+        },
+        {
+            id: 'gem-102',
+            title: 'Pigeon Blood Natural Ruby',
+            category: 'Ruby',
+            carat: 1.48,
+            price: 1890,
+            origin: 'Ratnapura, Sri Lanka',
+            cert: 'NGJA Certified',
+            treatment: 'Unheated / Natural',
+            image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+            desc: 'Vivid crimson saturation with strong fluorescence and classic cushion facet pattern.',
+            createdAt: Date.now() - 400000
+        },
+        {
+            id: 'gem-103',
+            title: 'Sunset Padparadscha Sapphire',
+            category: 'Padparadscha',
+            carat: 1.92,
+            price: 3200,
+            origin: 'Balangoda, Sri Lanka',
+            cert: 'GRS Certified',
+            treatment: 'Unheated / Natural',
+            image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+            desc: 'Rare lotus-blossom blend of delicate pinkish-orange tones, high brilliance.',
+            createdAt: Date.now() - 300000
+        },
+        {
+            id: 'gem-104',
+            title: 'Golden Yellow Sapphire',
+            category: 'Yellow Sapphire',
+            carat: 3.10,
+            price: 1150,
+            origin: 'Elahera, Sri Lanka',
+            cert: 'NGJA Certified',
+            treatment: 'Heated',
+            image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+            desc: 'Vibrant canary yellow sapphire ideal for bespoke rings or investment collections.',
+            createdAt: Date.now() - 200000
+        }
+    ];
+
+    function loadState(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+        catch { return fallback; }
+    }
+
+    function saveState(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    // ================= VIEW NAVIGATION =================
+    function switchView(view) {
+        const isOrders = view === 'orders';
+        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders);
+        document.getElementById('ordersView').classList.toggle('hidden', !isOrders);
+
+        const marketBtn = document.getElementById('navMarketBtn');
+        const ordersBtn = document.getElementById('navOrdersBtn');
+
+        if (isOrders) {
+            ordersBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
+            marketBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
+            renderOrdersDashboard();
+            renderOrders();
+        } else {
+            marketBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
+            ordersBtn.className = 'px-3 py-2 flex items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= SERVER SYNC =================
+    async function syncFromServer() {
+        const icon = document.getElementById('syncIcon');
+        const dot = document.getElementById('syncDot');
+        if (!isApiConfigured()) {
+            dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+            showToast('Offline Mode — paste your API_URL to sync.');
+            return;
+        }
+        icon.classList.add('fa-spin');
+        try {
+            const [gemsRes, ordersRes] = await Promise.all([
+                apiGet('getGems'),
+                apiGet('getOrders')
+            ]);
+            if (gemsRes.ok && Array.isArray(gemsRes.gems)) {
+                saveState(STORAGE_KEYS.GEMS, gemsRes.gems);
+            }
+            if (ordersRes.ok && Array.isArray(ordersRes.orders)) {
+                saveState(STORAGE_KEYS.ORDERS, ordersRes.orders);
+            }
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse';
+            renderGems();
+            renderOrdersDashboard();
+            renderOrders();
+            updateStats();
+            showToast('Synced with Google Sheets!');
+        } catch (err) {
+            dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
+            showToast('Sync failed — showing cached data.');
+        } finally {
+            icon.classList.remove('fa-spin');
+        }
+    }
+
+    // ================= THEME =================
+    function toggleTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('themeIcon');
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.theme = 'light';
+            icon.className = 'fa-solid fa-sun text-base';
+        } else {
+            html.classList.add('dark');
+            localStorage.theme = 'dark';
+            icon.className = 'fa-solid fa-moon text-base';
+        }
+    }
+
+    // ================= AUTH =================
+    function switchAuthMode(mode) {
+        const isLogin = mode === 'login';
+        document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+        document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+        document.getElementById('authError').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className = isLogin
+            ? 'py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition'
+            : 'py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 transition';
+        document.getElementById('tabRegisterBtn').className = !isLogin
+            ? 'py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition'
+            : 'py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 transition';
+    }
+
+    function initUsers() {
+        const users = loadState(STORAGE_KEYS.USERS, []);
+        if (!users.some(u => u.username === 'admin')) {
+            users.push({ name: 'Store Admin', username: 'admin', password: 'admin123', role: 'admin' });
+            saveState(STORAGE_KEYS.USERS, users);
+        }
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const u = document.getElementById('loginUser').value.trim().toLowerCase();
+        const p = document.getElementById('loginPass').value.trim();
+        const errEl = document.getElementById('authError');
+        const btn = document.getElementById('loginSubmitBtn');
+        errEl.classList.add('hidden');
+        btn.disabled = true;
+
+        try {
+            if (isApiConfigured()) {
+                const res = await apiPost('login', { username: u, password: p });
+                if (res.ok && res.user) {
+                    startSession(res.user);
+                    return;
+                }
+                errEl.textContent = res.error || 'Invalid credentials.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const users = loadState(STORAGE_KEYS.USERS, []);
+            const match = users.find(x => x.username.toLowerCase() === u && x.password === p);
+            if (!match) {
+                errEl.textContent = 'Invalid credentials.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            startSession(match);
+        } catch {
+            errEl.textContent = 'Network error. Please try again.';
+            errEl.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const username = document.getElementById('regUser').value.trim().toLowerCase();
+        const password = document.getElementById('regPass').value.trim();
+        const btn = document.getElementById('registerSubmitBtn');
+        btn.disabled = true;
+
+        try {
+            if (isApiConfigured()) {
+                const res = await apiPost('register', { name, username, password });
+                if (res.ok && res.user) {
+                    startSession(res.user);
+                    return;
+                }
+                alert(res.error || 'Registration failed.');
+                return;
+            }
+            const users = loadState(STORAGE_KEYS.USERS, []);
+            if (users.some(x => x.username.toLowerCase() === username)) {
+                alert('Username already exists. Please log in.');
+                return;
+            }
+            const newUser = { name, username, password, role: 'customer' };
+            users.push(newUser);
+            saveState(STORAGE_KEYS.USERS, users);
+            startSession(newUser);
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function startSession(user) {
+        currentUser = user;
+        saveState(STORAGE_KEYS.SESSION, user);
+        document.getElementById('authOverlay').classList.add('hidden');
+        document.getElementById('userGreeting').textContent = `${user.name} (${user.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
+        const addBtn = document.getElementById('addPostHeaderBtn');
+        if (user.role === 'admin') {
+            addBtn.classList.remove('hidden');
+            addBtn.classList.add('flex');
+        } else {
+            addBtn.classList.add('hidden');
+            addBtn.classList.remove('flex');
+        }
+        renderCategories();
+        renderGems();
+        renderCart();
+        renderOrdersDashboard();
+        updateStats();
+        syncFromServer();
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+        document.getElementById('authOverlay').classList.remove('hidden');
+    }
+
+    // ================= GEMS MARKETPLACE =================
+    function getGems() {
+        const stored = loadState(STORAGE_KEYS.GEMS, null);
+        if (!stored || !Array.isArray(stored) || stored.length === 0) {
+            saveState(STORAGE_KEYS.GEMS, DEFAULT_GEMS);
+            return DEFAULT_GEMS;
+        }
+        return stored;
+    }
+
+    function renderCategories() {
+        const bar = document.getElementById('categoryFilterBar');
+        bar.innerHTML = CATEGORIES.map(cat => {
+            const active = cat === activeCategory;
+            return `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${active ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm' : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400'}">${cat === 'ALL' ? 'All Gemstones' : cat}</button>`;
+        }).join('');
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderCategories();
+        renderGems();
+    }
+
+    function renderGems() {
+        const query = document.getElementById('gemSearchInput').value.trim().toLowerCase();
+        const sort = document.getElementById('gemSortSelect').value;
+        let list = [...getGems()];
+
+        list = list.filter(g => {
+            const matchCat = activeCategory === 'ALL' || g.category === activeCategory;
+            const blob = `${g.title} ${g.category} ${g.origin} ${g.cert} ${g.carat} ${g.desc}`.toLowerCase();
+            return matchCat && (!query || blob.includes(query));
+        });
+
+        if (sort === 'price-low') list.sort((a, b) => Number(a.price) - Number(b.price));
+        else if (sort === 'price-high') list.sort((a, b) => Number(b.price) - Number(a.price));
+        else if (sort === 'carat-high') list.sort((a, b) => Number(b.carat) - Number(a.carat));
+        else list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+        const grid = document.getElementById('gemsGrid');
+        const empty = document.getElementById('emptyGemsState');
+
+        if (list.length === 0) {
+            grid.innerHTML = '';
+            empty.classList.remove('hidden');
+            return;
+        }
+        empty.classList.add('hidden');
+
+        const isAdmin = currentUser?.role === 'admin';
+        grid.innerHTML = list.map(g => `
+            <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+                <div class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <img src="${g.image || 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=800&q=80'}" alt="${g.title}" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-emerald-300 text-[10px] font-extrabold uppercase">
+                        ${g.category}
+                    </span>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-black font-mono shadow">
+                        ${Number(g.carat).toFixed(2)} ct
+                    </span>
+                </div>
+
+                <div class="p-5 flex flex-col grow justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-black text-base text-slate-900 dark:text-white leading-snug">${g.title}</h3>
+                            ${isAdmin ? `<button onclick="deleteGemPost('${g.id}')" title="Delete post (password required)" class="text-rose-500 hover:text-rose-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${g.desc || 'Natural certified gemstone.'}</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${g.cert || 'Certified'}</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${g.treatment || 'Natural'}</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${g.origin}</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase text-slate-400">Price</div>
+                            <div class="text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">$${Number(g.price).toLocaleString()}</div>
+                        </div>
+                        <button onclick="addToCart('${g.id}')" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    // ================= ADD / PASSWORD-PROTECTED DELETE POST =================
+    function openAddGemModal() {
+        document.getElementById('addGemModal').classList.remove('hidden');
+    }
+    function closeAddGemModal() {
+        document.getElementById('addGemModal').classList.add('hidden');
+    }
+
+    async function handleAddGemPost(e) {
+        e.preventDefault();
+        const btn = document.getElementById('publishGemBtn');
+        btn.disabled = true;
+
+        const newGem = {
+            id: 'gem-' + Date.now(),
+            title: document.getElementById('postTitle').value.trim(),
+            category: document.getElementById('postCategory').value,
+            carat: parseFloat(document.getElementById('postCarat').value),
+            price: parseFloat(document.getElementById('postPrice').value),
+            origin: document.getElementById('postOrigin').value.trim() || 'Sri Lanka',
+            cert: document.getElementById('postCert').value.trim() || 'Pending Cert',
+            treatment: document.getElementById('postTreatment').value,
+            image: document.getElementById('postImage').value.trim(),
+            desc: document.getElementById('postDesc').value.trim(),
+            createdAt: new Date().toISOString()
+        };
+
+        try {
+            if (isApiConfigured()) {
+                await apiPost('addGem', newGem);
+            }
+            const gems = getGems();
+            gems.unshift(newGem);
+            saveState(STORAGE_KEYS.GEMS, gems);
+
+            e.target.reset();
+            closeAddGemModal();
+            renderGems();
+            updateStats();
+            showToast('New gemstone listed successfully!');
+        } catch {
+            showToast('Failed to save to server.');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function deleteGemPost(id) {
+        pendingDeleteGemId = id;
+        document.getElementById('deletePasswordInput').value = '';
+        document.getElementById('deleteAuthError').classList.add('hidden');
+        document.getElementById('deleteAuthModal').classList.remove('hidden');
+        document.getElementById('deletePasswordInput').focus();
+    }
+
+    function closeDeleteAuthModal() {
+        pendingDeleteGemId = null;
+        document.getElementById('deleteAuthModal').classList.add('hidden');
+    }
+
+    async function confirmDeleteWithPassword(e) {
+        e.preventDefault();
+        const pwd = document.getElementById('deletePasswordInput').value;
+        const errEl = document.getElementById('deleteAuthError');
+
+        if (pwd !== DELETE_PASSWORD) {
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        const id = pendingDeleteGemId;
+        closeDeleteAuthModal();
+
+        try {
+            if (isApiConfigured()) {
+                await apiPost('deleteGem', { id, deletePassword: pwd });
+            }
+            const gems = getGems().filter(g => String(g.id) !== String(id));
+            saveState(STORAGE_KEYS.GEMS, gems);
+            renderGems();
+            updateStats();
+            showToast('Listing removed.');
+        } catch {
+            showToast('Failed to delete from server.');
+        }
+    }
+
+    // ================= CART =================
+    function getCart() {
+        return loadState(STORAGE_KEYS.CART, []);
+    }
+
+    function addToCart(gemId) {
+        const gem = getGems().find(g => String(g.id) === String(gemId));
+        if (!gem) return;
+        const cart = getCart();
+        const existing = cart.find(item => String(item.id) === String(gemId));
+        if (existing) existing.qty += 1;
+        else cart.push({ id: gem.id, title: gem.title, price: Number(gem.price), carat: Number(gem.carat), image: gem.image, qty: 1 });
+        saveState(STORAGE_KEYS.CART, cart);
+        renderCart();
+        showToast(`Added "${gem.title}" to cart`);
+    }
+
+    function updateCartQty(gemId, delta) {
+        let cart = getCart();
+        const item = cart.find(i => String(i.id) === String(gemId));
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(i => String(i.id) !== String(gemId));
+        saveState(STORAGE_KEYS.CART, cart);
+        renderCart();
+    }
+
+    function removeFromCart(gemId) {
+        const cart = getCart().filter(i => String(i.id) !== String(gemId));
+        saveState(STORAGE_KEYS.CART, cart);
+        renderCart();
+    }
+
+    function toggleCartDrawer(open) {
+        document.getElementById('cartDrawerBackdrop').classList.toggle('hidden', !open);
+        document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function renderCart() {
+        const cart = getCart();
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+        document.getElementById('cartCountBadge').textContent = count;
+        document.getElementById('cartSubtotal').textContent = '$' + subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const emptyCart = cart.length === 0;
+        document.getElementById('checkoutBtn').disabled = emptyCart;
+        document.getElementById('checkoutStatusBtn').disabled = emptyCart;
+
+        const container = document.getElementById('cartItemsContainer');
+        if (emptyCart) {
+            container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>Your cart is empty.</div>`;
+            return;
+        }
+
+        container.innerHTML = cart.map(item => `
+            <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <img src="${item.image || 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=200&q=80'}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                <div class="grow min-w-0">
+                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${item.title}</div>
+                    <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • $${Number(item.price).toLocaleString()}</div>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
+                            <span class="text-xs font-bold px-1">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-rose-500 text-xs hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function checkoutCartWithSelectedStatus() {
+        const status = document.getElementById('cartOrderStatus').value || 'Confirmed';
+        checkoutCart(status);
+    }
+
+    async function checkoutCart(status = 'Pending') {
+        const cart = getCart();
+        if (cart.length === 0) return;
+        const btn = document.getElementById('checkoutBtn');
+        const statusBtn = document.getElementById('checkoutStatusBtn');
+        btn.disabled = true;
+        statusBtn.disabled = true;
+
+        const order = {
+            orderId: 'ORD-' + Date.now(),
+            customer: currentUser?.username || 'guest',
+            items: cart,
+            total: cart.reduce((s, i) => s + i.price * i.qty, 0),
+            status,
+            createdAt: new Date().toISOString()
+        };
+
+        try {
+            if (isApiConfigured()) {
+                await apiPost('placeOrder', order);
+            }
+            const orders = loadState(STORAGE_KEYS.ORDERS, []);
+            orders.unshift(order);
+            saveState(STORAGE_KEYS.ORDERS, orders);
+            saveState(STORAGE_KEYS.CART, []);
+            renderCart();
+            renderOrdersDashboard();
+            renderOrders();
+            updateStats();
+            toggleCartDrawer(false);
+            showToast(`Order placed (${status})! Total: $${order.total.toLocaleString()}`);
+        } catch {
+            showToast('Order failed to sync. Try again.');
+        } finally {
+            btn.disabled = false;
+            statusBtn.disabled = false;
+        }
+    }
+
+    // ================= ORDERS DASHBOARD & FORM =================
+    function getStatusBadgeClass(status) {
+        switch (status) {
+            case 'Delivered': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+            case 'Shipped': return 'bg-sky-500/15 text-sky-400 border-sky-500/30';
+            case 'Processing':
+            case 'Confirmed': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+            case 'Cancelled': return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+            default: return 'bg-slate-500/15 text-slate-300 border-slate-500/30';
+        }
+    }
+
+    function renderOrdersDashboard() {
+        const orders = loadState(STORAGE_KEYS.ORDERS, []);
+        const totalOrders = orders.length;
+        const revenue = orders.reduce((sum, o) => sum + (o.status === 'Cancelled' ? 0 : Number(o.total || 0)), 0);
+        const activeCount = orders.filter(o => ['Pending', 'Confirmed', 'Processing', 'Shipped'].includes(o.status || 'Pending')).length;
+        const deliveredCount = orders.filter(o => o.status === 'Delivered').length;
+
+        document.getElementById('dashTotalOrders').textContent = totalOrders;
+        document.getElementById('dashRevenue').textContent = '$' + revenue.toLocaleString();
+        document.getElementById('dashActiveOrders').textContent = activeCount;
+        document.getElementById('dashDeliveredOrders').textContent = deliveredCount;
+    }
+
+    function renderOrders() {
+        const orders = loadState(STORAGE_KEYS.ORDERS, []);
+        const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
+        const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+
+        const filtered = orders.filter((o, idx) => {
+            const id = String(o.orderId || o.id || `ORD-${idx}`);
+            const status = o.status || 'Pending';
+            const matchStatus = statusFilter === 'ALL' || status === statusFilter;
+            const blob = `${id} ${o.customer || ''} ${status}`.toLowerCase();
+            return matchStatus && (!query || blob.includes(query));
+        });
+
+        const container = document.getElementById('ordersListContainer');
+        if (!filtered.length) {
+            container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map((o, idx) => {
+            const id = o.orderId || o.id || `ORD-${idx}`;
+            const status = o.status || 'Pending';
+            const options = ORDER_STATUSES.map(s => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`).join('');
+            return `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-mono font-black text-xs text-slate-900 dark:text-white">${id}</span>
+                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(status)}">${status}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500">Customer: <span class="font-semibold">${o.customer || 'guest'}</span> • Total: <span class="font-mono font-bold text-emerald-500">$${Number(o.total || 0).toLocaleString()}</span></div>
+                    </div>
+                    <select onchange="updateOrderStatus('${id}', this.value)" class="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                        ${options}
+                    </select>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function updateOrderStatus(orderId, status) {
+        const orders = loadState(STORAGE_KEYS.ORDERS, []);
+        const target = orders.find(o => String(o.orderId || o.id) === String(orderId));
+        if (!target) return;
+        target.status = status;
+        saveState(STORAGE_KEYS.ORDERS, orders);
+        renderOrdersDashboard();
+        renderOrders();
+
+        if (isApiConfigured()) {
+            try {
+                await apiPost('updateOrderStatus', { orderId, status });
+            } catch {
+                showToast('Status saved locally; server sync failed.');
+                return;
+            }
+        }
+        showToast(`Order ${orderId} → ${status}`);
+    }
+
+    function updateStats() {
+        document.getElementById('statTotalGems').textContent = getGems().length;
+        document.getElementById('statTotalOrders').textContent = loadState(STORAGE_KEYS.ORDERS, []).length;
+    }
+
+    // ================= INIT =================
+    document.addEventListener('DOMContentLoaded', () => {
+        initUsers();
+        const savedSession = loadState(STORAGE_KEYS.SESSION, null);
+        if (savedSession) {
+            startSession(savedSession);
+        } else {
+            renderCategories();
+            renderGems();
+            renderOrdersDashboard();
+            updateStats();
+        }
+    });
+</script>
+</body>
+</html>
