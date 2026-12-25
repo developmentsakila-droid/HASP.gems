@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Gems - Fine Gemstone Marketplace</title>
+    <title>HASP Gems - Fine Gemstone Marketplace</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -47,7 +47,7 @@
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-emerald-600/30 mx-auto">
                 <i class="fa-solid fa-gem"></i>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Ceylon Gems Portal</h2>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">HASP Gems Portal</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Authentic Natural Gemstones • Sign in to shop or list</p>
         </div>
 
@@ -116,9 +116,9 @@
             </div>
             <div>
                 <h1 class="font-black text-sm sm:text-base md:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">
-                    Ceylon Gems Marketplace
+                    HASP Gems Marketplace
                 </h1>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5 mt-0.5">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 mt-0.5">
                     <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
                     <span id="userGreeting">Welcome</span>
                 </p>
@@ -172,7 +172,7 @@
     <!-- ================= MARKETPLACE VIEW ================= -->
     <div id="marketplaceView" class="space-y-6">
         <!-- Hero Banner -->
-        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-2 bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-emerald-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
@@ -708,12 +708,26 @@
         document.getElementById('authOverlay').classList.add('hidden');
         document.getElementById('userGreeting').textContent = `${user.name} (${user.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
         const addBtn = document.getElementById('addPostHeaderBtn');
+        const oBtn = document.getElementById('navOrdersBtn');
+        const mpBtn = document.getElementById('navMarketBtn');
+        
+        
         if (user.role === 'admin') {
             addBtn.classList.remove('hidden');
             addBtn.classList.add('flex');
+            oBtn.classList.remove('hidden');
+            oBtn.classList.add('flex');
+            mpBtn.classList.remove('hidden');
+            mpBtn.classList.add('flex');
+            
         } else {
             addBtn.classList.add('hidden');
             addBtn.classList.remove('flex');
+            oBtn.classList.add('hidden');
+            oBtn.classList.remove('flex');
+            mpBtn.classList.add('hidden');
+            mpBtn.classList.remove('flex');
+            
         }
         renderCategories();
         renderGems();
