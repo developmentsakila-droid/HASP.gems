@@ -37,16 +37,20 @@
 </head>
 <body class="bg-gradient-to-br from-slate-50 via-sky-50/50 to-cyan-50/50 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-sky-950/60 dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
 
-<!-- ================= CUSTOMER LOGIN / REGISTER OVERLAY ================= -->
-<div id="authOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="glass-card dark:bg-slate-900 border border-sky-500/20 dark:border-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+<!-- ================= CUSTOMER LOGIN / REGISTER MODAL (SHOWN ON CHECKOUT OR SIGN IN) ================= -->
+<div id="authOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card dark:bg-slate-900 border border-sky-500/20 dark:border-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6 relative">
+        <button type="button" onclick="closeAuthModal()" aria-label="Close sign in" class="absolute top-4 right-4 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
         <div class="text-center space-y-2">
             <div id="authLogoBox" class="h-20 px-4 rounded-2xl bg-slate-950 border border-sky-500/30 flex items-center justify-center shadow-lg shadow-sky-600/20 mx-auto overflow-hidden">
                 <img data-brand-logo alt="HAS Gems and Jewelers" class="max-h-16 w-auto object-contain hidden">
                 <span data-brand-fallback class="text-white text-3xl"><i class="fa-solid fa-gem text-sky-400"></i></span>
             </div>
             <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">HAS Gems & Jewelers</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Authentic Natural Gemstones • Sign in to shop or list</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sign in or create an account to complete your order</p>
         </div>
 
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -75,7 +79,7 @@
             </div>
             <div id="authError" class="text-xs font-bold text-rose-500 text-center hidden">Invalid credentials.</div>
             <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-solid fa-right-to-bracket"></i> Log In
+                <i class="fa-solid fa-right-to-bracket"></i> Log In & Continue
             </button>
         </form>
 
@@ -101,7 +105,7 @@
                 <input type="password" id="regPass" required placeholder="Create password" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <button type="submit" id="registerSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-solid fa-user-plus"></i> Register & Enter
+                <i class="fa-solid fa-user-plus"></i> Register & Continue
             </button>
         </form>
     </div>
@@ -126,7 +130,7 @@
                     </h1>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 mt-0.5 truncate">
                         <span id="syncDot" class="w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse shrink-0"></span>
-                        <span id="userGreeting" class="truncate">Welcome</span>
+                        <span id="userGreeting" class="truncate">Guest Browser • Sign in at checkout</span>
                     </p>
                 </div>
             </div>
@@ -143,12 +147,13 @@
                 <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
             </button>
 
-            <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-500 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+            <button onclick="toggleTheme()" title="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-500 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
                 <i class="fa-solid fa-moon text-base" id="themeIcon"></i>
             </button>
 
-            <button onclick="logout()" title="Logout" class="w-9 h-9 flex items-center justify-center text-xs bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-200 dark:border-rose-900/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 shadow-sm transition">
-                <i class="fa-solid fa-right-from-bracket"></i>
+            <button id="authHeaderBtn" onclick="currentUser ? logout() : openAuthModal('login')" title="Sign In / Logout" class="px-3 h-9 flex items-center gap-1.5 text-xs font-extrabold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-200 dark:border-rose-900/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 shadow-sm transition">
+                <i class="fa-solid fa-right-to-bracket" id="authHeaderIcon"></i>
+                <span id="authHeaderLabel" class="hidden sm:inline">Sign In</span>
             </button>
         </div>
     </div>
@@ -160,13 +165,13 @@
 
         <button id="navMarketBtn" onclick="switchView('marketplace')" class="px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-sky-900 text-white shadow-sm transition">
             <i class="fa-solid fa-store"></i>
-            <span class="hidden sm:inline">Marketplace</span>
+            <span class="sm:inline">Marketplace</span>
         </button>
-        <button id="navOrdersBtn" onclick="switchView('orders')" class="px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-yellow-950 border border-slate-200 dark:border-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+        <button id="navOrdersBtn" onclick="switchView('orders')" class="hidden px-3 py-2 items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-yellow-950 border border-slate-200 dark:border-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
             <i class="fa-solid fa-clipboard-list text-amber-500"></i>
             <span class="sm:inline">Orders</span>
         </button>
-        <button id="navUsersBtn" onclick="switchView('users')" class="hidden px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+        <button id="navUsersBtn" onclick="switchView('users')" class="hidden px-3 py-2 items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
             <i class="fa-solid fa-users text-cyan-500"></i>
             <span class="sm:inline">Users</span>
         </button>
@@ -182,11 +187,10 @@
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
-                <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas with secure cart checkout.</p>
+                <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
             </div>
-                <div class="flex gap-3 shrink-0">
-                   
-                <div id="od" class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
+            <div class="flex gap-3 shrink-0">
+                <div id="od" class="hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
                     <span class="order-1 text-[16px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
                     <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-sky-200 leading-tight">Pending Orders</span>
                 </div>
@@ -205,12 +209,11 @@
                     <option value="price-high">Price: High to Low</option>
                     <option value="carat-high">Carat: Highest First</option>
                 </select>
-                
-                
-        <div class="bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-4 py-3 flex items-center justify-center gap-1.5">
-    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems :</span>
-    <span id="statTotalGems" class="text-xl font-black font-mono tabular-nums text-white leading-none">0</span>
-</div>       
+
+                <div class="bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-4 py-3 flex items-center justify-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems :</span>
+                    <span id="statTotalGems" class="text-xl font-black font-mono tabular-nums text-white leading-none">0</span>
+                </div>
             </div>
 
             <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
@@ -681,6 +684,7 @@
     const CATEGORIES = ["ALL", "Blue Sapphire", "Ruby", "Padparadscha", "Yellow Sapphire", "Emerald", "Cat's Eye"];
     let activeCategory = "ALL";
     let currentUser = null;
+    let pendingAuthAction = null;
     let pendingDeleteGemId = null;
     let activeOrderDetailId = null;
     let activeGemDetailId = null;
@@ -798,6 +802,7 @@
         if (isCartOpen()) { toggleCartDrawer(false); return true; }
         if (!document.getElementById('addGemModal').classList.contains('hidden')) { closeAddGemModal(); return true; }
         if (!document.getElementById('deleteAuthModal').classList.contains('hidden')) { closeDeleteAuthModal(); return true; }
+        if (!document.getElementById('authOverlay').classList.contains('hidden')) { closeAuthModal(); return true; }
         return false;
     }
 
@@ -812,7 +817,7 @@
     function switchView(view, options = {}) {
         const { fromPopState = false, replace = false } = options;
 
-        if (view === 'users' && currentUser?.role !== 'admin') {
+        if ((view === 'users' || view === 'orders' || view === 'order-details') && currentUser?.role !== 'admin') {
             view = 'marketplace';
         }
 
@@ -923,21 +928,27 @@
         }
         icon.classList.add('fa-spin');
         try {
-            const requests = [apiGet('getGems'), apiGet('getOrders')];
             const isAdmin = currentUser?.role === 'admin';
-            if (isAdmin) requests.push(apiGet('getUsers'));
+            const requests = [apiGet('getGems')];
+            if (isAdmin) {
+                requests.push(apiGet('getOrders'), apiGet('getUsers'));
+            }
 
             const results = await Promise.all(requests);
             const [gemsRes, ordersRes, usersRes] = results;
 
-            if (gemsRes.ok && Array.isArray(gemsRes.gems)) saveState(STORAGE_KEYS.GEMS, gemsRes.gems);
-            if (ordersRes.ok && Array.isArray(ordersRes.orders)) saveState(STORAGE_KEYS.ORDERS, ordersRes.orders);
-            if (usersRes && usersRes.ok && Array.isArray(usersRes.users)) saveState(STORAGE_KEYS.USERS, usersRes.users);
+            if (gemsRes?.ok && Array.isArray(gemsRes.gems)) saveState(STORAGE_KEYS.GEMS, gemsRes.gems);
+            if (ordersRes?.ok && Array.isArray(ordersRes.orders)) saveState(STORAGE_KEYS.ORDERS, ordersRes.orders);
+            if (usersRes?.ok && Array.isArray(usersRes.users)) saveState(STORAGE_KEYS.USERS, usersRes.users);
 
             dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
-            renderGems(); renderOrdersDashboard(); renderOrders();
-            if (isAdmin) renderUsers();
-            if (activeOrderDetailId && !document.getElementById('orderDetailsView').classList.contains('hidden')) renderOrderDetails(activeOrderDetailId);
+            renderGems();
+            if (isAdmin) {
+                renderOrdersDashboard();
+                renderOrders();
+                renderUsers();
+                if (activeOrderDetailId && !document.getElementById('orderDetailsView').classList.contains('hidden')) renderOrderDetails(activeOrderDetailId);
+            }
             if (activeGemDetailId && !document.getElementById('gemDetailsView').classList.contains('hidden')) renderGemDetails(activeGemDetailId);
             updateStats();
             showToast('Synced with Google Sheets!');
@@ -961,6 +972,18 @@
             localStorage.theme = 'dark';
             icon.className = 'fa-solid fa-moon text-base';
         }
+    }
+
+    function openAuthModal(mode = 'login', onSuccess = null) {
+        pendingAuthAction = typeof onSuccess === 'function' ? onSuccess : null;
+        switchAuthMode(mode);
+        document.getElementById('authError').classList.add('hidden');
+        document.getElementById('authOverlay').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+        pendingAuthAction = null;
+        document.getElementById('authOverlay').classList.add('hidden');
     }
 
     function switchAuthMode(mode) {
@@ -1048,32 +1071,66 @@
         if (addressInput && !addressInput.value && currentUser?.address) addressInput.value = currentUser.address;
     }
 
+    function updateHeaderAuthUI() {
+        const label = document.getElementById('authHeaderLabel');
+        const icon = document.getElementById('authHeaderIcon');
+        const greeting = document.getElementById('userGreeting');
+        if (currentUser) {
+            if (label) label.textContent = 'Logout';
+            if (icon) icon.className = 'fa-solid fa-right-from-bracket';
+            if (greeting) greeting.textContent = `${currentUser.name} (${currentUser.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
+        } else {
+            if (label) label.textContent = 'Sign In';
+            if (icon) icon.className = 'fa-solid fa-right-to-bracket';
+            if (greeting) greeting.textContent = 'Guest Browser • Sign in at checkout';
+        }
+    }
+
     function startSession(user) {
         currentUser = user;
         saveState(STORAGE_KEYS.SESSION, user);
         document.getElementById('authOverlay').classList.add('hidden');
-        document.getElementById('userGreeting').textContent = `${user.name} (${user.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
+        updateHeaderAuthUI();
+
         const isAdmin = user.role === 'admin';
-        ['addPostHeaderBtn', 'navOrdersBtn', 'navUsersBtn', 'navMarketBtn', 'od'].forEach(id => {
+        ['addPostHeaderBtn', 'navOrdersBtn', 'navUsersBtn', 'od', 'navMarketBtn'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.toggle('hidden', !isAdmin);
             el.classList.toggle('flex', isAdmin);
         });
+
         hydrateCheckoutContact();
-        renderCategories(); renderGems(); renderCart(); renderOrdersDashboard(); updateStats();
-        if (isAdmin) renderUsers();
+        renderCategories(); renderGems(); renderCart(); updateStats();
+        if (isAdmin) {
+            renderOrdersDashboard();
+            renderOrders();
+            renderUsers();
+        }
         updateHeaderBackBtn();
         syncFromServer();
+
+        const nextAction = pendingAuthAction;
+        pendingAuthAction = null;
+        if (nextAction) nextAction();
     }
 
     function logout() {
         currentUser = null;
+        pendingAuthAction = null;
         viewHistory = [];
         currentView = 'marketplace';
         localStorage.removeItem(STORAGE_KEYS.SESSION);
-        document.getElementById('authOverlay').classList.remove('hidden');
-        updateHeaderBackBtn();
+        ['addPostHeaderBtn', 'navOrdersBtn', 'navUsersBtn', 'od', 'navMarketBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        });
+        updateHeaderAuthUI();
+        switchView('marketplace', { replace: true });
+        renderCategories(); renderGems(); renderCart(); updateStats(); updateHeaderBackBtn();
+        showToast('Signed out — you can still browse & add to cart.');
     }
 
     function renderUsers() {
@@ -1101,14 +1158,14 @@
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
                 <div class="min-w-0 space-y-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${u.name || u.username}</span>
+                        <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(u.name || u.username)}</span>
                         <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${isAdminRole ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' : 'bg-sky-500/15 text-sky-400 border-sky-500/30'}">
                             ${isAdminRole ? 'Admin' : 'Customer'}
                         </span>
                     </div>
-                    <div class="text-[11px] text-slate-500 font-mono truncate">${u.username}</div>
-                    ${u.mobile ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 font-mono"><i class="fa-solid fa-phone text-sky-400 mr-1"></i>${u.mobile}</div>` : ''}
-                    ${u.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${u.address}</div>` : ''}
+                    <div class="text-[11px] text-slate-500 font-mono truncate">${escapeHtml(u.username)}</div>
+                    ${u.mobile ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 font-mono"><i class="fa-solid fa-phone text-sky-400 mr-1"></i>${escapeHtml(u.mobile)}</div>` : ''}
+                    ${u.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(u.address)}</div>` : ''}
                 </div>
                 ${isSelf
                     ? `<span class="text-[10px] font-bold text-slate-400 px-2">Current</span>`
@@ -1272,8 +1329,8 @@
             return `
             <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
                 <div onclick="openGemDetails('${g.id}')" class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden cursor-pointer">
-                    <img src="${thumbUrl}" onerror="this.src='${FALLBACK_GEM_IMAGE}'" alt="${g.title}" class="w-full h-full object-cover">
-                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-300 text-[10px] font-extrabold uppercase">${g.category}</span>
+                    <img src="${thumbUrl}" onerror="this.src='${FALLBACK_GEM_IMAGE}'" alt="${escapeHtml(g.title)}" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-300 text-[10px] font-extrabold uppercase">${escapeHtml(g.category)}</span>
                     <span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-black font-mono shadow">${Number(g.carat).toFixed(2)} ct</span>
                     <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
                         <span class="px-2 py-0.5 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold"><i class="fa-solid fa-images mr-1"></i>${mediaCount}</span>
@@ -1283,13 +1340,13 @@
                 <div class="p-5 flex flex-col grow justify-between space-y-4">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
-                            <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-400 transition">${g.title}</h3>
+                            <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-400 transition">${escapeHtml(g.title)}</h3>
                             ${isAdmin ? `<button onclick="deleteGemPost('${g.id}')" class="text-rose-500 hover:text-rose-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
-                            <span class="px-2 py-0.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">${g.cert || 'Certified'}</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${g.treatment || 'Natural'}</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${g.origin}</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">${escapeHtml(g.cert || 'Certified')}</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(g.treatment || 'Natural')}</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(g.origin)}</span>
                         </div>
                     </div>
                     <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1431,7 +1488,7 @@
             <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                 <img src="${normalizeImageUrl(item.image)}" onerror="this.src='${FALLBACK_GEM_IMAGE}'" class="w-16 h-16 rounded-xl object-cover shrink-0">
                 <div class="grow min-w-0">
-                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${item.title}</div>
+                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
                     <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • Rs.${Number(item.price).toLocaleString()}</div>
                     <div class="flex items-center justify-between mt-2">
                         <div class="flex items-center gap-1.5">
@@ -1449,9 +1506,20 @@
         const cart = getCart();
         if (!cart.length) return;
 
+        if (!currentUser) {
+            toggleCartDrawer(false);
+            showToast('Please sign in or create an account to place your order.');
+            openAuthModal('login', () => {
+                toggleCartDrawer(true);
+                checkoutCart(status);
+            });
+            return;
+        }
+
         const mobile = document.getElementById('checkoutMobile').value.trim();
         const address = document.getElementById('checkoutAddress').value.trim();
         if (!mobile || !address) {
+            toggleCartDrawer(true);
             showToast('Please enter both mobile number and delivery address.');
             return;
         }
@@ -1461,7 +1529,7 @@
 
         const order = {
             orderId: 'ORD-' + Date.now(),
-            customer: currentUser?.username || 'guest',
+            customer: currentUser.username || 'customer',
             mobile,
             address,
             items: cart,
@@ -1476,7 +1544,11 @@
             orders.unshift(order);
             saveState(STORAGE_KEYS.ORDERS, orders);
             saveState(STORAGE_KEYS.CART, []);
-            renderCart(); renderOrdersDashboard(); renderOrders(); updateStats();
+            renderCart(); updateStats();
+            if (currentUser?.role === 'admin') {
+                renderOrdersDashboard();
+                renderOrders();
+            }
             toggleCartDrawer(false);
             showToast(`Order placed (${status})! Total: Rs.${order.total.toLocaleString()}`);
         } catch {
@@ -1516,43 +1588,43 @@
         return Number.isNaN(t) ? 0 : t;
     }
 
-  function escapeHtml(value) {
-    return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-function getOrderTotalRs(order) {
-    const raw =
-        order?.totalrs ??
-        order?.totalRs ??
-        order?.TotalRs ??
-        order?.total_rs ??
-        order?.total ??
-        order?.totalAmount ??
-        0;
-    const num = typeof raw === 'number' ?
-        raw :
-        Number(String(raw).replace(/[^0-9.-]/g, ''));
-    return Number.isFinite(num) ? num : 0;
-}
+    function getOrderTotalRs(order) {
+        const raw =
+            order?.totalrs ??
+            order?.totalRs ??
+            order?.TotalRs ??
+            order?.total_rs ??
+            order?.total ??
+            order?.totalAmount ??
+            0;
+        const num = typeof raw === 'number'
+            ? raw
+            : Number(String(raw).replace(/[^0-9.-]/g, ''));
+        return Number.isFinite(num) ? num : 0;
+    }
 
-function renderOrders() {
-    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
-    const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
-    const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
-    
-    const filtered = orders
-        .filter(o => {
-            const matchesStatus = statusFilter === 'ALL' || o.status === statusFilter;
-            if (!matchesStatus) return false;
-            if (!query) return true;
-            
-            const totalRs = getOrderTotalRs(o);
-            const haystack = [
+    function renderOrders() {
+        const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+        const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
+        const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+
+        const filtered = orders
+            .filter(o => {
+                const matchesStatus = statusFilter === 'ALL' || o.status === statusFilter;
+                if (!matchesStatus) return false;
+                if (!query) return true;
+
+                const totalRs = getOrderTotalRs(o);
+                const haystack = [
                     o.orderId,
                     o.customer,
                     o.mobile,
@@ -1561,36 +1633,36 @@ function renderOrders() {
                     formatOrderDate(o.createdAt),
                     String(totalRs)
                 ]
-                .join(' ')
-                .toLowerCase();
-            
-            return haystack.includes(query);
-        })
-        .sort((a, b) => {
-    const rankDiff = getOrderStatusRank(a.status) - getOrderStatusRank(b.status);
-    if (rankDiff !== 0) return rankDiff;
-    return compareOrderDateDesc(a, b);
-});
-    
-    const container = document.getElementById('ordersListContainer');
-    if (!container) return;
-    
-    if (!filtered.length) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
-        return;
-    }
-    
-    container.innerHTML = filtered.map(o => {
-        const itemCount = Array.isArray(o.items) ?
-            o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0) :
-            0;
-        const totalRs = getOrderTotalRs(o);
-        const formattedTotal = totalRs.toLocaleString(undefined, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-        
-        return `
+                    .join(' ')
+                    .toLowerCase();
+
+                return haystack.includes(query);
+            })
+            .sort((a, b) => {
+                const rankDiff = getOrderStatusRank(a.status) - getOrderStatusRank(b.status);
+                if (rankDiff !== 0) return rankDiff;
+                return compareOrderDateDesc(a, b);
+            });
+
+        const container = document.getElementById('ordersListContainer');
+        if (!container) return;
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(o => {
+            const itemCount = Array.isArray(o.items)
+                ? o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0)
+                : 0;
+            const totalRs = getOrderTotalRs(o);
+            const formattedTotal = totalRs.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            return `
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -1606,15 +1678,15 @@ function renderOrders() {
                     </div>
                     ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 break-words"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(o.address)}</div>` : ''}
                 </div>
-                                <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
+                <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
                     <span class="px-2.5 py-1 rounded-lg text-[12px] font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
                     <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-600 border border-gray-800/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
                         <i class="fa-solid fa-up-right-from-square"></i> Open Details
                     </button>
                 </div>
             </div>`;
-    }).join('');
-}
+        }).join('');
+    }
 
     function renderOrderDetails(orderId) {
         const order = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i)).find(o => String(o.orderId) === String(orderId));
@@ -1640,7 +1712,7 @@ function renderOrders() {
                 <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                     <img src="${normalizeImageUrl(item.image)}" onerror="this.src='${FALLBACK_GEM_IMAGE}'" class="w-16 h-16 rounded-xl object-cover shrink-0">
                     <div class="grow min-w-0">
-                        <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${item.title}</div>
+                        <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
                         <div class="text-xs text-slate-500 font-mono mt-0.5">${item.carat.toFixed(2)} ct • Rs.${item.price.toLocaleString()} × ${item.qty}</div>
                     </div>
                     <div class="text-right font-mono font-black text-sky-400 text-sm">Rs.${(item.price * item.qty).toLocaleString()}</div>
@@ -1673,7 +1745,18 @@ function renderOrders() {
 
     function getOrderTotal(order = {}, items = null) {
         const list = items ?? normalizeOrderItems(order);
-        const direct = parseNumber(order.total ?? order.totalAmount ?? order.grandTotal ?? order.subtotal ?? order.amount ?? 0);
+        const direct = parseNumber(
+            order.totalrs ??
+            order.totalRs ??
+            order.TotalRs ??
+            order.total_rs ??
+            order.total ??
+            order.totalAmount ??
+            order.grandTotal ??
+            order.subtotal ??
+            order.amount ??
+            0
+        );
         return direct > 0 ? direct : list.reduce((sum, item) => sum + parseNumber(item.price) * Math.max(1, Number(item.qty || 1)), 0);
     }
 
@@ -1703,7 +1786,7 @@ function renderOrders() {
         const prev = target.status;
         target.status = status;
         saveState(STORAGE_KEYS.ORDERS, orders);
-        renderOrdersDashboard(); renderOrders();
+        renderOrdersDashboard(); renderOrders(); updateStats();
         if (String(activeOrderDetailId) === String(orderId)) renderOrderDetails(orderId);
 
         if (!isApiConfigured()) { showToast(`Updated locally to ${status}`); return; }
@@ -1714,69 +1797,72 @@ function renderOrders() {
         } catch (err) {
             target.status = prev;
             saveState(STORAGE_KEYS.ORDERS, orders);
-            renderOrdersDashboard(); renderOrders();
+            renderOrdersDashboard(); renderOrders(); updateStats();
             if (String(activeOrderDetailId) === String(orderId)) renderOrderDetails(orderId);
             showToast(`Sheet update failed: ${err.message}`);
         }
     }
 
-const ORDER_STATUS_PRIORITY = {
-    pending: 0,
-    confirmed: 1,
-    processing: 2,
-    shipped: 3,
-    delivered: 4,
-    cancelled: 5
-};
+    const ORDER_STATUS_PRIORITY = {
+        pending: 0,
+        confirmed: 1,
+        processing: 2,
+        shipped: 3,
+        delivered: 4,
+        cancelled: 5
+    };
 
-function getOrderStatusRank(status) {
-    const key = String(status ?? '').trim().toLowerCase();
-    return Object.prototype.hasOwnProperty.call(ORDER_STATUS_PRIORITY, key) ?
-        ORDER_STATUS_PRIORITY[key] :
-        99;
-}
+    function getOrderStatusRank(status) {
+        const key = String(status ?? '').trim().toLowerCase();
+        return Object.prototype.hasOwnProperty.call(ORDER_STATUS_PRIORITY, key)
+            ? ORDER_STATUS_PRIORITY[key]
+            : 99;
+    }
 
-function compareOrderDateDesc(a, b) {
-    const ta = getOrderTimestamp(a?.createdAt);
-    const tb = getOrderTimestamp(b?.createdAt);
-    if (ta !== tb) return tb - ta;
-    
-    // Fallback if either date string is unparseable (Z -> A)
-    const sa = String(a?.createdAt ?? '');
-    const sb = String(b?.createdAt ?? '');
-    if (sa !== sb) return sb.localeCompare(sa);
-    
-    return String(b?.orderId ?? '').localeCompare(String(a?.orderId ?? ''));
-}
+    function compareOrderDateDesc(a, b) {
+        const ta = getOrderTimestamp(a?.createdAt);
+        const tb = getOrderTimestamp(b?.createdAt);
+        if (ta !== tb) return tb - ta;
 
+        const sa = String(a?.createdAt ?? '');
+        const sb = String(b?.createdAt ?? '');
+        if (sa !== sb) return sb.localeCompare(sa);
 
+        return String(b?.orderId ?? '').localeCompare(String(a?.orderId ?? ''));
+    }
 
-   function updateStats() {
-    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
-    const pendingCount = orders.filter(
-        o => String(o.status ?? '').trim().toLowerCase() === 'pending'
-    ).length;
-    
-    document.getElementById('statTotalGems').textContent = getGems().length;
-    
-    const pendingEl = document.getElementById('statPendingOrders') || document.getElementById('statTotalOrders');
-    if (pendingEl) pendingEl.textContent = pendingCount;
-}
+    function updateStats() {
+        const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+        const pendingCount = orders.filter(
+            o => String(o.status ?? '').trim().toLowerCase() === 'pending'
+        ).length;
 
-function openPendingOrders() {
-    const filter = document.getElementById('orderStatusFilter');
-    if (filter) filter.value = 'Pending';
-    switchView('orders');
-    renderOrders();
-}
+        document.getElementById('statTotalGems').textContent = getGems().length;
+
+        const pendingEl = document.getElementById('statPendingOrders') || document.getElementById('statTotalOrders');
+        if (pendingEl) pendingEl.textContent = pendingCount;
+    }
+
+    function openPendingOrders() {
+        if (currentUser?.role !== 'admin') return;
+        const filter = document.getElementById('orderStatusFilter');
+        if (filter) filter.value = 'Pending';
+        switchView('orders');
+        renderOrders();
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
         try { window.history.replaceState({ view: 'marketplace' }, '', '#marketplace'); } catch {}
         applyBrandLogo();
         initUsers();
         const savedSession = loadState(STORAGE_KEYS.SESSION, null);
-        if (savedSession) startSession(savedSession);
-        else { renderCategories(); renderGems(); renderOrdersDashboard(); updateStats(); updateHeaderBackBtn(); }
+        if (savedSession) {
+            startSession(savedSession);
+        } else {
+            updateHeaderAuthUI();
+            renderCategories(); renderGems(); renderCart(); updateStats(); updateHeaderBackBtn();
+            if (isApiConfigured()) syncFromServer();
+        }
     });
 </script>
 </body>
