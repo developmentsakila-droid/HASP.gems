@@ -907,8 +907,6 @@ function normalizeImageUrl(url) {
 }
 
 function handleGemImgError(img) {
-  if (!img || img.dataset.failed === '1') return;
-  
   try {
     const candidates = JSON.parse(img.dataset.candidates || '[]');
     const nextIdx = Number(img.dataset.candIdx || '0') + 1;
@@ -918,22 +916,7 @@ function handleGemImgError(img) {
       return;
     }
   } catch {}
-  
-  img.dataset.failed = '1';
-  const wrapper = img.parentElement;
-  if (wrapper) {
-    wrapper.innerHTML = renderNotImageHtml();
-  }
-}
-
-
-function sanitizeMediaUrl(url) {
-  const s = String(url || '').trim();
-  if (!s) return '';
-  if (location.protocol === 'https:' && s.startsWith('http://')) {
-    return 'https://' + s.slice(7);
-  }
-  return s;
+  img.outerHTML = renderNotImageHtml();
 }
 
 function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
