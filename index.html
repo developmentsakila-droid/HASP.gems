@@ -193,7 +193,7 @@
             <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
         </section>
 
-        <section id="gemsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-5"></section>
+        <section id="gemsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
         <div id="emptyGemsState" class="hidden text-center py-16 px-4 glass-card dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
             <i class="fa-solid fa-gem text-4xl text-slate-400 mb-3"></i>
@@ -936,7 +936,7 @@
             const hasVideo = Boolean(String(g.video || '').trim());
             const thumbUrl = normalizeImageUrl(g.image);
             return `
-            <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+            <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
                 <div onclick="openGemDetails('${g.id}')" class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden cursor-pointer">
                     <img src="${thumbUrl}" onerror="this.src='${FALLBACK_GEM_IMAGE}'" alt="${g.title}" class="w-full h-full object-cover">
                     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-300 text-[10px] font-extrabold uppercase">${g.category}</span>
