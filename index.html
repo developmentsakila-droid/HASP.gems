@@ -145,7 +145,7 @@
         </div>
     </div>
 
-    <div class="flex items-center gap-2 justify-center pb-2.5 px-4">
+    <div class="flex items-center gap-2 justify-center pb-2.5 px-4 flex-wrap">
         <button id="addPostHeaderBtn" onclick="openAddGemModal()" class="hidden px-3.5 py-2 btn-gem-primary text-white font-extrabold rounded-2xl text-xs items-center gap-1.5 shadow-md">
             <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Add Gem Post</span>
         </button>
@@ -157,6 +157,10 @@
         <button id="navOrdersBtn" onclick="switchView('orders')" class="px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
             <i class="fa-solid fa-clipboard-list text-amber-500"></i>
             <span class="sm:inline">Orders</span>
+        </button>
+        <button id="navUsersBtn" onclick="switchView('users')" class="hidden px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+            <i class="fa-solid fa-users text-cyan-500"></i>
+            <span class="sm:inline">Users</span>
         </button>
     </div>
 </header>
@@ -383,6 +387,69 @@
             <div class="lg:col-span-2 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-lg space-y-4">
                 <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">Gemstones in Order</h3>
                 <div id="detailItemsContainer" class="space-y-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= USER MANAGEMENT PANEL ================= -->
+    <section id="usersView" class="hidden space-y-6">
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Admin Panel</span>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">User Management</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Add new customers or admin accounts and manage existing users.</p>
+            </div>
+            <button onclick="goBack()" class="px-4 py-2.5 rounded-xl bg-sky-100 dark:bg-sky-900 hover:bg-sky-200 dark:hover:bg-sky-800 text-sky-900 dark:text-sky-100 text-xs font-extrabold flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl h-fit space-y-4">
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-sky-400"></i> Add New User
+                </h3>
+
+                <form id="adminAddUserForm" onsubmit="handleAdminAddUser(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Full Name *</label>
+                        <input type="text" id="newUserName" required placeholder="e.g. Kamal Perera" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username / Email *</label>
+                        <input type="text" id="newUserUsername" required placeholder="e.g. kamal@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password *</label>
+                        <input type="password" id="newUserPassword" required placeholder="Create password" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Role *</label>
+                        <select id="newUserRole" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="customer">Customer</option>
+                            <option value="admin">Admin / Seller</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="adminAddUserBtn" class="w-full py-3 btn-gem-primary text-white font-extrabold rounded-xl text-xs shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Create User
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-7 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">
+                        Registered Users (<span id="totalUsersCount">0</span>)
+                    </h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="userSearchInput" oninput="renderUsers()" placeholder="Search users..." class="px-3.5 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                        <button type="button" onclick="syncFromServer()" class="px-3 py-2 btn-gem-primary text-white rounded-xl text-xs font-extrabold">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="usersListContainer" class="space-y-3"></div>
             </div>
         </div>
     </section>
@@ -711,6 +778,10 @@
     function switchView(view, options = {}) {
         const { fromPopState = false, replace = false } = options;
 
+        if (view === 'users' && currentUser?.role !== 'admin') {
+            view = 'marketplace';
+        }
+
         if (!fromPopState && !replace && view !== currentView) {
             viewHistory.push({
                 view: currentView,
@@ -727,28 +798,21 @@
         const isOrders = view === 'orders';
         const isOrderDetails = view === 'order-details';
         const isGemDetails = view === 'gem-details';
+        const isUsers = view === 'users';
 
-        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders || isOrderDetails || isGemDetails);
+        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders || isOrderDetails || isGemDetails || isUsers);
         document.getElementById('gemDetailsView').classList.toggle('hidden', !isGemDetails);
         document.getElementById('ordersView').classList.toggle('hidden', !isOrders);
         document.getElementById('orderDetailsView').classList.toggle('hidden', !isOrderDetails);
+        document.getElementById('usersView').classList.toggle('hidden', !isUsers);
 
         const marketBtn = document.getElementById('navMarketBtn');
         const ordersBtn = document.getElementById('navOrdersBtn');
+        const usersBtn = document.getElementById('navUsersBtn');
         const activeClass = 'px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-sky-800 text-white shadow-sm transition';
         const idleClass = 'px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
 
-        if (isOrders || isOrderDetails) {
-            ordersBtn.className = activeClass;
-            marketBtn.className = idleClass;
-        } else {
-            marketBtn.className = activeClass;
-            ordersBtn.className = idleClass;
-        }
-
-        if (isOrders) { renderOrdersDashboard(); renderOrders(); }
-        else if (isOrderDetails && activeOrderDetailId) renderOrderDetails(activeOrderDetailId);
-        else if (isGemDetails && activeGemDetailId) renderGemDetails(activeGemDetailId);
+       
 
         updateHeaderBackBtn();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -810,11 +874,20 @@
         }
         icon.classList.add('fa-spin');
         try {
-            const [gemsRes, ordersRes] = await Promise.all([apiGet('getGems'), apiGet('getOrders')]);
+            const requests = [apiGet('getGems'), apiGet('getOrders')];
+            const isAdmin = currentUser?.role === 'admin';
+            if (isAdmin) requests.push(apiGet('getUsers'));
+
+            const results = await Promise.all(requests);
+            const [gemsRes, ordersRes, usersRes] = results;
+
             if (gemsRes.ok && Array.isArray(gemsRes.gems)) saveState(STORAGE_KEYS.GEMS, gemsRes.gems);
             if (ordersRes.ok && Array.isArray(ordersRes.orders)) saveState(STORAGE_KEYS.ORDERS, ordersRes.orders);
+            if (usersRes && usersRes.ok && Array.isArray(usersRes.users)) saveState(STORAGE_KEYS.USERS, usersRes.users);
+
             dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
             renderGems(); renderOrdersDashboard(); renderOrders();
+            if (isAdmin) renderUsers();
             if (activeOrderDetailId && !document.getElementById('orderDetailsView').classList.contains('hidden')) renderOrderDetails(activeOrderDetailId);
             if (activeGemDetailId && !document.getElementById('gemDetailsView').classList.contains('hidden')) renderGemDetails(activeGemDetailId);
             updateStats();
@@ -923,13 +996,14 @@
         document.getElementById('authOverlay').classList.add('hidden');
         document.getElementById('userGreeting').textContent = `${user.name} (${user.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
         const isAdmin = user.role === 'admin';
-        ['addPostHeaderBtn', 'navOrdersBtn', 'navMarketBtn', 'od'].forEach(id => {
+        ['addPostHeaderBtn', 'navOrdersBtn', 'navUsersBtn', 'navMarketBtn', 'od'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.toggle('hidden', !isAdmin);
             el.classList.toggle('flex', isAdmin);
         });
         renderCategories(); renderGems(); renderCart(); renderOrdersDashboard(); updateStats();
+        if (isAdmin) renderUsers();
         updateHeaderBackBtn();
         syncFromServer();
     }
@@ -943,6 +1017,105 @@
         updateHeaderBackBtn();
     }
 
+    // ================= USER MANAGEMENT PANEL =================
+    function renderUsers() {
+        const container = document.getElementById('usersListContainer');
+        const countEl = document.getElementById('totalUsersCount');
+        if (!container) return;
+
+        const query = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
+        const users = loadState(STORAGE_KEYS.USERS, []);
+        const filtered = users.filter(u =>
+            !query || `${u.name || ''} ${u.username || ''} ${u.role || ''}`.toLowerCase().includes(query)
+        );
+
+        if (countEl) countEl.textContent = users.length;
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">No users found.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(u => {
+            const isAdminRole = String(u.role || '').toLowerCase() === 'admin';
+            const isSelf = currentUser && String(currentUser.username).toLowerCase() === String(u.username).toLowerCase();
+            return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${u.name || u.username}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${isAdminRole ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' : 'bg-sky-500/15 text-sky-400 border-sky-500/30'}">
+                            ${isAdminRole ? 'Admin' : 'Customer'}
+                        </span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 font-mono truncate mt-0.5">${u.username}</div>
+                </div>
+                ${isSelf
+                    ? `<span class="text-[10px] font-bold text-slate-400 px-2">Current</span>`
+                    : `<button onclick="deleteUserAccount('${String(u.username).replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 flex items-center justify-center shrink-0 transition" title="Delete user">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>`
+                }
+            </div>`;
+        }).join('');
+    }
+
+    async function handleAdminAddUser(e) {
+        e.preventDefault();
+        const btn = document.getElementById('adminAddUserBtn');
+        const name = document.getElementById('newUserName').value.trim();
+        const username = document.getElementById('newUserUsername').value.trim().toLowerCase();
+        const password = document.getElementById('newUserPassword').value.trim();
+        const role = document.getElementById('newUserRole').value;
+
+        btn.disabled = true;
+        try {
+            if (isApiConfigured()) {
+                const res = await apiPost('addUser', { name, username, password, role });
+                if (!res || !res.ok) {
+                    showToast(res?.error || 'Failed to add user.');
+                    return;
+                }
+            }
+            const users = loadState(STORAGE_KEYS.USERS, []);
+            if (users.some(u => String(u.username).toLowerCase() === username)) {
+                showToast('Username already exists.');
+                return;
+            }
+            users.push({ name, username, role, createdAt: new Date().toISOString() });
+            saveState(STORAGE_KEYS.USERS, users);
+            e.target.reset();
+            renderUsers();
+            showToast(`User "${name}" created!`);
+        } catch {
+            showToast('Network error while creating user.');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function deleteUserAccount(username) {
+        if (!confirm(`Delete user "${username}"?`)) return;
+        try {
+            if (isApiConfigured()) {
+                const res = await apiPost('deleteUser', { username });
+                if (!res || !res.ok) {
+                    showToast(res?.error || 'Failed to delete user.');
+                    return;
+                }
+            }
+            const updated = loadState(STORAGE_KEYS.USERS, []).filter(
+                u => String(u.username).toLowerCase() !== String(username).toLowerCase()
+            );
+            saveState(STORAGE_KEYS.USERS, updated);
+            renderUsers();
+            showToast(`Removed user "${username}".`);
+        } catch {
+            showToast('Failed to delete user from server.');
+        }
+    }
+
+    // ================= GEMS & MARKETPLACE =================
     function getGems() {
         const stored = loadState(STORAGE_KEYS.GEMS, null);
         if (!stored || !Array.isArray(stored) || stored.length === 0) {
@@ -1147,6 +1320,7 @@
         }
     }
 
+    // ================= CART & ORDERS =================
     function getCart() { return loadState(STORAGE_KEYS.CART, []); }
 
     function addToCart(gemId) {
