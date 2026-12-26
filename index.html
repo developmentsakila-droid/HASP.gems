@@ -194,7 +194,7 @@
         <div class="bg-gradient-to-r from-[#135162] via-sky-700 to-slate-900 rounded-2xl p-3 sm:p-3 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3111 Rare Ceylon Gemstones</h2>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3 Rare Ceylon Gemstones</h2>
                 <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
             </div>
             <div class="flex gap-3 shrink-0">
@@ -907,6 +907,8 @@ function normalizeImageUrl(url) {
 }
 
 function handleGemImgError(img) {
+  if (!img || img.dataset.failed === '1') return;
+  
   try {
     const candidates = JSON.parse(img.dataset.candidates || '[]');
     const nextIdx = Number(img.dataset.candIdx || '0') + 1;
@@ -916,7 +918,22 @@ function handleGemImgError(img) {
       return;
     }
   } catch {}
-  img.outerHTML = renderNotImageHtml();
+  
+  img.dataset.failed = '1';
+  const wrapper = img.parentElement;
+  if (wrapper) {
+    wrapper.innerHTML = renderNotImageHtml();
+  }
+}
+
+
+function sanitizeMediaUrl(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  if (location.protocol === 'https:' && s.startsWith('http://')) {
+    return 'https://' + s.slice(7);
+  }
+  return s;
 }
 
 function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
