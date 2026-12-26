@@ -194,7 +194,7 @@
         <div class="bg-gradient-to-r from-[#135162] via-sky-700 to-slate-900 rounded-2xl p-3 sm:p-3 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover5555 Rare Ceylon Gemstones</h2>
                 <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
             </div>
             <div class="flex gap-3 shrink-0">
@@ -752,8 +752,8 @@
             origin: 'Ratnapura, Sri Lanka',
             cert: 'GIA Certified',
             treatment: 'Unheated / Natural',
-            image: FALLBACK_GEM_IMAGE,
-            images: [FALLBACK_GEM_IMAGE, 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'],
+            //image: FALLBACK_GEM_IMAGE,
+            //images: [FALLBACK_GEM_IMAGE, 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'],
             video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             desc: 'Velvety cornflower to royal blue hue with exceptional eye-clean clarity and precision oval cut.',
             createdAt: Date.now() - 500000
@@ -837,7 +837,7 @@
 
     function getGemMediaList(gem) {
         const list = [];
-        const mainImg = normalizeImageUrl(gem.image || FALLBACK_GEM_IMAGE);
+        const mainImg = normalizeImageUrl(gem.image);
         const extraImgs = parseUrlList(gem.images).map(normalizeImageUrl);
         const allImgs = Array.from(new Set([mainImg, ...extraImgs].filter(Boolean)));
         allImgs.forEach((url, i) => list.push({ type: 'image', url, thumb: url, label: `Photo ${i + 1}` }));
