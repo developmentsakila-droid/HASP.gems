@@ -720,12 +720,15 @@
         localStorage.setItem(key, JSON.stringify(val));
     }
 
-    function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        setTimeout(() => el.classList.add('hidden'), 2800);
-    }
+function showToast(msg, variant = 'default') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = variant === 'error' ?
+    'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-rose-600 dark:bg-rose-900 text-white text-sl font-extrabold shadow-2xl' :
+    'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-900 text-white text-sl font-extrabold shadow-2xl';
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+}
 
     function extractDriveFileId(url) {
         const s = String(url || '').trim();
@@ -1507,14 +1510,10 @@
         if (!cart.length) return;
 
         if (!currentUser) {
-            toggleCartDrawer(false);
-            showToast('Please sign in or create an account to place your order.');
-            openAuthModal('login', () => {
-                toggleCartDrawer(true);
-                checkoutCart(status);
-            });
-            return;
-        }
+  //toggleCartDrawer(false);
+  showToast('Please sign in or create an account to place your order.', 'error');
+  return;
+}
 
         const mobile = document.getElementById('checkoutMobile').value.trim();
         const address = document.getElementById('checkoutAddress').value.trim();
