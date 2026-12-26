@@ -89,6 +89,14 @@
                 <input type="text" id="regUser" required placeholder="e.g. kamal@example.com" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number</label>
+                <input type="tel" id="regMobile" required placeholder="e.g. +94 77 123 4567" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address</label>
+                <textarea id="regAddress" rows="2" required placeholder="Street, city, postal code" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
+            </div>
+            <div>
                 <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password</label>
                 <input type="password" id="regPass" required placeholder="Create password" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
@@ -313,7 +321,7 @@
 
         <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
             <form onsubmit="event.preventDefault(); renderOrders();" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" id="orderSearchInput" oninput="renderOrders()" placeholder="Search Order ID or customer..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                <input type="text" id="orderSearchInput" oninput="renderOrders()" placeholder="Search Order ID, customer, mobile, address..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                 <select id="orderStatusFilter" onchange="renderOrders()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
                     <option value="ALL">All Statuses</option>
                     <option value="Pending">Pending</option>
@@ -355,11 +363,19 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-lg space-y-4">
-                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">Summary & Status</h3>
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400">Summary, Delivery & Status</h3>
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
                         <span class="text-slate-500">Customer</span>
                         <span id="detailCustomer" class="font-bold text-slate-900 dark:text-white"></span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
+                        <span class="text-slate-500">Mobile No</span>
+                        <span id="detailMobile" class="font-mono font-bold text-slate-900 dark:text-white"></span>
+                    </div>
+                    <div class="py-1.5 border-b border-slate-200/70 dark:border-slate-800 space-y-1">
+                        <div class="text-slate-500">Delivery Address</div>
+                        <div id="detailAddress" class="font-semibold text-slate-900 dark:text-white leading-relaxed"></div>
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
                         <span class="text-slate-500">Date Placed</span>
@@ -418,6 +434,14 @@
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username / Email *</label>
                         <input type="text" id="newUserUsername" required placeholder="e.g. kamal@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number</label>
+                        <input type="tel" id="newUserMobile" placeholder="e.g. +94 77 123 4567" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address</label>
+                        <textarea id="newUserAddress" rows="2" placeholder="Street, city, postal code" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500"></textarea>
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password *</label>
@@ -588,7 +612,18 @@
     <div id="cartItemsContainer" class="grow overflow-y-auto p-5 space-y-3"></div>
 
     <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 space-y-3">
-        <div class="flex items-center justify-between text-sm font-bold">
+        <div class="space-y-2">
+            <div>
+                <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number *</label>
+                <input type="tel" id="checkoutMobile" required placeholder="e.g. +94 77 123 4567" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            <div>
+                <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address *</label>
+                <textarea id="checkoutAddress" rows="2" required placeholder="Street, city, postal code" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between text-sm font-bold pt-1">
             <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
             <span id="cartSubtotal" class="text-xl font-black text-sky-400 font-mono">Rs. 0.00</span>
         </div>
@@ -606,8 +641,6 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbwB6d2j_ob4yHjjnxfwIzV_7419PVTa6ChhCVlr86Wc1cDX6xihW9B_tDkIhflFN9hQbg/exec";
     const API_KEY = "";
     const DELETE_PASSWORD = "admin";
-
-    // Paste your transparent PNG logo URL or Google Drive share link here
     const LOGO_URL = "";
 
     const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"];
@@ -687,7 +720,6 @@
         setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    // ================= GOOGLE DRIVE & BRAND LOGO HELPERS =================
     function extractDriveFileId(url) {
         const s = String(url || '').trim();
         if (!s) return null;
@@ -755,7 +787,6 @@
         return list;
     }
 
-    // ================= VIEW NAVIGATION & MOBILE BACK SUPPORT =================
     function isCartOpen() {
         return !document.getElementById('cartDrawer').classList.contains('translate-x-full');
     }
@@ -875,7 +906,7 @@
             switchView('marketplace', { fromPopState: true });
         }
     });
-    
+
     function openGemDetails(gemId) { activeGemDetailId = String(gemId); switchView('gem-details'); }
     function openOrderDetails(orderId) { activeOrderDetailId = String(orderId); switchView('order-details'); }
 
@@ -945,7 +976,7 @@
     function initUsers() {
         const users = loadState(STORAGE_KEYS.USERS, []);
         if (!users.some(u => u.username === 'admin')) {
-            users.push({ name: 'Store Admin', username: 'admin', password: 'admin123', role: 'admin' });
+            users.push({ name: 'Store Admin', username: 'admin', password: 'admin123', role: 'admin', mobile: '', address: '' });
             saveState(STORAGE_KEYS.USERS, users);
         }
     }
@@ -983,26 +1014,35 @@
         e.preventDefault();
         const name = document.getElementById('regName').value.trim();
         const username = document.getElementById('regUser').value.trim().toLowerCase();
+        const mobile = document.getElementById('regMobile').value.trim();
+        const address = document.getElementById('regAddress').value.trim();
         const password = document.getElementById('regPass').value.trim();
         const btn = document.getElementById('registerSubmitBtn');
         btn.disabled = true;
 
         try {
             if (isApiConfigured()) {
-                const res = await apiPost('register', { name, username, password });
+                const res = await apiPost('register', { name, username, password, mobile, address });
                 if (res.ok && res.user) { startSession(res.user); return; }
                 alert(res.error || 'Registration failed.');
                 return;
             }
             const users = loadState(STORAGE_KEYS.USERS, []);
             if (users.some(x => x.username.toLowerCase() === username)) { alert('Username already exists.'); return; }
-            const newUser = { name, username, password, role: 'customer' };
+            const newUser = { name, username, password, role: 'customer', mobile, address };
             users.push(newUser);
             saveState(STORAGE_KEYS.USERS, users);
             startSession(newUser);
         } finally {
             btn.disabled = false;
         }
+    }
+
+    function hydrateCheckoutContact() {
+        const mobileInput = document.getElementById('checkoutMobile');
+        const addressInput = document.getElementById('checkoutAddress');
+        if (mobileInput && !mobileInput.value && currentUser?.mobile) mobileInput.value = currentUser.mobile;
+        if (addressInput && !addressInput.value && currentUser?.address) addressInput.value = currentUser.address;
     }
 
     function startSession(user) {
@@ -1017,6 +1057,7 @@
             el.classList.toggle('hidden', !isAdmin);
             el.classList.toggle('flex', isAdmin);
         });
+        hydrateCheckoutContact();
         renderCategories(); renderGems(); renderCart(); renderOrdersDashboard(); updateStats();
         if (isAdmin) renderUsers();
         updateHeaderBackBtn();
@@ -1032,7 +1073,6 @@
         updateHeaderBackBtn();
     }
 
-    // ================= USER MANAGEMENT PANEL =================
     function renderUsers() {
         const container = document.getElementById('usersListContainer');
         const countEl = document.getElementById('totalUsersCount');
@@ -1041,7 +1081,7 @@
         const query = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
         const users = loadState(STORAGE_KEYS.USERS, []);
         const filtered = users.filter(u =>
-            !query || `${u.name || ''} ${u.username || ''} ${u.role || ''}`.toLowerCase().includes(query)
+            !query || `${u.name || ''} ${u.username || ''} ${u.role || ''} ${u.mobile || ''} ${u.address || ''}`.toLowerCase().includes(query)
         );
 
         if (countEl) countEl.textContent = users.length;
@@ -1055,15 +1095,17 @@
             const isAdminRole = String(u.role || '').toLowerCase() === 'admin';
             const isSelf = currentUser && String(currentUser.username).toLowerCase() === String(u.username).toLowerCase();
             return `
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-                <div class="min-w-0">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-1">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${u.name || u.username}</span>
                         <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${isAdminRole ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' : 'bg-sky-500/15 text-sky-400 border-sky-500/30'}">
                             ${isAdminRole ? 'Admin' : 'Customer'}
                         </span>
                     </div>
-                    <div class="text-[11px] text-slate-500 font-mono truncate mt-0.5">${u.username}</div>
+                    <div class="text-[11px] text-slate-500 font-mono truncate">${u.username}</div>
+                    ${u.mobile ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 font-mono"><i class="fa-solid fa-phone text-sky-400 mr-1"></i>${u.mobile}</div>` : ''}
+                    ${u.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${u.address}</div>` : ''}
                 </div>
                 ${isSelf
                     ? `<span class="text-[10px] font-bold text-slate-400 px-2">Current</span>`
@@ -1080,13 +1122,15 @@
         const btn = document.getElementById('adminAddUserBtn');
         const name = document.getElementById('newUserName').value.trim();
         const username = document.getElementById('newUserUsername').value.trim().toLowerCase();
+        const mobile = document.getElementById('newUserMobile').value.trim();
+        const address = document.getElementById('newUserAddress').value.trim();
         const password = document.getElementById('newUserPassword').value.trim();
         const role = document.getElementById('newUserRole').value;
 
         btn.disabled = true;
         try {
             if (isApiConfigured()) {
-                const res = await apiPost('addUser', { name, username, password, role });
+                const res = await apiPost('addUser', { name, username, password, role, mobile, address });
                 if (!res || !res.ok) {
                     showToast(res?.error || 'Failed to add user.');
                     return;
@@ -1097,7 +1141,7 @@
                 showToast('Username already exists.');
                 return;
             }
-            users.push({ name, username, role, createdAt: new Date().toISOString() });
+            users.push({ name, username, role, mobile, address, createdAt: new Date().toISOString() });
             saveState(STORAGE_KEYS.USERS, users);
             e.target.reset();
             renderUsers();
@@ -1130,7 +1174,6 @@
         }
     }
 
-    // ================= GEMS & MARKETPLACE =================
     function getGems() {
         const stored = loadState(STORAGE_KEYS.GEMS, null);
         if (!stored || !Array.isArray(stored) || stored.length === 0) {
@@ -1335,7 +1378,6 @@
         }
     }
 
-    // ================= CART & ORDERS =================
     function getCart() { return loadState(STORAGE_KEYS.CART, []); }
 
     function addToCart(gemId) {
@@ -1363,6 +1405,7 @@
     function removeFromCart(gemId) { saveState(STORAGE_KEYS.CART, getCart().filter(i => String(i.id) !== String(gemId))); renderCart(); }
 
     function toggleCartDrawer(open) {
+        if (open) hydrateCheckoutContact();
         document.getElementById('cartDrawerBackdrop').classList.toggle('hidden', !open);
         document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
     }
@@ -1402,12 +1445,22 @@
     async function checkoutCart(status = 'Pending') {
         const cart = getCart();
         if (!cart.length) return;
+
+        const mobile = document.getElementById('checkoutMobile').value.trim();
+        const address = document.getElementById('checkoutAddress').value.trim();
+        if (!mobile || !address) {
+            showToast('Please enter both mobile number and delivery address.');
+            return;
+        }
+
         const btn = document.getElementById('checkoutBtn');
         if (btn) btn.disabled = true;
 
         const order = {
             orderId: 'ORD-' + Date.now(),
             customer: currentUser?.username || 'guest',
+            mobile,
+            address,
             items: cart,
             total: cart.reduce((s, i) => s + i.price * i.qty, 0),
             status,
@@ -1466,7 +1519,7 @@
         const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
 
         const filtered = orders
-            .filter(o => (statusFilter === 'ALL' || o.status === statusFilter) && (!query || `${o.orderId} ${o.customer} ${o.status} ${formatOrderDate(o.createdAt)}`.toLowerCase().includes(query)))
+            .filter(o => (statusFilter === 'ALL' || o.status === statusFilter) && (!query || `${o.orderId} ${o.customer} ${o.mobile} ${o.address} ${o.status} ${formatOrderDate(o.createdAt)}`.toLowerCase().includes(query)))
             .sort((a, b) => getOrderTimestamp(b.createdAt) - getOrderTimestamp(a.createdAt));
 
         const container = document.getElementById('ordersListContainer');
@@ -1482,11 +1535,13 @@
                     </div>
                     <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
                         <span>Customer: <strong class="text-slate-700 dark:text-slate-200 text-sm font-semibold">${o.customer}</strong></span>
+                        ${o.mobile ? `<span>Mobile: <strong class="font-mono text-slate-700 dark:text-slate-200">${o.mobile}</strong></span>` : ''}
                         <span>Total: <strong class="font-mono font-bold text-sky-400">Rs.${o.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
                         <span>Order Date: <strong class="font-mono text-slate-600 dark:text-slate-300">${formatOrderDate(o.createdAt)}</strong></span>
                     </div>
+                    ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${o.address}</div>` : ''}
                 </div>
-                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-2 rounded-xl bg-sky-600/15 hover:bg-sky-600/25 text-sky-400 border border-sky-500/30 text-xs font-extrabold flex items-center gap-1.5 transition">
+                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-2 rounded-xl bg-sky-600/15 hover:bg-sky-600/25 text-sky-400 border border-sky-500/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
                     <i class="fa-solid fa-up-right-from-square"></i> Open Details
                 </button>
             </div>`).join('');
@@ -1503,6 +1558,8 @@
         badge.className = `px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(order.status)}`;
         document.getElementById('detailMetaLine').textContent = `Customer: ${order.customer} • Placed: ${dateStr}`;
         document.getElementById('detailCustomer').textContent = order.customer;
+        document.getElementById('detailMobile').textContent = order.mobile || 'Not provided';
+        document.getElementById('detailAddress').textContent = order.address || 'Not provided';
         document.getElementById('detailDate').textContent = dateStr;
         document.getElementById('detailCarats').textContent = order.items.reduce((s, i) => s + i.carat * i.qty, 0).toFixed(2) + ' ct';
         document.getElementById('detailTotal').textContent = 'Rs.' + order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1557,8 +1614,10 @@
         const customer = raw.customer ?? raw.Customer ?? raw.user ?? 'guest';
         const status = raw.status ?? raw.Status ?? 'Pending';
         const createdAt = raw.createdAt ?? raw.CreatedAt ?? raw.date ?? '';
+        const mobile = String(raw.mobile ?? raw.phone ?? raw.Mobile ?? '').trim();
+        const address = String(raw.address ?? raw.deliveryAddress ?? raw.Address ?? '').trim();
         const total = getOrderTotal(raw, items);
-        return { ...raw, orderId, customer, status, createdAt, items, total };
+        return { ...raw, orderId, customer, status, createdAt, mobile, address, items, total };
     }
 
     function handleDetailStatusSubmit(e) {
