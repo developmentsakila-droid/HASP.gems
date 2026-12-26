@@ -959,16 +959,16 @@
                             <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${g.origin}</span>
                         </div>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <div>
-                            <div class="text-[10px] font-extrabold uppercase text-slate-400">Price</div>
-                            <div class="text-lg font-black text-sky-600 dark:text-sky-400 font-mono">Rs.${Number(g.price).toLocaleString()}</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="openGemDetails('${g.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold">Details</button>
-                            <button onclick="addToCart('${g.id}')" class="px-3.5 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Add</button>
-                        </div>
-                    </div>
+                   <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+        <div class="text-[10px] font-extrabold uppercase text-slate-400">Price</div>
+        <div class="text-lg font-black text-sky-600 dark:text-sky-400 font-mono">Rs.${Number(g.price).toLocaleString()}</div>
+    </div>
+    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+        <button onclick="openGemDetails('${g.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold text-center">Details</button>
+        <button onclick="addToCart('${g.id}')" class="px-3.5 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Add</button>
+    </div>
+</div>
                 </div>
             </article>`;
         }).join('');
