@@ -194,7 +194,7 @@
         <div class="bg-gradient-to-r from-[#135162] via-sky-700 to-slate-900 rounded-2xl p-3 sm:p-3 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3 Rare Ceylon Gemstones</h2>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover54 Rare Ceylon Gemstones</h2>
                 <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
             </div>
             <div class="flex gap-3 shrink-0">
@@ -1486,7 +1486,7 @@
         document.getElementById('gemMediaCount').textContent = activeGemMediaList.length;
 
         if (!activeGemMediaList.length) {
-            document.getElementById('gemMediaStage').innerHTML = renderNotImageHtml();
+            //document.getElementById('gemMediaStage').innerHTML = renderNotImageHtml();
             document.getElementById('gemMediaThumbnails').innerHTML = `<div class="text-xs font-bold text-slate-400">not image</div>`;
         } else {
             document.getElementById('gemMediaThumbnails').innerHTML = activeGemMediaList.map((m, idx) => `
