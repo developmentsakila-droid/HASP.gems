@@ -782,14 +782,22 @@
             view = 'marketplace';
         }
 
-        if (!fromPopState && !replace && view !== currentView) {
+        const isSameView = view === currentView &&
+            (view !== 'gem-details' || String(activeGemDetailId) === String(window.history.state?.gemId)) &&
+            (view !== 'order-details' || String(activeOrderDetailId) === String(window.history.state?.orderId));
+
+        if (!fromPopState && !replace && !isSameView) {
             viewHistory.push({
                 view: currentView,
                 gemId: activeGemDetailId,
                 orderId: activeOrderDetailId
             });
             try {
-                window.history.pushState({ view, gemId: activeGemDetailId, orderId: activeOrderDetailId }, '', `#${view}`);
+                window.history.pushState(
+                    { view, gemId: activeGemDetailId, orderId: activeOrderDetailId },
+                    '',
+                    `#${view}`
+                );
             } catch {}
         }
 
@@ -806,13 +814,16 @@
         document.getElementById('orderDetailsView').classList.toggle('hidden', !isOrderDetails);
         document.getElementById('usersView').classList.toggle('hidden', !isUsers);
 
-        const marketBtn = document.getElementById('navMarketBtn');
-        const ordersBtn = document.getElementById('navOrdersBtn');
-        const usersBtn = document.getElementById('navUsersBtn');
-        const activeClass = 'px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-sky-800 text-white shadow-sm transition';
-        const idleClass = 'px-3 py-2 flex items-center gap-1.5 rounded-2xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition';
-
-       
+        if (isGemDetails && activeGemDetailId) {
+            renderGemDetails(activeGemDetailId);
+        } else if (isOrderDetails && activeOrderDetailId) {
+            renderOrderDetails(activeOrderDetailId);
+        } else if (isOrders) {
+            renderOrdersDashboard();
+            renderOrders();
+        } else if (isUsers && currentUser?.role === 'admin') {
+            renderUsers();
+        }
 
         updateHeaderBackBtn();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -823,13 +834,9 @@
 
         if (viewHistory.length > 0) {
             const prev = viewHistory.pop();
-            activeGemDetailId = prev.gemId || activeGemDetailId;
-            activeOrderDetailId = prev.orderId || activeOrderDetailId;
-            ignoreNextPopState = true;
+            activeGemDetailId = prev.gemId ?? activeGemDetailId;
+            activeOrderDetailId = prev.orderId ?? activeOrderDetailId;
             switchView(prev.view, { fromPopState: true });
-            if (window.history.state && window.history.state.view) {
-                try { window.history.back(); } catch {}
-            }
             return;
         }
 
@@ -845,22 +852,30 @@
         }
 
         if (closeAnyOpenOverlay()) {
-            try { window.history.pushState({ view: currentView }, '', `#${currentView}`); } catch {}
+            try {
+                window.history.pushState(
+                    { view: currentView, gemId: activeGemDetailId, orderId: activeOrderDetailId },
+                    '',
+                    `#${currentView}`
+                );
+            } catch {}
             return;
         }
 
         if (viewHistory.length > 0) {
             const prev = viewHistory.pop();
-            activeGemDetailId = prev.gemId || activeGemDetailId;
-            activeOrderDetailId = prev.orderId || activeOrderDetailId;
+            activeGemDetailId = prev.gemId ?? activeGemDetailId;
+            activeOrderDetailId = prev.orderId ?? activeOrderDetailId;
             switchView(prev.view, { fromPopState: true });
         } else if (event.state && event.state.view) {
+            activeGemDetailId = event.state.gemId ?? activeGemDetailId;
+            activeOrderDetailId = event.state.orderId ?? activeOrderDetailId;
             switchView(event.state.view, { fromPopState: true });
         } else if (currentView !== 'marketplace') {
             switchView('marketplace', { fromPopState: true });
         }
     });
-
+    
     function openGemDetails(gemId) { activeGemDetailId = String(gemId); switchView('gem-details'); }
     function openOrderDetails(orderId) { activeOrderDetailId = String(orderId); switchView('order-details'); }
 
