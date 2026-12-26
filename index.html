@@ -184,14 +184,11 @@
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover Rare Ceylon Gemstones</h2>
                 <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas with secure cart checkout.</p>
             </div>
-            <div class="flex gap-3 shrink-0">
-                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center">
-                    <div class="text-xl font-black" id="statTotalGems">0</div>
-                    <div class="text-[10px] font-bold uppercase text-sky-200">Listed Gems</div>
-                </div>
-                <div id="od" class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 text-center cursor-pointer hover:bg-white/15 transition" onclick="switchView('orders')">
-                    <div class="text-xl font-black" id="statTotalOrders">0</div>
-                    <div class="text-[10px] font-bold uppercase text-sky-200">Orders</div>
+                <div class="flex gap-3 shrink-0">
+                   
+                <div id="od" class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
+                    <span class="order-1 text-[16px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
+                    <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-sky-200 leading-tight">Pending Orders</span>
                 </div>
             </div>
         </div>
@@ -208,6 +205,12 @@
                     <option value="price-high">Price: High to Low</option>
                     <option value="carat-high">Carat: Highest First</option>
                 </select>
+                
+                
+        <div class="bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-4 py-3 flex items-center justify-center gap-1.5">
+    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems :</span>
+    <span id="statTotalGems" class="text-xl font-black font-mono tabular-nums text-white leading-none">0</span>
+</div>       
             </div>
 
             <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
@@ -314,8 +317,8 @@
                 <div id="dashActiveOrders" class="text-2xl font-black text-amber-500 mt-1 font-mono">0</div>
             </div>
             <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
-                <div class="text-[10px] font-extrabold uppercase text-cyan-400">Delivered</div>
-                <div id="dashDeliveredOrders" class="text-2xl font-black text-cyan-400 mt-1 font-mono">0</div>
+                <div class="text-[10px] font-extrabold uppercase text-green-400">Delivered</div>
+                <div id="dashDeliveredOrders" class="text-2xl font-black text-green-400 mt-1 font-mono">0</div>
             </div>
         </div>
 
@@ -1485,12 +1488,12 @@
 
     function getStatusBadgeClass(status) {
         switch (status) {
-            case 'Delivered': return 'bg-sky-500/15 text-sky-400 border-sky-500/30';
-            case 'Shipped': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
+            case 'Delivered': return 'bg-green-500/15 text-green-400 border-gray-800/30';
+            case 'Shipped': return 'bg-cyan-500/15 text-cyan-400 border-gray-800/30';
             case 'Processing':
-            case 'Confirmed': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
-            case 'Cancelled': return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
-            default: return 'bg-slate-500/15 text-slate-300 border-slate-500/30';
+            case 'Confirmed': return 'bg-amber-500/15 text-amber-400 border-gray-800/30';
+            case 'Cancelled': return 'bg-rose-500/15 text-rose-400 border-gray-800/30';
+            default: return 'bg-slate-500/15 text-slate-300 border-gray-800/30';
         }
     }
 
@@ -1513,39 +1516,105 @@
         return Number.isNaN(t) ? 0 : t;
     }
 
-    function renderOrders() {
-        const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
-        const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
-        const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+  function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
-        const filtered = orders
-            .filter(o => (statusFilter === 'ALL' || o.status === statusFilter) && (!query || `${o.orderId} ${o.customer} ${o.mobile} ${o.address} ${o.status} ${formatOrderDate(o.createdAt)}`.toLowerCase().includes(query)))
-            .sort((a, b) => getOrderTimestamp(b.createdAt) - getOrderTimestamp(a.createdAt));
+function getOrderTotalRs(order) {
+    const raw =
+        order?.totalrs ??
+        order?.totalRs ??
+        order?.TotalRs ??
+        order?.total_rs ??
+        order?.total ??
+        order?.totalAmount ??
+        0;
+    const num = typeof raw === 'number' ?
+        raw :
+        Number(String(raw).replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(num) ? num : 0;
+}
 
-        const container = document.getElementById('ordersListContainer');
-        if (!filtered.length) { container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`; return; }
-
-        container.innerHTML = filtered.map(o => `
+function renderOrders() {
+    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+    const query = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
+    const statusFilter = document.getElementById('orderStatusFilter')?.value || 'ALL';
+    
+    const filtered = orders
+        .filter(o => {
+            const matchesStatus = statusFilter === 'ALL' || o.status === statusFilter;
+            if (!matchesStatus) return false;
+            if (!query) return true;
+            
+            const totalRs = getOrderTotalRs(o);
+            const haystack = [
+                    o.orderId,
+                    o.customer,
+                    o.mobile,
+                    o.address,
+                    o.status,
+                    formatOrderDate(o.createdAt),
+                    String(totalRs)
+                ]
+                .join(' ')
+                .toLowerCase();
+            
+            return haystack.includes(query);
+        })
+        .sort((a, b) => {
+    const rankDiff = getOrderStatusRank(a.status) - getOrderStatusRank(b.status);
+    if (rankDiff !== 0) return rankDiff;
+    return compareOrderDateDesc(a, b);
+});
+    
+    const container = document.getElementById('ordersListContainer');
+    if (!container) return;
+    
+    if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No matching orders found.</div>`;
+        return;
+    }
+    
+    container.innerHTML = filtered.map(o => {
+        const itemCount = Array.isArray(o.items) ?
+            o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0) :
+            0;
+        const totalRs = getOrderTotalRs(o);
+        const formattedTotal = totalRs.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+        
+        return `
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-1">
+                <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${o.orderId}</span>
-                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(o.status)}">${o.status}</span>
-                        <span class="text-[10px] font-bold text-slate-400">${o.items.reduce((s, i) => s + Number(i.qty || 1), 0)} item(s)</span>
+                        <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${escapeHtml(o.orderId)}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                        <span class="text-[10px] font-bold text-slate-400">${itemCount} item(s)</span>
                     </div>
                     <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span>Customer: <strong class="text-slate-700 dark:text-slate-200 text-sm font-semibold">${o.customer}</strong></span>
-                        ${o.mobile ? `<span>Mobile: <strong class="font-mono text-slate-700 dark:text-slate-200">${o.mobile}</strong></span>` : ''}
-                        <span>Total: <strong class="font-mono font-bold text-sky-400">Rs.${o.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
-                        <span>Order Date: <strong class="font-mono text-slate-600 dark:text-slate-300">${formatOrderDate(o.createdAt)}</strong></span>
+                        <span>Customer: <strong class="text-slate-700 dark:text-slate-200 text-sm font-semibold">${escapeHtml(o.customer)}</strong></span>
+                        ${o.mobile ? `<span>Mobile: <strong class="font-mono text-slate-700 dark:text-slate-200">${escapeHtml(o.mobile)}</strong></span>` : ''}
+                        <span>Total: <strong class="font-mono font-bold text-sky-400">Rs.${formattedTotal}</strong></span>
+                        <span>Order Date: <strong class="font-mono text-slate-600 dark:text-slate-300">${escapeHtml(formatOrderDate(o.createdAt))}</strong></span>
                     </div>
-                    ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${o.address}</div>` : ''}
+                    ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 break-words"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(o.address)}</div>` : ''}
                 </div>
-                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-2 rounded-xl bg-sky-600/15 hover:bg-sky-600/25 text-sky-400 border border-sky-500/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
-                    <i class="fa-solid fa-up-right-from-square"></i> Open Details
-                </button>
-            </div>`).join('');
-    }
+                                <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
+                    <span class="px-2.5 py-1 rounded-lg text-[12px] font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                    <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-600 border border-gray-800/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
+                        <i class="fa-solid fa-up-right-from-square"></i> Open Details
+                    </button>
+                </div>
+            </div>`;
+    }).join('');
+}
 
     function renderOrderDetails(orderId) {
         const order = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i)).find(o => String(o.orderId) === String(orderId));
@@ -1651,10 +1720,55 @@
         }
     }
 
-    function updateStats() {
-        document.getElementById('statTotalGems').textContent = getGems().length;
-        document.getElementById('statTotalOrders').textContent = loadState(STORAGE_KEYS.ORDERS, []).length;
-    }
+const ORDER_STATUS_PRIORITY = {
+    pending: 0,
+    confirmed: 1,
+    processing: 2,
+    shipped: 3,
+    delivered: 4,
+    cancelled: 5
+};
+
+function getOrderStatusRank(status) {
+    const key = String(status ?? '').trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(ORDER_STATUS_PRIORITY, key) ?
+        ORDER_STATUS_PRIORITY[key] :
+        99;
+}
+
+function compareOrderDateDesc(a, b) {
+    const ta = getOrderTimestamp(a?.createdAt);
+    const tb = getOrderTimestamp(b?.createdAt);
+    if (ta !== tb) return tb - ta;
+    
+    // Fallback if either date string is unparseable (Z -> A)
+    const sa = String(a?.createdAt ?? '');
+    const sb = String(b?.createdAt ?? '');
+    if (sa !== sb) return sb.localeCompare(sa);
+    
+    return String(b?.orderId ?? '').localeCompare(String(a?.orderId ?? ''));
+}
+
+
+
+   function updateStats() {
+    const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
+    const pendingCount = orders.filter(
+        o => String(o.status ?? '').trim().toLowerCase() === 'pending'
+    ).length;
+    
+    document.getElementById('statTotalGems').textContent = getGems().length;
+    
+    const pendingEl = document.getElementById('statPendingOrders') || document.getElementById('statTotalOrders');
+    if (pendingEl) pendingEl.textContent = pendingCount;
+}
+
+function openPendingOrders() {
+    const filter = document.getElementById('orderStatusFilter');
+    if (filter) filter.value = 'Pending';
+    switchView('orders');
+    renderOrders();
+}
 
     document.addEventListener('DOMContentLoaded', () => {
         try { window.history.replaceState({ view: 'marketplace' }, '', '#marketplace'); } catch {}
