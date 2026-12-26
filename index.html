@@ -194,7 +194,7 @@
         <div class="bg-gradient-to-r from-[#135162] via-sky-700 to-slate-900 rounded-2xl p-3 sm:p-3 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center sm:text-left">
                 <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3 Rare Ceylon Gemstones</h2>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3111 Rare Ceylon Gemstones</h2>
                 <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
             </div>
             <div class="flex gap-3 shrink-0">
@@ -778,25 +778,8 @@
         showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function extractDriveFileId(url) {
-        const s = String(url || '').trim();
-        if (!s) return null;
-        let m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
-        if (m) return m[1];
-        m = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
-        if (m) return m[1];
-        m = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
-        if (m) return m[1];
-        return null;
-    }
 
-    function normalizeImageUrl(url) {
-        const s = String(url || '').trim();
-        if (!s) return '';
-        const driveId = extractDriveFileId(s);
-        if (driveId) return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
-        return s;
-    }
+
 
     function renderNotImageHtml(extraClass) {
         return `<div class="w-full h-full flex flex-col items-center justify-center bg-slate-900/90 text-slate-400 text-xs font-bold select-none ${extraClass}">
@@ -805,11 +788,7 @@
         </div>`;
     }
 
-    function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
-        const src = normalizeImageUrl(url);
-        if (!src) return renderNotImageHtml();
-        return `<img src="${src}" alt="${escapeHtml(alt)}" ${extraAttrs} class="${imgClass}" onerror="this.outerHTML = renderNotImageHtml();">`;
-    }
+
 
     function applyBrandLogo() {
         const resolved = LOGO_URL ? normalizeImageUrl(LOGO_URL) : '';
@@ -847,16 +826,125 @@
         return String(raw).split(/[\n,]+/).map(u => u.trim()).filter(Boolean);
     }
 
-    function getGemMediaList(gem) {
-        const list = [];
-        const mainImg = normalizeImageUrl(gem.image);
-        const extraImgs = parseUrlList(gem.images).map(normalizeImageUrl);
-        const allImgs = Array.from(new Set([mainImg, ...extraImgs].filter(Boolean)));
-        allImgs.forEach((url, i) => list.push({ type: 'image', url, thumb: url, label: `Photo ${i + 1}` }));
-        const videoUrl = String(gem.video || '').trim();
-        if (videoUrl) list.push({ type: 'video', url: videoUrl, thumb: mainImg, label: 'Video' });
-        return list;
+function normalizeGemRecord(raw = {}, idx = 0) {
+  const id = String(
+    raw.id ?? raw.gemId ?? raw.gem_id ?? raw.GemId ?? raw.ID ?? `gem-${idx + 1}`
+  ).trim();
+  
+  const image = String(
+    raw.image ?? raw.imageUrl ?? raw.image_url ?? raw.img ?? raw.photo ?? raw.photoUrl ?? raw.driveLink ?? raw.shareLink ?? ''
+  ).trim();
+  
+  const rawExtra = raw.images ?? raw.imagesExtra ?? raw.extraImages ?? raw.gallery ?? raw.photos ?? [];
+  const images = Array.from(new Set([
+    ...(image ? [image] : []),
+    ...parseUrlList(rawExtra)
+  ]));
+  
+  const video = String(
+    raw.video ?? raw.videoUrl ?? raw.video_url ?? raw.videoLink ?? raw.shortVideo ?? ''
+  ).trim();
+  
+  return {
+    ...raw,
+    id,
+    title: String(raw.title ?? raw.name ?? raw.gemTitle ?? 'Untitled Gemstone').trim(),
+    category: String(raw.category ?? 'Blue Sapphire').trim(),
+    carat: parseNumber(raw.carat ?? raw.weight ?? 0),
+    price: parseNumber(raw.price ?? raw.priceLkr ?? 0),
+    origin: String(raw.origin ?? 'Sri Lanka').trim(),
+    cert: String(raw.cert ?? raw.certification ?? 'Certified').trim(),
+    treatment: String(raw.treatment ?? 'Natural').trim(),
+    image: image || images[0] || '',
+    images,
+    video,
+    desc: String(raw.desc ?? raw.description ?? '').trim(),
+    createdAt: raw.createdAt ?? raw.CreatedAt ?? Date.now()
+  };
+}
+
+function getGems() {
+  const stored = loadState(STORAGE_KEYS.GEMS, null);
+  if (!stored || !Array.isArray(stored) || stored.length === 0) {
+    const normalizedDefault = DEFAULT_GEMS.map((g, i) => normalizeGemRecord(g, i));
+    saveState(STORAGE_KEYS.GEMS, normalizedDefault);
+    return normalizedDefault;
+  }
+  return stored.map((g, i) => normalizeGemRecord(g, i));
+}
+
+function extractDriveFileId(url) {
+  const s = String(url || '').trim();
+  if (!s) return null;
+  const patterns = [
+    /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+    /[?&]id=([a-zA-Z0-9_-]{10,})/,
+    /\/d\/([a-zA-Z0-9_-]{10,})/,
+    /thumbnail\?id=([a-zA-Z0-9_-]{10,})/
+  ];
+  for (const re of patterns) {
+    const m = s.match(re);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function getImageCandidates(url) {
+  const s = String(url || '').trim();
+  if (!s) return [];
+  const driveId = extractDriveFileId(s);
+  if (!driveId) return [s];
+  return Array.from(new Set([
+    `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
+    `https://lh3.googleusercontent.com/d/${driveId}`,
+    `https://drive.google.com/uc?export=view&id=${driveId}`
+  ]));
+}
+
+function normalizeImageUrl(url) {
+  const candidates = getImageCandidates(url);
+  return candidates[0] || '';
+}
+
+function handleGemImgError(img) {
+  try {
+    const candidates = JSON.parse(img.dataset.candidates || '[]');
+    const nextIdx = Number(img.dataset.candIdx || '0') + 1;
+    if (nextIdx < candidates.length) {
+      img.dataset.candIdx = String(nextIdx);
+      img.src = candidates[nextIdx];
+      return;
     }
+  } catch {}
+  img.outerHTML = renderNotImageHtml();
+}
+
+function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
+  const candidates = getImageCandidates(url);
+  if (!candidates.length) return renderNotImageHtml();
+  const encoded = escapeHtml(JSON.stringify(candidates));
+  return `<img src="${escapeHtml(candidates[0])}" data-candidates="${encoded}" data-cand-idx="0" alt="${escapeHtml(alt)}" ${extraAttrs} class="${imgClass}" onerror="handleGemImgError(this)">`;
+}
+
+function getGemMediaList(gem) {
+  const normalized = normalizeGemRecord(gem);
+  const list = [];
+  const allImgs = Array.from(new Set([
+    ...parseUrlList([normalized.image, ...(normalized.images || [])])
+    .map(normalizeImageUrl)
+    .filter(Boolean)
+  ]));
+  allImgs.forEach((url, i) => list.push({ type: 'image', url, thumb: url, label: `Photo ${i + 1}` }));
+  
+  const videoUrl = String(normalized.video || '').trim();
+  if (videoUrl) {
+    const videoEmbed = getEmbedVideoUrl(videoUrl);
+    const ytMatch = videoUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    const thumb = allImgs[0] || (ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : '');
+    list.push({ type: 'video', url: videoUrl, embedUrl: videoEmbed, thumb, label: 'Video' });
+  }
+  return list;
+}
 
     function isCartOpen() {
         return !document.getElementById('cartDrawer').classList.contains('translate-x-full');
@@ -984,46 +1072,118 @@
     function openGemDetails(gemId) { activeGemDetailId = String(gemId); switchView('gem-details'); }
     function openOrderDetails(orderId) { activeOrderDetailId = String(orderId); switchView('order-details'); }
 
-    async function syncFromServer() {
-        const icon = document.getElementById('syncIcon');
-        const dot = document.getElementById('syncDot');
-        if (!isApiConfigured()) {
-            dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
-            showToast('Offline Mode — paste your API_URL to sync.');
-            return;
-        }
-        icon.classList.add('fa-spin');
-        try {
-            const isAdmin = currentUser?.role === 'admin';
-            const requests = [apiGet('getGems')];
-            if (isAdmin) {
-                requests.push(apiGet('getOrders'), apiGet('getUsers'));
-            }
+let syncInFlightPromise = null;
 
-            const results = await Promise.all(requests);
-            const [gemsRes, ordersRes, usersRes] = results;
-
-            if (gemsRes?.ok && Array.isArray(gemsRes.gems)) saveState(STORAGE_KEYS.GEMS, gemsRes.gems);
-            if (ordersRes?.ok && Array.isArray(ordersRes.orders)) saveState(STORAGE_KEYS.ORDERS, ordersRes.orders);
-            if (usersRes?.ok && Array.isArray(usersRes.users)) saveState(STORAGE_KEYS.USERS, usersRes.users);
-
-            dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
-            renderGems();
-            if (isAdmin) {
-                renderOrdersDashboard();
-                renderOrders();
-                renderUsers();
-                if (activeOrderDetailId && !document.getElementById('orderDetailsView').classList.contains('hidden')) renderOrderDetails(activeOrderDetailId);
-            }
-            if (activeGemDetailId && !document.getElementById('gemDetailsView').classList.contains('hidden')) renderGemDetails(activeGemDetailId);
-            updateStats();
-        } catch {
-            dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
-            showToast('Sync failed — showing cached data.');
-        } finally {
-            icon.classList.remove('fa-spin');
-        }
+async function syncFromServer() {
+  if (syncInFlightPromise) return syncInFlightPromise;
+  
+  const icon = document.getElementById('syncIcon');
+  const dot = document.getElementById('syncDot');
+  
+  if (!isApiConfigured()) {
+    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+    showToast('Offline Mode — paste your API_URL to sync.');
+    return;
+  }
+  
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+    showToast('No internet — showing cached data.');
+    return;
+  }
+  
+  icon?.classList.add('fa-spin');
+  
+  syncInFlightPromise = (async () => {
+    const isAdmin = currentUser?.role === 'admin';
+    const endpoints = ['getGems', ...(isAdmin ? ['getOrders', 'getUsers'] : [])];
+    
+    const settled = await Promise.allSettled(
+      endpoints.map(action => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
+        return fetch(`${API_URL}?action=${encodeURIComponent(action)}${keyParam}`, {
+            signal: controller.signal
+          })
+          .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .finally(() => clearTimeout(timer));
+      })
+    );
+    
+    const byAction = Object.fromEntries(
+      endpoints.map((action, i) => [
+        action,
+        settled[i].status === 'fulfilled' ? settled[i].value : null
+      ])
+    );
+    
+    const gemsRes = byAction.getGems;
+    const ordersRes = byAction.getOrders;
+    const usersRes = byAction.getUsers;
+    
+    let anySucceeded = false;
+    
+    if (gemsRes?.ok && Array.isArray(gemsRes.gems)) {
+      const normalizedGems = gemsRes.gems.map((g, i) =>
+        typeof normalizeGemRecord === 'function' ? normalizeGemRecord(g, i) : g
+      );
+      saveState(STORAGE_KEYS.GEMS, normalizedGems);
+      anySucceeded = true;
     }
+    
+    if (isAdmin && ordersRes?.ok && Array.isArray(ordersRes.orders)) {
+      const normalizedOrders = ordersRes.orders.map((o, i) =>
+        typeof normalizeOrderRecord === 'function' ? normalizeOrderRecord(o, i) : o
+      );
+      saveState(STORAGE_KEYS.ORDERS, normalizedOrders);
+      anySucceeded = true;
+    }
+    
+    if (isAdmin && usersRes?.ok && Array.isArray(usersRes.users)) {
+      saveState(STORAGE_KEYS.USERS, usersRes.users);
+      anySucceeded = true;
+    }
+    
+    if (anySucceeded) {
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
+      renderGems();
+      
+      if (isAdmin) {
+        renderOrdersDashboard();
+        renderOrders();
+        renderUsers();
+        const orderDetailsEl = document.getElementById('orderDetailsView');
+        if (activeOrderDetailId && orderDetailsEl && !orderDetailsEl.classList.contains('hidden')) {
+          renderOrderDetails(activeOrderDetailId);
+        }
+      }
+      
+      const gemDetailsEl = document.getElementById('gemDetailsView');
+      if (activeGemDetailId && gemDetailsEl && !gemDetailsEl.classList.contains('hidden')) {
+        renderGemDetails(activeGemDetailId);
+      }
+      
+      updateStats();
+      
+      const failedActions = endpoints.filter(action => !byAction[action]?.ok);
+      if (failedActions.length) {
+        showToast(`Partial sync (${failedActions.join(', ')} failed).`);
+      }
+    } else {
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
+      showToast('Sync failed — showing cached data.');
+    }
+  })().finally(() => {
+    syncInFlightPromise = null;
+    icon?.classList.remove('fa-spin');
+  });
+  
+  return syncInFlightPromise;
+}
 
     function toggleTheme() {
         const html = document.documentElement;
@@ -1299,14 +1459,6 @@
         }
     }
 
-    function getGems() {
-        const stored = loadState(STORAGE_KEYS.GEMS, null);
-        if (!stored || !Array.isArray(stored) || stored.length === 0) {
-            saveState(STORAGE_KEYS.GEMS, DEFAULT_GEMS);
-            return DEFAULT_GEMS;
-        }
-        return stored;
-    }
 
     /* ================= PHOTO ZOOM LIGHTBOX ================= */
     function getPhotoSlides() {
