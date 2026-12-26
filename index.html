@@ -687,7 +687,7 @@
     const LOGO_URL = "";
 
     const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"];
-    const FALLBACK_GEM_IMAGE = "https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=800&q=80";
+    const FALLBACK_GEM_IMAGE = "";
 
     const isApiConfigured = () => Boolean(API_URL && API_URL.startsWith("https://script.google.com/macros/s/") && !API_URL.includes("YOUR_SCRIPT_ID_HERE"));
 
@@ -773,8 +773,8 @@
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.className = variant === 'error'
-            ? 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-rose-600 dark:bg-rose-900 text-white text-sl font-extrabold shadow-2xl'
-            : 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-900 text-white text-sl font-extrabold shadow-2xl';
+            ? 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-rose-600 dark:bg-rose-900 text-white text-xs font-extrabold shadow-2xl'
+            : 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-900 text-white text-xs font-extrabold shadow-2xl';
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
@@ -1708,18 +1708,18 @@
     }
 
     async function checkoutCart(status = 'Pending') {
-        const cart = getCart();
-        if (!cart.length) return;
-
-        if (!currentUser) {
-            toggleCartDrawer(false);
-            showToast('Please sign in or create an account to place your order.', 'error');
-            openAuthModal('login', () => {
-                toggleCartDrawer(true);
-                checkoutCart(status);
-            });
-            return;
-        }
+    const cart = getCart();
+    if (!cart.length) return;
+    
+    if (!currentUser) {
+      toggleCartDrawer(false);
+      showToast('Please sign in or create an account to place your order.', 'error');
+      openAuthModal('login', () => {
+        toggleCartDrawer(true);
+        checkoutCart(status);
+      });
+      return;
+    }
 
         const mobile = document.getElementById('checkoutMobile').value.trim();
         const address = document.getElementById('checkoutAddress').value.trim();
