@@ -773,8 +773,8 @@
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.className = variant === 'error'
-            ? 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-rose-600 dark:bg-rose-900 text-white text-xs font-extrabold shadow-2xl'
-            : 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-900 text-white text-xs font-extrabold shadow-2xl';
+            ? 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-rose-600 dark:bg-rose-900 text-white text-sl font-extrabold shadow-2xl'
+            : 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-900 text-white text-sl font-extrabold shadow-2xl';
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
@@ -1712,7 +1712,12 @@
         if (!cart.length) return;
 
         if (!currentUser) {
+            toggleCartDrawer(false);
             showToast('Please sign in or create an account to place your order.', 'error');
+            openAuthModal('login', () => {
+                toggleCartDrawer(true);
+                checkoutCart(status);
+            });
             return;
         }
 
