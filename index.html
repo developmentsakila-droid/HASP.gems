@@ -128,10 +128,17 @@
             </button>
 
             <div class="flex items-center space-x-3 cursor-pointer min-w-0" onclick="switchView('marketplace')">
-                <div class="h-12 px-2.5 rounded-2xl bg-slate-950 border border-sky-500/30 flex items-center justify-center shadow-lg shadow-sky-600/20 shrink-0 overflow-hidden">
-                    <img data-brand-logo alt="HAS Gems and Jewelers" class="max-h-9 w-auto object-contain hidden">
-                    <span data-brand-fallback class="text-white text-xl"><i class="fa-solid fa-gem text-sky-400"></i></span>
-                </div>
+                <div class="relative h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-1">
+    <img
+        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+        alt="HAS Gems and Jewelers"
+        class="w-full h-full object-contain object-center"
+        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+    />
+    <span class="hidden text-white text-xl">
+        <i class="fa-solid fa-gem text-sky-400"></i>
+    </span>
+</div>
                 <div class="min-w-0">
                     <h1 class="font-black text-sm sm:text-base md:text-lg leading-tight tracking-tight text-slate-900 dark:text-white truncate">
                         HAS Gems & Jewelers Marketplace
@@ -191,45 +198,74 @@
 
     <!-- ================= MARKETPLACE VIEW ================= -->
     <div id="marketplaceView" class="space-y-6">
-        <div class="bg-gradient-to-r from-[#135162] via-sky-700 to-slate-900 rounded-2xl p-3 sm:p-3 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="space-y-2 text-center sm:text-left">
-                <span class="bg-black/25 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Certified Natural Stones</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Discover3 Rare Ceylon Gemstones</h2>
-                <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">Direct from Ratnapura & Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.</p>
+        
+
+
+<div class="relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white shadow-xl flex flex-col gap-5 bg-slate-950">
+    <!-- Background Image (Google Drive with fallback) -->
+    <img
+        src="https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600"
+        data-candidates='["https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600","https://lh3.googleusercontent.com/d/1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z","https://drive.google.com/uc?export=view&id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z"]'
+        data-cand-idx="0"
+        onerror="handleGemImgError(this)"
+        alt="HAS Gems & Jewelers showcase"
+        class="absolute inset-0 w-full h-full object-cover object-[30%_60%] pointer-events-none"
+    />
+
+    <!-- Dark Scrim for Text Contrast -->
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-[#135162]/35 to-slate-900/45 pointer-events-none"></div>
+
+    <!-- Top Row: Title & Pending Orders -->
+    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-2 text-center sm:text-left">
+            <span class="bg-black/80 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
+                Certified Natural Stones
+            </span>
+            <h2
+                class="text-2xl sm:text-3xl font-black text-black tracking-tight drop-shadow"
+                style="-webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill;"
+            >
+                Discover Rare Ceylon Gemstones
+            </h2>
+            <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">
+                Direct from Ratnapura &amp; Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.
+            </p>
+        </div>
+
+        <div class="flex gap-3 shrink-0">
+            <div id="od" class="hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
+                <span class="order-1 text-[16px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
+                <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-sky-200 leading-tight">Pending Orders</span>
             </div>
-            <div class="flex gap-3 shrink-0">
-                <div id="od" class="hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
-                    <span class="order-1 text-[16px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
-                    <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-sky-200 leading-tight">Pending Orders</span>
-                </div>
+        </div>
+    </div>
+
+    <!-- Bottom Row: Search, Sort & Category Filter -->
+    <section class="relative z-10 w-full glass-card dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch bg-gray-950 rounded-2xl p-2">
+            <div class="relative sm:col-span-2 lg:col-span-7">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
+            </div>
+
+            <select id="gemSortSelect" onchange="renderGems()" class="sm:col-span-1 lg:col-span-3 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
+                <option value="newest">Sort: Newest Listed</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="carat-high">Carat: Highest First</option>
+            </select>
+
+            <div class="sm:col-span-1 lg:col-span-2 bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems:</span>
+                <span id="statTotalGems" class="text-lg font-black font-mono tabular-nums text-white leading-none">0</span>
             </div>
         </div>
 
-        <section class="glass-card dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3">
-           <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch bg-gray-950 rounded-2xl p-2">
-                <div class="relative sm:col-span-2 lg:col-span-7">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
-                    <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
-                </div>
-
-                <select id="gemSortSelect" onchange="renderGems()" class="sm:col-span-1 lg:col-span-3 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
-                    <option value="newest">Sort: Newest Listed</option>
-                    <option value="price-low">Price: Low to High</option>
-                    <option value="price-high">Price: High to Low</option>
-                    <option value="carat-high">Carat: Highest First</option>
-                </select>
-
-                <div class="sm:col-span-1 lg:col-span-2 bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems:</span>
-                    <span id="statTotalGems" class="text-lg font-black font-mono tabular-nums text-white leading-none">0</span>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
-        </section>
-
+        <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
+    </section>
+</div>
         <section id="gemsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
         <div id="emptyGemsState" class="hidden text-center py-16 px-4 glass-card dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
@@ -279,15 +315,15 @@
 
                 <div class="grid grid-cols-2 gap-3 text-xs">
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Origin</div>
+                        <div class="text-[10px] font-extrabold uppercase dark:text-slate-400 text-slate-600">Origin</div>
                         <div id="gemDetailOrigin" class="font-bold mt-0.5"></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Certification</div>
+                        <div class="text-[10px] font-extrabold uppercase dark:text-slate-400 text-slate-600">Certification</div>
                         <div id="gemDetailCert" class="font-bold mt-0.5 text-sky-400"></div>
                     </div>
                     <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Treatment</div>
+                        <div class="text-[10px] font-extrabold uppercase dark:text-slate-400 text-slate-600">Treatment</div>
                         <div id="gemDetailTreatment" class="font-bold mt-0.5"></div>
                     </div>
                 </div>
@@ -1768,7 +1804,7 @@ async function syncFromServer() {
     function renderCategories() {
         document.getElementById('categoryFilterBar').innerHTML = CATEGORIES.map(cat => {
             const active = cat === activeCategory;
-            return `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${active ? 'bg-sky-800 text-white border-sky-500 shadow-sm' : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400'}">${cat === 'ALL' ? 'All Gemstones' : cat}</button>`;
+            return `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${active ? 'bg-sky-800 text-white border-sky-500 shadow-sm' : 'bg-white dark:bg-slate-950 text-black dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400'}">${cat === 'ALL' ? 'All Gemstones' : cat}</button>`;
         }).join('');
     }
 
@@ -2325,8 +2361,20 @@ async function syncFromServer() {
         switchView('orders');
         renderOrders();
     }
-
+function initTheme() {
+    const isDark = localStorage.theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = isDark ? 'fa-solid fa-moon text-base' : 'fa-solid fa-sun text-base';
+    }
+}
     document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+        const themeIcon = document.getElementById('themeIcon');
+        if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-base';
+
         try { window.history.replaceState({ view: 'marketplace' }, '', '#marketplace'); } catch {}
         applyBrandLogo();
         initUsers();
