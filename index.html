@@ -906,18 +906,118 @@ function normalizeImageUrl(url) {
   return candidates[0] || '';
 }
 
-function handleGemImgError(img) {
-  try {
-    const candidates = JSON.parse(img.dataset.candidates || '[]');
-    const nextIdx = Number(img.dataset.candIdx || '0') + 1;
-    if (nextIdx < candidates.length) {
-      img.dataset.candIdx = String(nextIdx);
-      img.src = candidates[nextIdx];
-      return;
+const DRIVE_PROXY_CACHE_PREFIX = 'has_gems_img_proxy_v1_';
+const driveProxyInFlight = new Map();
+
+function getCachedProxyImage(fileId) {
+    try {
+        return sessionStorage.getItem(DRIVE_PROXY_CACHE_PREFIX + fileId) || '';
+    } catch {
+        return '';
     }
-  } catch {}
-  img.outerHTML = renderNotImageHtml();
 }
+
+function setCachedProxyImage(fileId, dataUrl) {
+    try {
+        sessionStorage.setItem(DRIVE_PROXY_CACHE_PREFIX + fileId, dataUrl);
+    } catch {
+        // Ignore quota errors on large photos
+    }
+}
+
+async function fetchDriveImageViaApi(fileId) {
+    const cached = getCachedProxyImage(fileId);
+    if (cached) return cached;
+    
+    if (driveProxyInFlight.has(fileId)) {
+        return driveProxyInFlight.get(fileId);
+    }
+    
+    const promise = (async () => {
+        if (!isApiConfigured()) return '';
+        const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
+        const res = await fetch(`${API_URL}?action=getImage&id=${encodeURIComponent(fileId)}${keyParam}`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        if (data?.ok && data.dataUrl) {
+            setCachedProxyImage(fileId, data.dataUrl);
+            return data.dataUrl;
+        }
+        return '';
+    })().finally(() => {
+        driveProxyInFlight.delete(fileId);
+    });
+    
+    driveProxyInFlight.set(fileId, promise);
+    return promise;
+}
+
+function handleGemImgError(img) {
+    try {
+        const candidates = JSON.parse(img.dataset.candidates || '[]');
+        const nextIdx = Number(img.dataset.candIdx || '0') + 1;
+        if (nextIdx < candidates.length) {
+            img.dataset.candIdx = String(nextIdx);
+            img.src = candidates[nextIdx];
+            return;
+        }
+        
+        const originalSrc = candidates[0] || img.currentSrc || img.src || '';
+        const driveId = extractDriveFileId(originalSrc);
+        if (driveId && !img.dataset.proxyTried) {
+            img.dataset.proxyTried = '1';
+            const cached = getCachedProxyImage(driveId);
+            if (cached) {
+                img.src = cached;
+                return;
+            }
+            fetchDriveImageViaApi(driveId).then((dataUrl) => {
+                if (dataUrl && img.isConnected) {
+                    img.src = dataUrl;
+                } else if (img.isConnected) {
+                    img.outerHTML = renderNotImageHtml('');
+                }
+            }).catch(() => {
+                if (img.isConnected) img.outerHTML = renderNotImageHtml('');
+            });
+            return;
+        }
+    } catch {}
+    
+    img.outerHTML = renderNotImageHtml('');
+}
+
+
+function handleGetImage(rawInput) {
+    try {
+        const fileId = extractDriveFileId(rawInput);
+        if (!fileId) {
+            return jsonResponse({ ok: false, error: 'Invalid Google Drive file ID or URL' });
+        }
+        
+        const cache = CacheService.getScriptCache();
+        const cacheKey = 'img_' + fileId;
+        const cached = cache.get(cacheKey);
+        if (cached) {
+            return jsonResponse({ ok: true, dataUrl: cached, cached: true });
+        }
+        
+        const file = DriveApp.getFileById(fileId);
+        const blob = file.getBlob();
+        const contentType = blob.getContentType() || 'image/jpeg';
+        const base64 = Utilities.base64Encode(blob.getBytes());
+        const dataUrl = 'data:' + contentType + ';base64,' + base64;
+        
+        if (dataUrl.length < 95000) {
+            cache.put(cacheKey, dataUrl, 21600);
+        }
+        
+        return jsonResponse({ ok: true, dataUrl: dataUrl, cached: false });
+    } catch (err) {
+        return jsonResponse({ ok: false, error: 'Drive image proxy failed: ' + err.message });
+    }
+}
+
 
 function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
   const candidates = getImageCandidates(url);
