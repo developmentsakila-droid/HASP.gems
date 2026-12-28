@@ -53,17 +53,17 @@
         </button>
 
         <div class="text-center items-center justify-center space-y-2">
-            <div class="relative h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-1">
-                    <img
-                        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
-                        alt="HAS Gems and Jewelers"
-                        class="w-full h-full object-contain object-center"
-                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                    />
-                    <span class="hidden text-white text-xl">
-                        <i class="fa-solid fa-gem text-sky-400"></i>
-                    </span>
-                </div>
+            <div class="relative h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-1 mx-auto">
+                <img
+                    src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+                    alt="HAS Gems and Jewelers"
+                    class="w-full h-full object-contain object-center"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <span class="hidden text-white text-xl">
+                    <i class="fa-solid fa-gem text-sky-400"></i>
+                </span>
+            </div>
             <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">HAS Gems & Jewelers</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sign in or create an account to complete your order</p>
         </div>
@@ -310,11 +310,12 @@
             <div class="lg:col-span-5 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl space-y-5 h-fit">
                 <div class="space-y-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span id="gemDetailCategory" class="px-2.5 py-1 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[10px] font-extrabold uppercase"></span>
+                        <span id="gemDetailCategory" class="px-2.5 py-1 rounded-xl bg-sky-500/15 text-sky-700 border border-sky-500/30 text-[10px] font-extrabold uppercase"></span>
                         <span id="gemDetailCarat" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-black font-mono"></span>
+                        <span id="gemDetailStockBadge" class="px-2.5 py-1 rounded-xl text-[12px] font-black border"></span>
                     </div>
                     <h2 id="gemDetailTitle" class="text-2xl font-black text-slate-900 dark:text-white leading-tight"></h2>
-                    <div id="gemDetailPrice" class="text-3xl font-black text-sky-400 font-mono"></div>
+                    <div id="gemDetailPrice" class="text-3xl font-black text-sky-800 "></div>
                 </div>
 
                 <p id="gemDetailDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
@@ -326,7 +327,7 @@
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                         <div class="text-[10px] font-extrabold uppercase dark:text-slate-400 text-slate-600">Certification</div>
-                        <div id="gemDetailCert" class="font-bold mt-0.5 text-sky-400"></div>
+                        <div id="gemDetailCert" class="font-bold mt-0.5 text-sky-600"></div>
                     </div>
                     <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                         <div class="text-[10px] font-extrabold uppercase dark:text-slate-400 text-slate-600">Treatment</div>
@@ -335,7 +336,7 @@
                 </div>
 
                 <div class="space-y-2.5 pt-2">
-                    <button id="gemDetailAddCartBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
+                    <button id="gemDetailAddCartBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-cart-plus"></i> Add to Cart
                     </button>
                     <button onclick="toggleCartDrawer(true)" class="w-full py-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-extrabold text-xs flex items-center justify-center gap-2">
@@ -590,24 +591,21 @@
 
 <!-- ================= FOOTER ================= -->
 <footer id="siteFooter" class="mt-auto glass-card dark:bg-slate-950/90 border-t border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-4 md:grid-cols-4 gap-6 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
         <div class="space-y-2">
             <div class="flex items-center gap-2.5">
-                 <div class="flex items-center md:justify-end gap-2">
-        <div class="h-7 w-7 rounded-lg bg-slate-950 border border-sky-500/30 flex items-center justify-center overflow-hidden shrink-0">
-            <img
-                src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
-                alt="HAS Gems & Jewelers logo"
-                class="w-full h-full object-contain p-0.5"
-                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-            />
-            <span class="hidden text-sky-400 text-xs">
-                <i class="fa-solid fa-gem"></i>
-            </span>
-        </div>
-        
-    </div>
-                <span class="font-black text-sm text-slate-900 dark:text-white">HAS Gems & Jewelers</span>
+                <div class="h-7 w-7 rounded-lg bg-slate-950 border border-sky-500/30 flex items-center justify-center overflow-hidden shrink-0">
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+                        alt="HAS Gems & Jewelers logo"
+                        class="w-full h-full object-contain p-0.5"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <span class="hidden text-sky-400 text-xs">
+                        <i class="fa-solid fa-gem"></i>
+                    </span>
+                </div>
+                <span class="font-black text-sm text-slate-900 dark:text-white">HAS Gems &amp; Jewelers</span>
             </div>
             <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
                 Certified natural Ceylon gemstones sourced directly from Ratnapura &amp; Sri Lanka mines.
@@ -626,21 +624,38 @@
             </div>
         </div>
 
-               <div class="space-y-2 md:text-right">
-  
-<span class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Contacts</span>
-    <p class="text-slate-500 dark:text-slate-400 flex items-center md:justify-end gap-1.5">
-        <i class="fa-brands fa-facebook text-sky-500"></i>
-        <span>Facebook: HAS Gems &amp; Jewelers</span>
-    </p>
+        <div class="space-y-2 lg:text-right">
+            <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Contacts</div>
+            <div class="flex flex-col items-start lg:items-end gap-1.5">
+                <a
+                    href="https://www.facebook.com/people/HAS-Gems-Jewelers/61580680858873/?mibextid=wwXIfr&rdid=4vQLruIv5m82o1dj&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CybsVqdPw%2F%3Fmibextid%3DwwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-slate-500 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 inline-flex items-center gap-1.5 transition"
+                >
+                    <i class="fa-brands fa-facebook text-sky-500"></i>
+                    <span>Facebook: HAS Gems &amp; Jewelers</span>
+                </a>
 
-    <a href="tel:+94788125290" class="text-slate-800 dark:text-slate-100 text-[13px] font-mono font-semibold inline-flex items-center md:justify-end gap-1.5 hover:text-sky-500 transition">
-        <i class="fa-solid fa-phone text-sky-500 text-xs"></i>
-        <span>0788125290</span>
-    </a>
-</div>
+                <a
+                    href="tel:+94715863573"
+                    class="text-slate-800 dark:text-slate-100 text-[13px] font-mono font-semibold inline-flex items-center gap-1.5 hover:text-sky-500 transition"
+                >
+                    <i class="fa-solid fa-phone text-sky-500 text-xs"></i>
+                    <span>+94 71 586 3573</span>
+                </a>
 
-        <div class="space-y-2 md:text-right">
+                <a
+                    href="mailto:hasgems.official@gmail.com"
+                    class="text-slate-800 dark:text-slate-100 text-[13px] font-mono font-semibold inline-flex items-center gap-1.5 hover:text-sky-500 transition break-all"
+                >
+                    <i class="fa-solid fa-envelope text-sky-500 text-xs"></i>
+                    <span>hasgems.official@gmail.com</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="space-y-2 lg:text-right">
             <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Support &amp; Origin</div>
             <p class="text-slate-500 dark:text-slate-400">Ratnapura &amp; Sri Lanka • NGJA / GIA Certified</p>
             <p class="text-slate-400 font-mono text-[11px]">© <span id="footerYear">2026</span> HAS Gems &amp; Jewelers</p>
@@ -692,7 +707,7 @@
                 <input type="text" id="postTitle" required placeholder="e.g. Royal Blue Ceylon Sapphire" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-3">
                 <div>
                     <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Category *</label>
                     <select id="postCategory" required class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
@@ -707,6 +722,10 @@
                 <div>
                     <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Carat Weight *</label>
                     <input type="number" id="postCarat" step="0.01" min="0.1" required placeholder="e.g. 2.45" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Available Qty *</label>
+                    <input type="number" id="postStock" min="0" step="1" value="1" required placeholder="e.g. 3" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold outline-none">
                 </div>
             </div>
 
@@ -808,18 +827,18 @@
     <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 space-y-3">
         <div class="space-y-2">
             <div>
-                <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number *</label>
+                <label class="block text-[10px] font-extrabold text-slate-700 uppercase mb-1">Mobile Number *</label>
                 <input type="tel" id="checkoutMobile" required placeholder="e.g. +94 77 123 4567" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
             </div>
             <div>
-                <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address *</label>
+                <label class="block text-[10px] font-extrabold text-slate-700 uppercase mb-1">Delivery Address *</label>
                 <textarea id="checkoutAddress" rows="2" required placeholder="Street, city, postal code" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500"></textarea>
             </div>
         </div>
 
         <div class="flex items-center justify-between text-sm font-bold pt-1">
             <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
-            <span id="cartSubtotal" class="text-xl font-black text-sky-400 font-mono">Rs. 0.00</span>
+            <span id="cartSubtotal" class="text-xl font-black text-sky-700 font-mono">Rs. 0.00</span>
         </div>
 
         <button onclick="checkoutCart('Pending')" id="checkoutBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 disabled:opacity-50" disabled>
@@ -832,7 +851,7 @@
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-extrabold shadow-2xl hidden"></div>
 
 <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbym0_XFb04AGt7mfHof55fOJwm5iyRorVuh3cNqvOUeJ1Gg2mQGVSI9VQ9rTYK0lxt8eA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbw-L_gu3fmSLEtkHahMTpnpzgdcyLPmaO1aZHV4z2rDi-JwG0J4dMgpKw1aLoykcQNiyQ/exec";
     const API_KEY = "";
     const DELETE_PASSWORD = "has@123";
     const LOGO_URL = "";
@@ -881,6 +900,14 @@
     let viewHistory = [];
     let ignoreNextPopState = false;
 
+    const isAdminUser = () => currentUser?.role === 'admin';
+
+    function getStockCount(gemOrRaw) {
+        const raw = gemOrRaw?.stock ?? gemOrRaw?.quantity ?? gemOrRaw?.qty ?? gemOrRaw?.available ?? gemOrRaw?.count ?? 1;
+        const n = Math.floor(parseNumber(raw));
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
     const zoomState = {
         scale: 1,
         tx: 0,
@@ -898,6 +925,7 @@
             title: 'Royal Blue Ceylon Sapphire',
             category: 'Blue Sapphire',
             carat: 2.65,
+            stock: 2,
             price: 2450,
             origin: 'Ratnapura, Sri Lanka',
             cert: 'GIA Certified',
@@ -972,42 +1000,7 @@
         return String(raw).split(/[\n,]+/).map(u => u.trim()).filter(Boolean);
     }
 
-    function normalizeGemRecord(raw = {}, idx = 0) {
-        const id = String(
-            raw.id ?? raw.gemId ?? raw.gem_id ?? raw.GemId ?? raw.ID ?? `gem-${idx + 1}`
-        ).trim();
-
-        const image = String(
-            raw.image ?? raw.imageUrl ?? raw.image_url ?? raw.img ?? raw.photo ?? raw.photoUrl ?? raw.driveLink ?? raw.shareLink ?? ''
-        ).trim();
-
-        const rawExtra = raw.images ?? raw.imagesExtra ?? raw.extraImages ?? raw.gallery ?? raw.photos ?? [];
-        const images = Array.from(new Set([
-            ...(image ? [image] : []),
-            ...parseUrlList(rawExtra)
-        ]));
-
-        const video = String(
-            raw.video ?? raw.videoUrl ?? raw.video_url ?? raw.videoLink ?? raw.shortVideo ?? ''
-        ).trim();
-
-        return {
-            ...raw,
-            id,
-            title: String(raw.title ?? raw.name ?? raw.gemTitle ?? 'Untitled Gemstone').trim(),
-            category: String(raw.category ?? 'Blue Sapphire').trim(),
-            carat: parseNumber(raw.carat ?? raw.weight ?? 0),
-            price: parseNumber(raw.price ?? raw.priceLkr ?? 0),
-            origin: String(raw.origin ?? 'Sri Lanka').trim(),
-            cert: String(raw.cert ?? raw.certification ?? 'Certified').trim(),
-            treatment: String(raw.treatment ?? 'Natural').trim(),
-            image: image || images[0] || '',
-            images,
-            video,
-            desc: String(raw.desc ?? raw.description ?? '').trim(),
-            createdAt: raw.createdAt ?? raw.CreatedAt ?? Date.now()
-        };
-    }
+  
 
     function getGems() {
         const stored = loadState(STORAGE_KEYS.GEMS, null);
@@ -1176,7 +1169,7 @@
     function switchView(view, options = {}) {
         const { fromPopState = false, replace = false } = options;
 
-        if ((view === 'users' || view === 'orders') && currentUser?.role !== 'admin') {
+        if ((view === 'users' || view === 'orders') && !isAdminUser()) {
             view = currentUser ? 'my-orders' : 'marketplace';
         }
         if (view === 'my-orders' && !currentUser) {
@@ -1228,7 +1221,7 @@
             renderOrdersDashboard();
             renderOrders();
             syncFromServer();
-        } else if (isUsers && currentUser?.role === 'admin') {
+        } else if (isUsers && isAdminUser()) {
             renderUsers();
         }
 
@@ -1309,7 +1302,7 @@
         icon?.classList.add('fa-spin');
 
         syncInFlightPromise = (async () => {
-            const isAdmin = currentUser?.role === 'admin';
+            const isAdmin = isAdminUser();
             const canFetchOrders = Boolean(currentUser);
             const endpoints = [
                 'getGems',
@@ -1374,6 +1367,7 @@
             if (anySucceeded) {
                 if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
                 renderGems();
+                renderCart();
 
                 if (currentUser) renderMyOrders();
 
@@ -1531,7 +1525,7 @@
             if (label) label.textContent = 'Logout';
             if (footerLabel) footerLabel.textContent = 'Logout';
             if (icon) icon.className = 'fa-solid fa-right-from-bracket';
-            if (greeting) greeting.textContent = `${currentUser.name} (${currentUser.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
+            if (greeting) greeting.textContent = `${currentUser.name} (${isAdminUser() ? 'Seller / Admin' : 'Customer'})`;
             if (myOrdersBtn) {
                 myOrdersBtn.classList.remove('hidden');
                 myOrdersBtn.classList.add('flex');
@@ -1554,7 +1548,7 @@
         document.getElementById('authOverlay').classList.add('hidden');
         updateHeaderAuthUI();
 
-        const isAdmin = user.role === 'admin';
+        const isAdmin = isAdminUser();
         ['addPostHeaderBtn', 'navOrdersBtn', 'navUsersBtn', 'od', 'navMarketBtn'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
@@ -1838,7 +1832,7 @@
             stage.innerHTML = `
                 ${renderGemImageHtml(item.url, 'Gem view', 'w-full h-full object-cover cursor-zoom-in', `onclick="openPhotoZoom(${index})"`)}
                 <button type="button" onclick="openPhotoZoom(${index})" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-white text-xs font-extrabold border border-white/15 flex items-center gap-1.5 shadow-lg">
-                    <i class="fa-solid fa-magnifying-glass-plus text-sky-400"></i> Zoom
+                    <i class="fa-solid fa-magnifying-glass-plus text-sky-700"></i> Zoom
                 </button>
             `;
         }
@@ -1848,40 +1842,7 @@
         });
     }
 
-    function renderGemDetails(gemId) {
-        const gem = getGems().find(g => String(g.id) === String(gemId));
-        if (!gem) { switchView('marketplace', { replace: true }); showToast('Gemstone not found.'); return; }
-
-        activeGemMediaList = getGemMediaList(gem);
-        document.getElementById('gemMediaCount').textContent = activeGemMediaList.length;
-
-        if (!activeGemMediaList.length) {
-            document.getElementById('gemMediaStage').innerHTML = renderNotImageHtml();
-            document.getElementById('gemMediaThumbnails').innerHTML = `<div class="text-xs font-bold text-slate-400">not image</div>`;
-        } else {
-            document.getElementById('gemMediaThumbnails').innerHTML = activeGemMediaList.map((m, idx) => `
-                <button type="button" data-gem-thumb onclick="selectGemMedia(${idx})" class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 border-slate-200 dark:border-slate-800">
-                    ${renderGemImageHtml(m.thumb, m.label, 'w-full h-full object-cover')}
-                    ${m.type === 'video' ? `<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white text-lg"><i class="fa-solid fa-circle-play"></i></span>` : ''}
-                </button>
-            `).join('');
-            selectGemMedia(0);
-        }
-
-        document.getElementById('gemDetailBreadcrumb').textContent = gem.title;
-        document.getElementById('gemDetailCategory').textContent = gem.category;
-        document.getElementById('gemDetailCarat').textContent = Number(gem.carat).toFixed(2) + ' ct';
-        document.getElementById('gemDetailTitle').textContent = gem.title;
-        document.getElementById('gemDetailPrice').textContent = 'Rs.' + Number(gem.price).toLocaleString();
-        document.getElementById('gemDetailDesc').textContent = gem.desc || 'Natural certified gemstone.';
-        document.getElementById('gemDetailOrigin').textContent = gem.origin || 'Sri Lanka';
-        document.getElementById('gemDetailCert').textContent = gem.cert || 'Certified';
-        document.getElementById('gemDetailTreatment').textContent = gem.treatment || 'Natural';
-        document.getElementById('gemDetailAddCartBtn').onclick = () => addToCart(gem.id);
-        document.getElementById('gemDetailAdminActions').innerHTML = currentUser?.role === 'admin'
-            ? `<button onclick="deleteGemPost('${gem.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-400 border border-rose-500/30 text-xs font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-trash"></i> Delete Listing</button>`
-            : '';
-    }
+    
 
     function renderCategories() {
         document.getElementById('categoryFilterBar').innerHTML = CATEGORIES.map(cat => {
@@ -1892,111 +1853,14 @@
 
     function setCategory(cat) { activeCategory = cat; renderCategories(); renderGems(); }
 
-    function renderGems() {
-        const query = document.getElementById('gemSearchInput').value.trim().toLowerCase();
-        const sort = document.getElementById('gemSortSelect').value;
-        let list = getGems().filter(g => {
-            const matchCat = activeCategory === 'ALL' || g.category === activeCategory;
-            const blob = `${g.title} ${g.category} ${g.origin} ${g.cert} ${g.carat} ${g.desc}`.toLowerCase();
-            return matchCat && (!query || blob.includes(query));
-        });
 
-        if (sort === 'price-low') list.sort((a, b) => Number(a.price) - Number(b.price));
-        else if (sort === 'price-high') list.sort((a, b) => Number(b.price) - Number(a.price));
-        else if (sort === 'carat-high') list.sort((a, b) => Number(b.carat) - Number(a.carat));
-        else list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
-        const grid = document.getElementById('gemsGrid');
-        const empty = document.getElementById('emptyGemsState');
-        if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
-        empty.classList.add('hidden');
 
-        const isAdmin = currentUser?.role === 'admin';
-        grid.innerHTML = list.map(g => {
-            const mediaCount = getGemMediaList(g).length;
-            const hasVideo = Boolean(String(g.video || '').trim());
-            return `
-            <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
-                <div onclick="openGemDetails('${g.id}')" class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden cursor-pointer">
-                    ${renderGemImageHtml(g.image, g.title, 'w-full h-full object-cover')}
-                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-300 text-[10px] font-extrabold uppercase">${escapeHtml(g.category)}</span>
-                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-black font-mono shadow">${Number(g.carat).toFixed(2)} ct</span>
-                    <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold"><i class="fa-solid fa-images mr-1"></i>${mediaCount}</span>
-                        ${hasVideo ? `<span class="px-2 py-0.5 rounded-lg bg-sky-600/90 text-white text-[10px] font-bold"><i class="fa-solid fa-video mr-1"></i>Video</span>` : ''}
-                    </div>
-                </div>
-                <div class="p-5 flex flex-col grow justify-between space-y-4">
-                    <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-800 transition">${escapeHtml(g.title)}</h3>
-                            ${isAdmin ? `<button onclick="deleteGemPost('${g.id}')" class="text-rose-500 hover:text-rose-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
-                            <span class="px-2 py-0.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">${escapeHtml(g.cert || 'Certified')}</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(g.treatment || 'Natural')}</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(g.origin)}</span>
-                        </div>
-                    </div>
-                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <div class="text-[10px] font-extrabold uppercase text-slate-700">Price</div>
-                            <div class="text-lg font-black text-sky-700 dark:text-sky-500">Rs.${Number(g.price).toLocaleString()}</div>
-                        </div>
-                        <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-                            <button onclick="openGemDetails('${g.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold text-center">Details</button>
-                            <button onclick="addToCart('${g.id}')" class="px-3.5 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Add</button>
-                        </div>
-                    </div>
-                </div>
-            </article>`;
-        }).join('');
-    }
 
     function openAddGemModal() { document.getElementById('addGemModal').classList.remove('hidden'); }
     function closeAddGemModal() { document.getElementById('addGemModal').classList.add('hidden'); }
 
-    async function handleAddGemPost(e) {
-        e.preventDefault();
-        const btn = document.getElementById('publishGemBtn');
-        btn.disabled = true;
 
-        const mainImage = document.getElementById('postImage').value.trim();
-        const extraImages = parseUrlList(document.getElementById('postImagesExtra').value);
-        const images = Array.from(new Set([...(mainImage ? [mainImage] : []), ...extraImages]));
-        const video = document.getElementById('postVideo').value.trim();
-
-        const newGem = {
-            id: 'gem-' + Date.now(),
-            title: document.getElementById('postTitle').value.trim(),
-            category: document.getElementById('postCategory').value,
-            carat: parseFloat(document.getElementById('postCarat').value),
-            price: parseFloat(document.getElementById('postPrice').value),
-            origin: document.getElementById('postOrigin').value.trim() || 'Sri Lanka',
-            cert: document.getElementById('postCert').value.trim() || 'Pending Cert',
-            treatment: document.getElementById('postTreatment').value,
-            image: mainImage || images[0] || '',
-            images,
-            video,
-            desc: document.getElementById('postDesc').value.trim(),
-            createdAt: new Date().toISOString()
-        };
-
-        try {
-            if (isApiConfigured()) await apiPost('addGem', newGem);
-            const gems = getGems();
-            gems.unshift(newGem);
-            saveState(STORAGE_KEYS.GEMS, gems);
-            e.target.reset();
-            closeAddGemModal();
-            renderGems(); updateStats();
-            showToast('New gemstone listed successfully!');
-        } catch {
-            showToast('Failed to save to server.');
-        } finally {
-            btn.disabled = false;
-        }
-    }
 
     function deleteGemPost(id) {
         pendingDeleteGemId = id;
@@ -2032,10 +1896,22 @@
     function addToCart(gemId) {
         const gem = getGems().find(g => String(g.id) === String(gemId));
         if (!gem) return;
+        const stock = getStockCount(gem);
+        if (stock <= 0) {
+            showToast('This gemstone is sold out.', 'error');
+            return;
+        }
         const cart = getCart();
         const existing = cart.find(item => String(item.id) === String(gemId));
-        if (existing) existing.qty += 1;
-        else cart.push({ id: gem.id, title: gem.title, price: Number(gem.price), carat: Number(gem.carat), image: gem.image, qty: 1 });
+        if (existing) {
+            if (existing.qty >= stock) {
+                showToast(`Only ${stock} available in stock.`, 'error');
+                return;
+            }
+            existing.qty += 1;
+        } else {
+            cart.push({ id: gem.id, title: gem.title, price: Number(gem.price), carat: Number(gem.carat), image: gem.image, qty: 1 });
+        }
         saveState(STORAGE_KEYS.CART, cart);
         renderCart();
         showToast(`Added "${gem.title}" to cart`);
@@ -2045,6 +1921,14 @@
         let cart = getCart();
         const item = cart.find(i => String(i.id) === String(gemId));
         if (!item) return;
+        const gem = getGems().find(g => String(g.id) === String(gemId));
+        const maxStock = gem ? getStockCount(gem) : item.qty;
+
+        if (delta > 0 && item.qty >= maxStock) {
+            showToast(`Only ${maxStock} available in stock.`, 'error');
+            return;
+        }
+
         item.qty += delta;
         if (item.qty <= 0) cart = cart.filter(i => String(i.id) !== String(gemId));
         saveState(STORAGE_KEYS.CART, cart);
@@ -2054,100 +1938,88 @@
     function removeFromCart(gemId) { saveState(STORAGE_KEYS.CART, getCart().filter(i => String(i.id) !== String(gemId))); renderCart(); }
 
     function toggleCartDrawer(open) {
-        if (open) hydrateCheckoutContact();
+        if (open) { hydrateCheckoutContact(); renderCart(); }
         document.getElementById('cartDrawerBackdrop').classList.toggle('hidden', !open);
         document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
     }
 
-    function renderCart() {
-        const cart = getCart();
-        const count = cart.reduce((s, i) => s + i.qty, 0);
-        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-        document.getElementById('cartCountBadge').textContent = count;
-        document.getElementById('cartSubtotal').textContent = 'Rs.' + subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const btn = document.getElementById('checkoutBtn');
-        if (btn) btn.disabled = cart.length === 0;
+function isGemSoldOut(gem) {
+    const stock = getStockCount(gem);
+    const status = String(gem?.status || '').trim().toLowerCase();
+    return stock <= 0 || status === 'sold out';
+}
 
-        const container = document.getElementById('cartItemsContainer');
-        if (!cart.length) {
-            container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>Your cart is empty.</div>`;
+function addToCart(gemId) {
+    const gem = getGems().find(g => String(g.id) === String(gemId));
+    if (!gem) return;
+    const stock = getStockCount(gem);
+    if (isGemSoldOut(gem)) {
+        showToast('This gemstone is sold out.', 'error');
+        return;
+    }
+    const cart = getCart();
+    const existing = cart.find(item => String(item.id) === String(gemId));
+    if (existing) {
+        if (existing.qty >= stock) {
+            showToast(`Only ${stock} available in stock.`, 'error');
             return;
         }
-        container.innerHTML = cart.map(item => `
-            <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
-                    ${renderGemImageHtml(item.image, item.title, 'w-full h-full object-cover')}
-                </div>
-                <div class="grow min-w-0">
-                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
-                    <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • Rs.${Number(item.price).toLocaleString()}</div>
-                    <div class="flex items-center justify-between mt-2">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
-                            <span class="text-xs font-bold px-1">${item.qty}</span>
-                            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
-                        </div>
-                        <button onclick="removeFromCart('${item.id}')" class="text-rose-500 text-xs hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+        existing.qty += 1;
+    } else {
+        cart.push({ id: gem.id, title: gem.title, price: Number(gem.price), carat: Number(gem.carat), image: gem.image, qty: 1 });
+    }
+    saveState(STORAGE_KEYS.CART, cart);
+    renderCart();
+    showToast(`Added "${gem.title}" to cart`);
+}
+
+function renderCart() {
+    const gemsById = new Map(getGems().map(g => [String(g.id), g]));
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const hasSoldOutItem = cart.some(i => {
+        const gem = gemsById.get(String(i.id));
+        return gem ? (isGemSoldOut(gem) || getStockCount(gem) < i.qty) : false;
+    });
+
+    document.getElementById('cartCountBadge').textContent = count;
+    document.getElementById('cartSubtotal').textContent = 'Rs.' + subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const btn = document.getElementById('checkoutBtn');
+    if (btn) btn.disabled = cart.length === 0 || hasSoldOutItem;
+
+    const container = document.getElementById('cartItemsContainer');
+    if (!cart.length) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>Your cart is empty.</div>`;
+        return;
+    }
+    container.innerHTML = cart.map(item => {
+        const gem = gemsById.get(String(item.id));
+        const stock = gem ? getStockCount(gem) : item.qty;
+        const outOfStock = gem ? (isGemSoldOut(gem) || item.qty > stock) : false;
+        return `
+        <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border ${outOfStock ? 'border-rose-500/50' : 'border-slate-200 dark:border-slate-800'}">
+            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                ${renderGemImageHtml(item.image, item.title, 'w-full h-full object-cover')}
+            </div>
+            <div class="grow min-w-0">
+                <div class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-slate-500 font-mono">${Number(item.carat).toFixed(2)} ct • Rs.${Number(item.price).toLocaleString()}</div>
+                ${outOfStock ? `<div class="text-[10px] font-extrabold text-rose-500 mt-0.5">${stock <= 0 || (gem && isGemSoldOut(gem)) ? 'Sold Out' : `Only ${stock} left`}</div>` : ''}
+                <div class="flex items-center justify-between mt-2">
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
+                        <span class="text-xs font-bold px-1">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
                     </div>
+                    <button onclick="removeFromCart('${item.id}')" class="text-rose-500 text-xs hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
                 </div>
-            </div>`).join('');
-    }
+            </div>
+        </div>`;
+    }).join('');
+}
 
-    async function checkoutCart(status = 'Pending') {
-        const cart = getCart();
-        if (!cart.length) return;
 
-        if (!currentUser) {
-            toggleCartDrawer(false);
-            showToast('Please sign in or create an account to place your order.', 'error');
-            openAuthModal('login', () => {
-                toggleCartDrawer(true);
-                checkoutCart(status);
-            });
-            return;
-        }
-
-        const mobile = document.getElementById('checkoutMobile').value.trim();
-        const address = document.getElementById('checkoutAddress').value.trim();
-        if (!mobile || !address) {
-            toggleCartDrawer(true);
-            showToast('Please enter both mobile number and delivery address.');
-            return;
-        }
-
-        const btn = document.getElementById('checkoutBtn');
-        if (btn) btn.disabled = true;
-
-        const order = {
-            orderId: 'ORD-' + Date.now(),
-            customer: currentUser.username || 'customer',
-            mobile,
-            address,
-            items: cart,
-            total: cart.reduce((s, i) => s + i.price * i.qty, 0),
-            status,
-            createdAt: new Date().toISOString()
-        };
-
-        try {
-            if (isApiConfigured()) await apiPost('placeOrder', order);
-            const orders = loadState(STORAGE_KEYS.ORDERS, []);
-            orders.unshift(order);
-            saveState(STORAGE_KEYS.ORDERS, orders);
-            saveState(STORAGE_KEYS.CART, []);
-            renderCart(); renderMyOrders(); updateStats();
-            if (currentUser?.role === 'admin') {
-                renderOrdersDashboard();
-                renderOrders();
-            }
-            toggleCartDrawer(false);
-            showToast(`Order placed (${status})! Total: Rs.${order.total.toLocaleString()}`);
-        } catch {
-            showToast('Order failed to sync. Try again.');
-        } finally {
-            if (btn) btn.disabled = false;
-        }
-    }
 
     function getStatusBadgeClass(status) {
         switch (status) {
@@ -2159,6 +2031,351 @@
             default: return 'bg-slate-500/15 text-slate-700 border-gray-800/30';
         }
     }
+
+function getStockStatus(stock, fallback = 'Available') {
+    const cleanFallback = String(fallback || 'Available').trim() || 'Available';
+    if (stock <= 0) return 'Sold Out';
+    return cleanFallback.toLowerCase() === 'sold out' ? 'Available' : cleanFallback;
+}
+
+function normalizeGemRecord(raw = {}, idx = 0) {
+    const id = String(
+        raw.id ?? raw.gemId ?? raw.gem_id ?? raw.GemId ?? raw.ID ?? `gem-${idx + 1}`
+    ).trim();
+
+    const image = String(
+        raw.image ?? raw.imageUrl ?? raw.image_url ?? raw.img ?? raw.photo ?? raw.photoUrl ?? raw.driveLink ?? raw.shareLink ?? ''
+    ).trim();
+
+    const rawExtra = raw.images ?? raw.imagesExtra ?? raw.extraImages ?? raw.gallery ?? raw.photos ?? [];
+    const images = Array.from(new Set([
+        ...(image ? [image] : []),
+        ...parseUrlList(rawExtra)
+    ]));
+
+    const video = String(
+        raw.video ?? raw.videoUrl ?? raw.video_url ?? raw.videoLink ?? raw.shortVideo ?? ''
+    ).trim();
+
+    const stock = getStockCount(raw);
+    const rawStatus = String(raw.status ?? raw.Status ?? '').trim();
+    const status = rawStatus || getStockStatus(stock);
+
+    return {
+        ...raw,
+        id,
+        title: String(raw.title ?? raw.name ?? raw.gemTitle ?? 'Untitled Gemstone').trim(),
+        category: String(raw.category ?? 'Blue Sapphire').trim(),
+        carat: parseNumber(raw.carat ?? raw.weight ?? 0),
+        stock,
+        status,
+        price: parseNumber(raw.price ?? raw.priceLkr ?? 0),
+        origin: String(raw.origin ?? 'Sri Lanka').trim(),
+        cert: String(raw.cert ?? raw.certification ?? 'Certified').trim(),
+        treatment: String(raw.treatment ?? 'Natural').trim(),
+        image: image || images[0] || '',
+        images,
+        video,
+        desc: String(raw.desc ?? raw.description ?? '').trim(),
+        createdAt: raw.createdAt ?? raw.CreatedAt ?? Date.now()
+    };
+}
+
+function renderGemDetails(gemId) {
+    const gem = getGems().find(g => String(g.id) === String(gemId));
+    if (!gem) { switchView('marketplace', { replace: true }); showToast('Gemstone not found.'); return; }
+
+    const stock = getStockCount(gem);
+    const isSoldOut = stock <= 0 || String(gem.status || '').trim().toLowerCase() === 'sold out';
+    const isAdmin = isAdminUser();
+
+    activeGemMediaList = getGemMediaList(gem);
+    document.getElementById('gemMediaCount').textContent = activeGemMediaList.length;
+
+    if (!activeGemMediaList.length) {
+        document.getElementById('gemMediaStage').innerHTML = renderNotImageHtml();
+        document.getElementById('gemMediaThumbnails').innerHTML = `<div class="text-xs font-bold text-slate-400">not image</div>`;
+    } else {
+        document.getElementById('gemMediaThumbnails').innerHTML = activeGemMediaList.map((m, idx) => `
+            <button type="button" data-gem-thumb onclick="selectGemMedia(${idx})" class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 border-slate-200 dark:border-slate-800">
+                ${renderGemImageHtml(m.thumb, m.label, 'w-full h-full object-cover')}
+                ${m.type === 'video' ? `<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white text-lg"><i class="fa-solid fa-circle-play"></i></span>` : ''}
+            </button>
+        `).join('');
+        selectGemMedia(0);
+    }
+
+    const stockBadge = document.getElementById('gemDetailStockBadge');
+    if (isAdmin) {
+        stockBadge.textContent = `${stock} in stock`;
+        stockBadge.className = `px-2.5 py-1 rounded-xl text-[11px] font-black border ${isSoldOut ? 'bg-rose-500/15 text-rose-700 border-rose-500/30' : 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30'}`;
+    } else if (isSoldOut) {
+        stockBadge.textContent = 'Sold Out';
+        stockBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-black uppercase border bg-rose-500/15 text-rose-700 border-rose-500/30';
+    } else {
+        stockBadge.textContent = `${stock} available`;
+        stockBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-black border bg-emerald-500/15 text-emerald-700 border-emerald-500/30';
+    }
+
+    document.getElementById('gemDetailBreadcrumb').textContent = gem.title;
+    document.getElementById('gemDetailCategory').textContent = gem.category;
+    document.getElementById('gemDetailCarat').textContent = Number(gem.carat).toFixed(2) + ' ct';
+    document.getElementById('gemDetailTitle').textContent = gem.title;
+    document.getElementById('gemDetailPrice').textContent = 'Rs.' + Number(gem.price).toLocaleString();
+    document.getElementById('gemDetailDesc').textContent = gem.desc || 'Natural certified gemstone.';
+    document.getElementById('gemDetailOrigin').textContent = gem.origin || 'Sri Lanka';
+    document.getElementById('gemDetailCert').textContent = gem.cert || 'Certified';
+    document.getElementById('gemDetailTreatment').textContent = gem.treatment || 'Natural';
+
+    const addBtn = document.getElementById('gemDetailAddCartBtn');
+    addBtn.disabled = isSoldOut;
+    addBtn.innerHTML = isSoldOut
+        ? '<i class="fa-solid fa-ban"></i> Sold Out'
+        : '<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+    addBtn.onclick = () => addToCart(gem.id);
+
+    document.getElementById('gemDetailAdminActions').innerHTML = isAdmin
+        ? `<div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-2 py-1 text-xs font-mono font-black">
+                <button onclick="adjustGemStock('${gem.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-rose-500 hover:text-white transition">-</button>
+                <span class="px-1.5">${stock}</span>
+                <button onclick="adjustGemStock('${gem.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-white transition">+</button>
+            </div>
+            <button onclick="deleteGemPost('${gem.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-400 border border-rose-500/30 text-xs font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-trash"></i> Delete Listing</button>
+           </div>`
+        : '';
+}
+
+function renderGems() {
+    const query = document.getElementById('gemSearchInput').value.trim().toLowerCase();
+    const sort = document.getElementById('gemSortSelect').value;
+    let list = getGems().filter(g => {
+        const matchCat = activeCategory === 'ALL' || g.category === activeCategory;
+        const blob = `${g.title} ${g.category} ${g.origin} ${g.cert} ${g.carat} ${g.desc}`.toLowerCase();
+        return matchCat && (!query || blob.includes(query));
+    });
+
+    if (sort === 'price-low') list.sort((a, b) => Number(a.price) - Number(b.price));
+    else if (sort === 'price-high') list.sort((a, b) => Number(b.price) - Number(a.price));
+    else if (sort === 'carat-high') list.sort((a, b) => Number(b.carat) - Number(a.carat));
+    else list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+    const grid = document.getElementById('gemsGrid');
+    const empty = document.getElementById('emptyGemsState');
+    if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+
+    const isAdmin = isAdminUser();
+    grid.innerHTML = list.map(g => {
+        const mediaCount = getGemMediaList(g).length;
+        const hasVideo = Boolean(String(g.video || '').trim());
+        const stock = getStockCount(g);
+        const isSoldOut = stock <= 0 || String(g.status || '').trim().toLowerCase() === 'sold out';
+
+        const stockBadgeHtml = isAdmin
+            ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black font-mono ${isSoldOut ? 'bg-rose-600/90 text-white' : 'bg-emerald-600/90 text-white'}">${stock} in stock</span>`
+            : (isSoldOut
+                ? `<span class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-[12px] font-black uppercase shadow">Sold Out</span>`
+                : `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-600/90 text-white text-[12px] font-black font-mono">${stock} left</span>`);
+
+        return `
+        <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
+            <div onclick="openGemDetails('${g.id}')" class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden cursor-pointer">
+                ${renderGemImageHtml(g.image, g.title, `w-full h-full object-cover ${isSoldOut && !isAdmin ? 'opacity-65 grayscale-[25%]' : ''}`)}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-700 text-[10px] font-extrabold uppercase">${escapeHtml(g.category)}</span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-black font-mono shadow">${Number(g.carat).toFixed(2)} ct</span>
+                <div class="absolute bottom-3 left-3 flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold"><i class="fa-solid fa-images mr-1"></i>${mediaCount}</span>
+                    ${hasVideo ? `<span class="px-2 py-0.5 rounded-lg bg-sky-600/90 text-white text-[12px] font-bold"><i class="fa-solid fa-video mr-1"></i>Video</span>` : ''}
+                    ${stockBadgeHtml}
+                </div>
+            </div>
+            <div class="p-5 flex flex-col grow justify-between space-y-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-800 transition">${escapeHtml(g.title)}</h3>
+                        ${isAdmin ? `<button onclick="deleteGemPost('${g.id}')" class="text-rose-500 hover:text-rose-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+                        <span class="px-2 py-0.5 rounded-lg bg-sky-700/10 text-sky-600 dark:text-sky-700 border border-sky-500/20">${escapeHtml(g.cert || 'Certified')}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(g.treatment || 'Natural')}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(g.origin)}</span>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="pt-1.5 flex items-center gap-2 text-[11px] font-mono">
+                        <span class="text-slate-500 dark:text-slate-400">Stock:</span>
+                        <button type="button" onclick="adjustGemStock('${g.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-rose-500 hover:text-white font-black transition">-</button>
+                        <span class="font-black text-slate-900 dark:text-white">${stock}</span>
+                        <button type="button" onclick="adjustGemStock('${g.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white font-black transition">+</button>
+                    </div>` : ''}
+                </div>
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-[10px] font-extrabold uppercase text-slate-700">Price</div>
+                        <div class="text-lg font-black text-sky-800 dark:text-sky-500">Rs.${Number(g.price).toLocaleString()}</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                        <button onclick="openGemDetails('${g.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold text-center">Details</button>
+                        ${isSoldOut && !isAdmin
+                            ? `<button disabled class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 border border-rose-500/30 font-extrabold text-xs cursor-not-allowed">Sold Out</button>`
+                            : `<button onclick="addToCart('${g.id}')" ${isSoldOut ? 'disabled' : ''} class="px-3.5 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md disabled:opacity-50"><i class="fa-solid fa-cart-plus"></i> Add</button>`
+                        }
+                    </div>
+                </div>
+            </div>
+        </article>`;
+    }).join('');
+}
+
+async function adjustGemStock(gemId, delta) {
+    if (!isAdminUser()) return;
+    const gems = getGems();
+    const target = gems.find(g => String(g.id) === String(gemId));
+    if (!target) return;
+
+    const nextStock = Math.max(0, getStockCount(target) + delta);
+    const nextStatus = getStockStatus(nextStock, target.status);
+    target.stock = nextStock;
+    target.status = nextStatus;
+    saveState(STORAGE_KEYS.GEMS, gems);
+    renderGems();
+    if (String(activeGemDetailId) === String(gemId)) renderGemDetails(gemId);
+    showToast(`Stock updated to ${nextStock} (${nextStatus})`);
+
+    if (isApiConfigured()) {
+        try {
+            await apiPost('updateGemStock', { id: String(gemId), stock: nextStock, status: nextStatus });
+        } catch {}
+    }
+}
+
+async function handleAddGemPost(e) {
+    e.preventDefault();
+    const btn = document.getElementById('publishGemBtn');
+    btn.disabled = true;
+
+    const mainImage = document.getElementById('postImage').value.trim();
+    const extraImages = parseUrlList(document.getElementById('postImagesExtra').value);
+    const images = Array.from(new Set([...(mainImage ? [mainImage] : []), ...extraImages]));
+    const video = document.getElementById('postVideo').value.trim();
+    const stock = Math.max(0, Math.floor(parseNumber(document.getElementById('postStock').value)));
+    const status = getStockStatus(stock, 'Available');
+
+    const newGem = {
+        id: 'gem-' + Date.now(),
+        title: document.getElementById('postTitle').value.trim(),
+        category: document.getElementById('postCategory').value,
+        carat: parseFloat(document.getElementById('postCarat').value),
+        stock,
+        status,
+        price: parseFloat(document.getElementById('postPrice').value),
+        origin: document.getElementById('postOrigin').value.trim() || 'Sri Lanka',
+        cert: document.getElementById('postCert').value.trim() || 'Pending Cert',
+        treatment: document.getElementById('postTreatment').value,
+        image: mainImage || images[0] || '',
+        images,
+        video,
+        desc: document.getElementById('postDesc').value.trim(),
+        createdAt: new Date().toISOString()
+    };
+
+    try {
+        if (isApiConfigured()) await apiPost('addGem', newGem);
+        const gems = getGems();
+        gems.unshift(newGem);
+        saveState(STORAGE_KEYS.GEMS, gems);
+        e.target.reset();
+        document.getElementById('postStock').value = '1';
+        closeAddGemModal();
+        renderGems(); updateStats();
+        showToast('New gemstone listed successfully!');
+    } catch {
+        showToast('Failed to save to server.');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function checkoutCart(status = 'Pending') {
+    const cart = getCart();
+    if (!cart.length) return;
+
+    const gems = getGems();
+    const gemsById = new Map(gems.map(g => [String(g.id), g]));
+    for (const item of cart) {
+        const gem = gemsById.get(String(item.id));
+        const isSoldOut = gem ? (getStockCount(gem) <= 0 || String(gem.status || '').trim().toLowerCase() === 'sold out') : false;
+        const avail = gem ? getStockCount(gem) : 0;
+        if (isSoldOut || avail < item.qty) {
+            showToast(avail <= 0 || isSoldOut ? `"${item.title}" is Sold Out.` : `Only ${avail} left for "${item.title}".`, 'error');
+            renderCart();
+            return;
+        }
+    }
+
+    if (!currentUser) {
+        toggleCartDrawer(false);
+        showToast('Please sign in or create an account to place your order.', 'error');
+        openAuthModal('login', () => {
+            toggleCartDrawer(true);
+            checkoutCart(status);
+        });
+        return;
+    }
+
+    const mobile = document.getElementById('checkoutMobile').value.trim();
+    const address = document.getElementById('checkoutAddress').value.trim();
+    if (!mobile || !address) {
+        toggleCartDrawer(true);
+        showToast('Please enter both mobile number and delivery address.');
+        return;
+    }
+
+    const btn = document.getElementById('checkoutBtn');
+    if (btn) btn.disabled = true;
+
+    const order = {
+        orderId: 'ORD-' + Date.now(),
+        customer: currentUser.username || 'customer',
+        mobile,
+        address,
+        items: cart,
+        total: cart.reduce((s, i) => s + i.price * i.qty, 0),
+        status,
+        createdAt: new Date().toISOString()
+    };
+
+    try {
+        if (isApiConfigured()) await apiPost('placeOrder', order);
+
+        const updatedGems = gems.map(g => {
+            const ordered = cart.find(c => String(c.id) === String(g.id));
+            if (!ordered) return g;
+            const nextStock = Math.max(0, getStockCount(g) - ordered.qty);
+            return { ...g, stock: nextStock, status: getStockStatus(nextStock, g.status) };
+        });
+        saveState(STORAGE_KEYS.GEMS, updatedGems);
+
+        const orders = loadState(STORAGE_KEYS.ORDERS, []);
+        orders.unshift(order);
+        saveState(STORAGE_KEYS.ORDERS, orders);
+        saveState(STORAGE_KEYS.CART, []);
+        renderGems(); renderCart(); renderMyOrders(); updateStats();
+        if (isAdminUser()) {
+            renderOrdersDashboard();
+            renderOrders();
+        }
+        toggleCartDrawer(false);
+        showToast(`Order placed (${status})! Total: Rs.${order.total.toLocaleString()}`);
+    } catch {
+        showToast('Order failed to sync. Try again.');
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+
+
 
     function renderMyOrders() {
         const container = document.getElementById('myOrdersListContainer');
@@ -2203,7 +2420,6 @@
                 <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${escapeHtml(o.orderId)}</span>
-                        
                         <span class="text-[10px] font-bold text-slate-400">${itemCount} item(s)</span>
                     </div>
                     <div class="text-[13px] text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -2213,10 +2429,10 @@
                     ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 break-words"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(o.address)}</div>` : ''}
                 </div>
                 <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
-                <span class="px-2 py-0.5 rounded-lg text-[13px] font-extrabold border-gray-100 ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-                <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-900 border border-gray-100 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
-                    <i class="fa-solid fa-up-right-from-square"></i> View Details
-                </button>
+                    <span class="px-2 py-0.5 rounded-lg text-[13px] font-extrabold border-gray-100 ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                    <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-900 border border-gray-100 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
+                        <i class="fa-solid fa-up-right-from-square"></i> View Details
+                    </button>
                 </div>
             </div>`;
         }).join('');
@@ -2252,6 +2468,7 @@
         const num = typeof raw === 'number' ? raw : Number(String(raw).replace(/[^0-9.-]/g, ''));
         return Number.isFinite(num) ? num : 0;
     }
+
 
     function renderOrders() {
         const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
