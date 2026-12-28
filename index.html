@@ -222,12 +222,12 @@
                 Certified Natural Stones
             </span>
             <h2
-                class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow"
-                style="-webkit-text-stroke: 3px #A67C00; paint-order: stroke fill;"
+                class="text-2xl sm:text-3xl font-black text-black tracking-tight drop-shadow"
+                style="-webkit-text-stroke: 3px #D4AF37; paint-order: stroke fill;"
             >
                 Discover Rare Ceylon Gemstones
             </h2>
-            <p class="text-xs sm:text-sm text-sky-100/90 max-w-xl">
+            <p class="text-xs sm:text-sm text-gray-200 font-bold max-w-xl">
                 Direct from Ratnapura &amp; Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.
             </p>
         </div>
@@ -244,12 +244,12 @@
 hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition
     <!-- Bottom Row: Search, Sort & Category Filter -->
     <section class="relative z-10 w-full glass-card bg-white/10 dark:bg-slate-900/85 border border-slate-500/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
-        <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-1 items-stretch bg-[#A67C00] rounded-2xl p-1">
+        <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-1 items-stretch bg-gray-800 rounded-2xl p-2">
             <div class="relative sm:col-span-2 lg:col-span-7">
                 <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </span>
-                <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
+                <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-gray-900 outline-none">
             </div>
 
             <select id="gemSortSelect" onchange="renderGems()" class="sm:col-span-1 lg:col-span-3 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
@@ -1860,8 +1860,8 @@ async function syncFromServer() {
                     </div>
                     <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <div class="text-[10px] font-extrabold uppercase text-slate-400">Price</div>
-                            <div class="text-lg font-black text-sky-600 dark:text-sky-400 font-mono">Rs.${Number(g.price).toLocaleString()}</div>
+                            <div class="text-[10px] font-extrabold uppercase text-slate-700">Price</div>
+                            <div class="text-lg font-black text-sky-700 dark:text-sky-500">Rs.${Number(g.price).toLocaleString()}</div>
                         </div>
                         <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                             <button onclick="openGemDetails('${g.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold text-center">Details</button>
