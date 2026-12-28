@@ -234,8 +234,8 @@
                         Welcome to HAS Gems & Jewelers !
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-200 font-bold max-w-xl">
-                        We are proud to bring you authentic, ethically sourced gemstones directly from the heart of aland known worldwide for its stunning sapphires, rubles, and other natural treasures,
-                        Whether you're a gem lover, jewelry enthusiast, or locking for something truly unique, you're place
+                        We are proud to bring you authentic, ethically sourced gemstones directly from the heart of aland known worldwide for its stunning sapphires, rubles, and other natural treasures, </p>
+                       <p class="text-xs sm:text-sm text-gray-200 font-bold max-w-xl"> Whether you're a gem lover, jewelry enthusiast, or locking for something truly unique, you're place
                     </p>
                 </div>
 
@@ -371,8 +371,8 @@
                 <div id="myOrdersActive" class="text-2xl font-black text-amber-500 mt-1 font-mono">0</div>
             </div>
             <div class="col-span-2 lg:col-span-1 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
-                <div class="text-[10px] font-extrabold uppercase text-sky-400">Total Spent</div>
-                <div id="myOrdersSpent" class="text-2xl font-black text-sky-400 mt-1 font-mono">Rs. 0</div>
+                <div class="text-[10px] font-extrabold uppercase text-sky-700">Total Spent</div>
+                <div id="myOrdersSpent" class="text-2xl font-black text-sk-700 mt-1 font-mono">Rs. 0</div>
             </div>
         </div>
 
@@ -416,16 +416,16 @@
                 <div id="dashTotalOrders" class="text-2xl font-black text-slate-900 dark:text-white mt-1 font-mono">0</div>
             </div>
             <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
-                <div class="text-[10px] font-extrabold uppercase text-sky-400">Total Revenue</div>
-                <div id="dashRevenue" class="text-2xl font-black text-sky-400 mt-1 font-mono">Rs. 0</div>
+                <div class="text-[10px] font-extrabold uppercase text-sky-700">Total Revenue</div>
+                <div id="dashRevenue" class="text-2xl font-black text-sky-700 mt-1 font-mono">Rs. 0</div>
             </div>
             <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
                 <div class="text-[10px] font-extrabold uppercase text-amber-500">Active / In Progress</div>
                 <div id="dashActiveOrders" class="text-2xl font-black text-amber-500 mt-1 font-mono">0</div>
             </div>
             <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
-                <div class="text-[10px] font-extrabold uppercase text-green-400">Delivered</div>
-                <div id="dashDeliveredOrders" class="text-2xl font-black text-green-400 mt-1 font-mono">0</div>
+                <div class="text-[10px] font-extrabold uppercase text-green-700">Delivered</div>
+                <div id="dashDeliveredOrders" class="text-2xl font-black text-green-700 mt-1 font-mono">0</div>
             </div>
         </div>
 
@@ -2183,7 +2183,7 @@ function renderGems() {
         <article class="gem-card glass-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
             <div onclick="openGemDetails('${g.id}')" class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden cursor-pointer">
                 ${renderGemImageHtml(g.image, g.title, `w-full h-full object-cover ${isSoldOut && !isAdmin ? 'opacity-65 grayscale-[25%]' : ''}`)}
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-700 text-[10px] font-extrabold uppercase">${escapeHtml(g.category)}</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-slate-950/75 backdrop-blur text-sky-500 text-[10px] font-extrabold uppercase">${escapeHtml(g.category)}</span>
                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-black font-mono shadow">${Number(g.carat).toFixed(2)} ct</span>
                 <div class="absolute bottom-3 left-3 flex items-center gap-1.5 flex-wrap">
                     <span class="px-2 py-0.5 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold"><i class="fa-solid fa-images mr-1"></i>${mediaCount}</span>
@@ -2204,7 +2204,7 @@ function renderGems() {
                     </div>
                     ${isAdmin ? `
                     <div class="pt-1.5 flex items-center gap-2 text-[11px] font-mono">
-                        <span class="text-slate-500 dark:text-slate-400">Stock:</span>
+                        <span class="text-slate-800 dark:text-slate-700">Stock:</span>
                         <button type="button" onclick="adjustGemStock('${g.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-rose-500 hover:text-white font-black transition">-</button>
                         <span class="font-black text-slate-900 dark:text-white">${stock}</span>
                         <button type="button" onclick="adjustGemStock('${g.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white font-black transition">+</button>
