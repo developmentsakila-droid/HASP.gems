@@ -222,8 +222,8 @@
                 Certified Natural Stones
             </span>
             <h2
-                class="text-2xl sm:text-3xl font-black text-black tracking-tight drop-shadow"
-                style="-webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill;"
+                class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow"
+                style="-webkit-text-stroke: 3px #A67C00; paint-order: stroke fill;"
             >
                 Discover Rare Ceylon Gemstones
             </h2>
@@ -240,9 +240,11 @@
         </div>
     </div>
 
+
+hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition
     <!-- Bottom Row: Search, Sort & Category Filter -->
-    <section class="relative z-10 w-full glass-card dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
-        <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch bg-gray-950 rounded-2xl p-2">
+    <section class="relative z-10 w-full glass-card bg-white/10 dark:bg-slate-900/85 border border-slate-500/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
+        <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-1 items-stretch bg-[#A67C00] rounded-2xl p-1">
             <div class="relative sm:col-span-2 lg:col-span-7">
                 <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -257,7 +259,7 @@
                 <option value="carat-high">Carat: Highest First</option>
             </select>
 
-            <div class="sm:col-span-1 lg:col-span-2 bg-white/10 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <div class="sm:col-span-1 lg:col-span-2 bg-gray-800 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems:</span>
                 <span id="statTotalGems" class="text-lg font-black font-mono tabular-nums text-white leading-none">0</span>
             </div>
@@ -1847,7 +1849,7 @@ async function syncFromServer() {
                 <div class="p-5 flex flex-col grow justify-between space-y-4">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
-                            <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-400 transition">${escapeHtml(g.title)}</h3>
+                            <h3 onclick="openGemDetails('${g.id}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-800 transition">${escapeHtml(g.title)}</h3>
                             ${isAdmin ? `<button onclick="deleteGemPost('${g.id}')" class="text-rose-500 hover:text-rose-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
