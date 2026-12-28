@@ -43,7 +43,7 @@
         .zoom-img.is-dragging { transition: none; }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-sky-50/50 to-cyan-50/50 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-sky-950/60 dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
+<body class="bg-gradient-to-br from-slate-50 via-sky-50/50 to-cyan-50/50 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-sky-950/60 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
 <!-- ================= CUSTOMER LOGIN / REGISTER MODAL (SHOWN ON CHECKOUT OR SIGN IN) ================= -->
 <div id="authOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
@@ -53,10 +53,17 @@
         </button>
 
         <div class="text-center space-y-2">
-            <div id="authLogoBox" class="h-20 px-4 rounded-2xl bg-slate-950 border border-sky-500/30 flex items-center justify-center shadow-lg shadow-sky-600/20 mx-auto overflow-hidden">
-                <img data-brand-logo alt="HAS Gems and Jewelers" class="max-h-16 w-auto object-contain hidden">
-                <span data-brand-fallback class="text-white text-3xl"><i class="fa-solid fa-gem text-sky-400"></i></span>
-            </div>
+            <div class="relative h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-1">
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+                        alt="HAS Gems and Jewelers"
+                        class="w-full h-full object-contain object-center"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <span class="hidden text-white text-xl">
+                        <i class="fa-solid fa-gem text-sky-400"></i>
+                    </span>
+                </div>
             <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">HAS Gems & Jewelers</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sign in or create an account to complete your order</p>
         </div>
@@ -129,16 +136,16 @@
 
             <div class="flex items-center space-x-3 cursor-pointer min-w-0" onclick="switchView('marketplace')">
                 <div class="relative h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-1">
-    <img
-        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
-        alt="HAS Gems and Jewelers"
-        class="w-full h-full object-contain object-center"
-        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-    />
-    <span class="hidden text-white text-xl">
-        <i class="fa-solid fa-gem text-sky-400"></i>
-    </span>
-</div>
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+                        alt="HAS Gems and Jewelers"
+                        class="w-full h-full object-contain object-center"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <span class="hidden text-white text-xl">
+                        <i class="fa-solid fa-gem text-sky-400"></i>
+                    </span>
+                </div>
                 <div class="min-w-0">
                     <h1 class="font-black text-sm sm:text-base md:text-lg leading-tight tracking-tight text-slate-900 dark:text-white truncate">
                         HAS Gems & Jewelers Marketplace
@@ -154,6 +161,11 @@
         <div class="flex items-center gap-2 shrink-0">
             <button onclick="syncFromServer()" title="Sync from Google Sheets" class="w-9 h-9 flex items-center justify-center rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sky-500 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
                 <i class="fa-solid fa-rotate" id="syncIcon"></i>
+            </button>
+
+            <button id="navMyOrdersBtn" onclick="openMyOrdersView()" class="hidden px-3 py-2 items-center gap-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
+                <i class="fa-solid fa-box-open text-sky-500"></i>
+                <span class="hidden sm:inline">My Orders</span>
             </button>
 
             <button onclick="toggleCartDrawer(true)" class="relative px-3.5 py-2 flex items-center gap-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition">
@@ -194,80 +206,72 @@
 </header>
 
 <!-- ================= MAIN CONTENT ================= -->
-<main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+<main class="grow max-w-7xl w-full mx-auto px-4 pt-6 pb-10 space-y-6">
 
     <!-- ================= MARKETPLACE VIEW ================= -->
     <div id="marketplaceView" class="space-y-6">
-        
+        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white shadow-xl flex flex-col gap-5 bg-slate-950">
+            <img
+                src="https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600"
+                data-candidates='["https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600","https://lh3.googleusercontent.com/d/1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z","https://drive.google.com/uc?export=view&id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z"]'
+                data-cand-idx="0"
+                onerror="handleGemImgError(this)"
+                alt="HAS Gems & Jewelers showcase"
+                class="absolute inset-0 w-full h-full object-cover object-[30%_60%] pointer-events-none"
+            />
 
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-[#135162]/35 to-slate-900/45 pointer-events-none"></div>
 
-<div class="relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white shadow-xl flex flex-col gap-5 bg-slate-950">
-    <!-- Background Image (Google Drive with fallback) -->
-    <img
-        src="https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600"
-        data-candidates='["https://drive.google.com/thumbnail?id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z&sz=w1600","https://lh3.googleusercontent.com/d/1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z","https://drive.google.com/uc?export=view&id=1wmZEIU0RneCeeNbU8igkf0fLWRxYVU7z"]'
-        data-cand-idx="0"
-        onerror="handleGemImgError(this)"
-        alt="HAS Gems & Jewelers showcase"
-        class="absolute inset-0 w-full h-full object-cover object-[30%_60%] pointer-events-none"
-    />
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-2 text-center sm:text-left">
+                    <span class="bg-black/80 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
+                        Certified Natural Stones
+                    </span>
+                    <h2
+                        class="text-2xl sm:text-3xl font-black text-black tracking-tight drop-shadow"
+                        style="-webkit-text-stroke: 3px #D4AF37; paint-order: stroke fill;"
+                    >
+                        Discover Rare Ceylon Gemstones
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-200 font-bold max-w-xl">
+                        Direct from Ratnapura &amp; Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.
+                    </p>
+                </div>
 
-    <!-- Dark Scrim for Text Contrast -->
-    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-[#135162]/35 to-slate-900/45 pointer-events-none"></div>
-
-    <!-- Top Row: Title & Pending Orders -->
-    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="space-y-2 text-center sm:text-left">
-            <span class="bg-black/80 text-sky-200 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
-                Certified Natural Stones
-            </span>
-            <h2
-                class="text-2xl sm:text-3xl font-black text-black tracking-tight drop-shadow"
-                style="-webkit-text-stroke: 3px #D4AF37; paint-order: stroke fill;"
-            >
-                Discover Rare Ceylon Gemstones
-            </h2>
-            <p class="text-xs sm:text-sm text-gray-200 font-bold max-w-xl">
-                Direct from Ratnapura &amp; Sri Lanka mines. Browse certified Sapphires, Rubies, and Padparadschas — sign in only when you checkout.
-            </p>
-        </div>
-
-       <div class="flex gap-3 shrink-0">
-            <div id="od" class="hidden bg-white/20 backdrop-blur border border-gray-400 rounded-2xl px-4 py-3 flex-col items-center shadow-lg justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
-                <span class="order-1 text-[18px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
-                <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-white leading-tight">Pending Orders</span>
-            </div>
-        </div>
-    </div>
-
-
-hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 flex-col items-center justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition
-    <!-- Bottom Row: Search, Sort & Category Filter -->
-    <section class="relative z-10 w-full glass-card bg-white/10 dark:bg-slate-900/85 border border-slate-500/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
-        <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-1 items-stretch bg-gray-800 rounded-2xl p-2">
-            <div class="relative sm:col-span-2 lg:col-span-7">
-                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </span>
-                <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-gray-900 outline-none">
+                <div class="flex gap-3 shrink-0">
+                    <div id="od" class="hidden bg-white/20 backdrop-blur border border-gray-400 rounded-2xl px-4 py-3 flex-col items-center shadow-lg justify-center gap-2 text-center hover:bg-white/15 cursor-pointer transition" onclick="switchView('orders')">
+                        <span class="order-1 text-[18px] font-black tabular-nums leading-none" id="statPendingOrders">0</span>
+                        <span class="order-2 text-[12px] font-bold uppercase tracking-wider text-white leading-tight">Pending Orders</span>
+                    </div>
+                </div>
             </div>
 
-            <select id="gemSortSelect" onchange="renderGems()" class="sm:col-span-1 lg:col-span-3 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
-                <option value="newest">Sort: Newest Listed</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="carat-high">Carat: Highest First</option>
-            </select>
+            <section class="relative z-10 w-full glass-card bg-white/10 dark:bg-slate-900/85 border border-slate-500/80 dark:border-slate-800 rounded-2xl p-2 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
+                <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-12 gap-1 items-stretch bg-gray-800 rounded-2xl p-2">
+                    <div class="relative sm:col-span-2 lg:col-span-7">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="gemSearchInput" oninput="renderGems()" placeholder="Search gem name, origin, certification, or carat..." class="w-full h-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-gray-900 outline-none">
+                    </div>
 
-            <div class="sm:col-span-1 lg:col-span-2 bg-gray-800 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems:</span>
-                <span id="statTotalGems" class="text-lg font-black font-mono tabular-nums text-white leading-none">0</span>
-            </div>
+                    <select id="gemSortSelect" onchange="renderGems()" class="sm:col-span-1 lg:col-span-3 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold outline-none">
+                        <option value="newest">Sort: Newest Listed</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="carat-high">Carat: Highest First</option>
+                    </select>
+
+                    <div class="sm:col-span-1 lg:col-span-2 bg-gray-800 backdrop-blur border border-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed Gems:</span>
+                        <span id="statTotalGems" class="text-lg font-black font-mono tabular-nums text-white leading-none">0</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
+            </section>
         </div>
 
-        <div class="flex flex-wrap gap-2" id="categoryFilterBar"></div>
-    </section>
-</div>
         <section id="gemsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
         <div id="emptyGemsState" class="hidden text-center py-16 px-4 glass-card dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
@@ -342,7 +346,56 @@ hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 fl
         </div>
     </section>
 
-    <!-- ================= ORDERS & STATUS TRACKER ================= -->
+    <!-- ================= CUSTOMER "MY ORDERS" VIEW ================= -->
+    <section id="myOrdersView" class="hidden space-y-6">
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Customer Account</span>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">My Orders</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Track your gemstone purchases, delivery details, and order status.</p>
+            </div>
+            <button onclick="goBack()" class="px-4 py-2.5 rounded-xl bg-sky-100 dark:bg-rose-900 hover:bg-sky-200 dark:hover:bg-rose-800 text-sky-900 dark:text-sky-100 text-xs font-extrabold flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-slate-400">My Total Orders</div>
+                <div id="myOrdersCount" class="text-2xl font-black text-slate-900 dark:text-white mt-1 font-mono">0</div>
+            </div>
+            <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-amber-500">In Progress</div>
+                <div id="myOrdersActive" class="text-2xl font-black text-amber-500 mt-1 font-mono">0</div>
+            </div>
+            <div class="col-span-2 lg:col-span-1 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-lg">
+                <div class="text-[10px] font-extrabold uppercase text-sky-400">Total Spent</div>
+                <div id="myOrdersSpent" class="text-2xl font-black text-sky-400 mt-1 font-mono">Rs. 0</div>
+            </div>
+        </div>
+
+        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
+            <form onsubmit="event.preventDefault(); renderMyOrders();" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" id="myOrderSearchInput" oninput="renderMyOrders()" placeholder="Search Order ID, address, status..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
+                <select id="myOrderStatusFilter" onchange="renderMyOrders()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate"></i> Refresh My Orders
+                </button>
+            </form>
+
+            <div id="myOrdersListContainer" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- ================= ORDERS & STATUS TRACKER (ADMIN) ================= -->
     <section id="ordersView" class="hidden space-y-6">
         <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -446,7 +499,7 @@ hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 fl
                     </div>
                 </div>
 
-                <form onsubmit="handleDetailStatusSubmit(event)" class="pt-2 space-y-2.5">
+                <form id="detailStatusForm" onsubmit="handleDetailStatusSubmit(event)" class="pt-2 space-y-2.5">
                     <label class="block text-[10px] font-extrabold uppercase text-slate-400">Update Order Status</label>
                     <select id="detailStatusSelect" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none"></select>
                     <button type="submit" class="w-full py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs shadow-md">
@@ -534,6 +587,66 @@ hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 fl
     </section>
 
 </main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="siteFooter" class="mt-auto glass-card dark:bg-slate-950/90 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-4 md:grid-cols-4 gap-6 text-xs">
+        <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+                 <div class="flex items-center md:justify-end gap-2">
+        <div class="h-7 w-7 rounded-lg bg-slate-950 border border-sky-500/30 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+                src="https://drive.google.com/thumbnail?id=1PWRtfA6MVOj-OdxzOFCUZlB04b4pmHL5&sz=w400"
+                alt="HAS Gems & Jewelers logo"
+                class="w-full h-full object-contain p-0.5"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-sky-400 text-xs">
+                <i class="fa-solid fa-gem"></i>
+            </span>
+        </div>
+        <span class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Contacts</span>
+    </div>
+                <span class="font-black text-sm text-slate-900 dark:text-white">HAS Gems & Jewelers</span>
+            </div>
+            <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                Certified natural Ceylon gemstones sourced directly from Ratnapura &amp; Sri Lanka mines.
+            </p>
+        </div>
+
+        <div class="space-y-2">
+            <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Navigation</div>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 font-bold">
+                <button type="button" onclick="switchView('marketplace')" class="hover:text-sky-500 transition">Marketplace</button>
+                <button type="button" onclick="openMyOrdersView()" class="hover:text-sky-500 transition">My Orders</button>
+                <button type="button" onclick="toggleCartDrawer(true)" class="hover:text-sky-500 transition">Cart</button>
+                <button type="button" onclick="currentUser ? logout() : openAuthModal('login')" class="hover:text-sky-500 transition">
+                    <span id="footerAuthLabel">Sign In</span>
+                </button>
+            </div>
+        </div>
+
+               <div class="space-y-2 md:text-right">
+  
+
+    <p class="text-slate-500 dark:text-slate-400 flex items-center md:justify-end gap-1.5">
+        <i class="fa-brands fa-facebook text-sky-500"></i>
+        <span>Facebook: HAS Gems &amp; Jewelers</span>
+    </p>
+
+    <a href="tel:+94788125290" class="text-slate-800 dark:text-slate-100 text-[13px] font-mono font-semibold inline-flex items-center md:justify-end gap-1.5 hover:text-sky-500 transition">
+        <i class="fa-solid fa-phone text-sky-500 text-xs"></i>
+        <span>0788125290</span>
+    </a>
+</div>
+
+        <div class="space-y-2 md:text-right">
+            <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-400">Support &amp; Origin</div>
+            <p class="text-slate-500 dark:text-slate-400">Ratnapura &amp; Sri Lanka • NGJA / GIA Certified</p>
+            <p class="text-slate-400 font-mono text-[11px]">© <span id="footerYear">2026</span> HAS Gems &amp; Jewelers</p>
+        </div>
+    </div>
+</footer>
 
 <!-- ================= FULLSCREEN PHOTO ZOOM LIGHTBOX ================= -->
 <div id="photoZoomModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex flex-col hidden">
@@ -816,17 +929,12 @@ hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 fl
         showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-
-
-
-    function renderNotImageHtml(extraClass) {
+    function renderNotImageHtml(extraClass = '') {
         return `<div class="w-full h-full flex flex-col items-center justify-center bg-slate-900/90 text-slate-400 text-xs font-bold select-none ${extraClass}">
             <i class="fa-regular fa-image text-base mb-1 opacity-70"></i>
             <span>not image</span>
         </div>`;
     }
-
-
 
     function applyBrandLogo() {
         const resolved = LOGO_URL ? normalizeImageUrl(LOGO_URL) : '';
@@ -864,225 +972,176 @@ hidden bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 fl
         return String(raw).split(/[\n,]+/).map(u => u.trim()).filter(Boolean);
     }
 
-function normalizeGemRecord(raw = {}, idx = 0) {
-  const id = String(
-    raw.id ?? raw.gemId ?? raw.gem_id ?? raw.GemId ?? raw.ID ?? `gem-${idx + 1}`
-  ).trim();
-  
-  const image = String(
-    raw.image ?? raw.imageUrl ?? raw.image_url ?? raw.img ?? raw.photo ?? raw.photoUrl ?? raw.driveLink ?? raw.shareLink ?? ''
-  ).trim();
-  
-  const rawExtra = raw.images ?? raw.imagesExtra ?? raw.extraImages ?? raw.gallery ?? raw.photos ?? [];
-  const images = Array.from(new Set([
-    ...(image ? [image] : []),
-    ...parseUrlList(rawExtra)
-  ]));
-  
-  const video = String(
-    raw.video ?? raw.videoUrl ?? raw.video_url ?? raw.videoLink ?? raw.shortVideo ?? ''
-  ).trim();
-  
-  return {
-    ...raw,
-    id,
-    title: String(raw.title ?? raw.name ?? raw.gemTitle ?? 'Untitled Gemstone').trim(),
-    category: String(raw.category ?? 'Blue Sapphire').trim(),
-    carat: parseNumber(raw.carat ?? raw.weight ?? 0),
-    price: parseNumber(raw.price ?? raw.priceLkr ?? 0),
-    origin: String(raw.origin ?? 'Sri Lanka').trim(),
-    cert: String(raw.cert ?? raw.certification ?? 'Certified').trim(),
-    treatment: String(raw.treatment ?? 'Natural').trim(),
-    image: image || images[0] || '',
-    images,
-    video,
-    desc: String(raw.desc ?? raw.description ?? '').trim(),
-    createdAt: raw.createdAt ?? raw.CreatedAt ?? Date.now()
-  };
-}
+    function normalizeGemRecord(raw = {}, idx = 0) {
+        const id = String(
+            raw.id ?? raw.gemId ?? raw.gem_id ?? raw.GemId ?? raw.ID ?? `gem-${idx + 1}`
+        ).trim();
 
-function getGems() {
-  const stored = loadState(STORAGE_KEYS.GEMS, null);
-  if (!stored || !Array.isArray(stored) || stored.length === 0) {
-    const normalizedDefault = DEFAULT_GEMS.map((g, i) => normalizeGemRecord(g, i));
-    saveState(STORAGE_KEYS.GEMS, normalizedDefault);
-    return normalizedDefault;
-  }
-  return stored.map((g, i) => normalizeGemRecord(g, i));
-}
+        const image = String(
+            raw.image ?? raw.imageUrl ?? raw.image_url ?? raw.img ?? raw.photo ?? raw.photoUrl ?? raw.driveLink ?? raw.shareLink ?? ''
+        ).trim();
 
-function extractDriveFileId(url) {
-  const s = String(url || '').trim();
-  if (!s) return null;
-  const patterns = [
-    /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
-    /[?&]id=([a-zA-Z0-9_-]{10,})/,
-    /\/d\/([a-zA-Z0-9_-]{10,})/,
-    /thumbnail\?id=([a-zA-Z0-9_-]{10,})/
-  ];
-  for (const re of patterns) {
-    const m = s.match(re);
-    if (m) return m[1];
-  }
-  return null;
-}
+        const rawExtra = raw.images ?? raw.imagesExtra ?? raw.extraImages ?? raw.gallery ?? raw.photos ?? [];
+        const images = Array.from(new Set([
+            ...(image ? [image] : []),
+            ...parseUrlList(rawExtra)
+        ]));
 
-function getImageCandidates(url) {
-  const s = String(url || '').trim();
-  if (!s) return [];
-  const driveId = extractDriveFileId(s);
-  if (!driveId) return [s];
-  return Array.from(new Set([
-    `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
-    `https://lh3.googleusercontent.com/d/${driveId}`,
-    `https://drive.google.com/uc?export=view&id=${driveId}`
-  ]));
-}
+        const video = String(
+            raw.video ?? raw.videoUrl ?? raw.video_url ?? raw.videoLink ?? raw.shortVideo ?? ''
+        ).trim();
 
-function normalizeImageUrl(url) {
-  const candidates = getImageCandidates(url);
-  return candidates[0] || '';
-}
-
-const DRIVE_PROXY_CACHE_PREFIX = 'has_gems_img_proxy_v1_';
-const driveProxyInFlight = new Map();
-
-function getCachedProxyImage(fileId) {
-    try {
-        return sessionStorage.getItem(DRIVE_PROXY_CACHE_PREFIX + fileId) || '';
-    } catch {
-        return '';
+        return {
+            ...raw,
+            id,
+            title: String(raw.title ?? raw.name ?? raw.gemTitle ?? 'Untitled Gemstone').trim(),
+            category: String(raw.category ?? 'Blue Sapphire').trim(),
+            carat: parseNumber(raw.carat ?? raw.weight ?? 0),
+            price: parseNumber(raw.price ?? raw.priceLkr ?? 0),
+            origin: String(raw.origin ?? 'Sri Lanka').trim(),
+            cert: String(raw.cert ?? raw.certification ?? 'Certified').trim(),
+            treatment: String(raw.treatment ?? 'Natural').trim(),
+            image: image || images[0] || '',
+            images,
+            video,
+            desc: String(raw.desc ?? raw.description ?? '').trim(),
+            createdAt: raw.createdAt ?? raw.CreatedAt ?? Date.now()
+        };
     }
-}
 
-function setCachedProxyImage(fileId, dataUrl) {
-    try {
-        sessionStorage.setItem(DRIVE_PROXY_CACHE_PREFIX + fileId, dataUrl);
-    } catch {
-        // Ignore quota errors on large photos
-    }
-}
-
-async function fetchDriveImageViaApi(fileId) {
-    const cached = getCachedProxyImage(fileId);
-    if (cached) return cached;
-    
-    if (driveProxyInFlight.has(fileId)) {
-        return driveProxyInFlight.get(fileId);
-    }
-    
-    const promise = (async () => {
-        if (!isApiConfigured()) return '';
-        const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
-        const res = await fetch(`${API_URL}?action=getImage&id=${encodeURIComponent(fileId)}${keyParam}`);
-        if (!res.ok) return '';
-        const data = await res.json();
-        if (data?.ok && data.dataUrl) {
-            setCachedProxyImage(fileId, data.dataUrl);
-            return data.dataUrl;
+    function getGems() {
+        const stored = loadState(STORAGE_KEYS.GEMS, null);
+        if (!stored || !Array.isArray(stored) || stored.length === 0) {
+            const normalizedDefault = DEFAULT_GEMS.map((g, i) => normalizeGemRecord(g, i));
+            saveState(STORAGE_KEYS.GEMS, normalizedDefault);
+            return normalizedDefault;
         }
-        return '';
-    })().finally(() => {
-        driveProxyInFlight.delete(fileId);
-    });
-    
-    driveProxyInFlight.set(fileId, promise);
-    return promise;
-}
+        return stored.map((g, i) => normalizeGemRecord(g, i));
+    }
 
-function handleGemImgError(img) {
-    try {
-        const candidates = JSON.parse(img.dataset.candidates || '[]');
-        const nextIdx = Number(img.dataset.candIdx || '0') + 1;
-        if (nextIdx < candidates.length) {
-            img.dataset.candIdx = String(nextIdx);
-            img.src = candidates[nextIdx];
-            return;
+    function extractDriveFileId(url) {
+        const s = String(url || '').trim();
+        if (!s) return null;
+        const patterns = [
+            /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+            /[?&]id=([a-zA-Z0-9_-]{10,})/,
+            /\/d\/([a-zA-Z0-9_-]{10,})/,
+            /thumbnail\?id=([a-zA-Z0-9_-]{10,})/
+        ];
+        for (const re of patterns) {
+            const m = s.match(re);
+            if (m) return m[1];
         }
-        
-        const originalSrc = candidates[0] || img.currentSrc || img.src || '';
-        const driveId = extractDriveFileId(originalSrc);
-        if (driveId && !img.dataset.proxyTried) {
-            img.dataset.proxyTried = '1';
-            const cached = getCachedProxyImage(driveId);
-            if (cached) {
-                img.src = cached;
+        return null;
+    }
+
+    function getImageCandidates(url) {
+        const s = String(url || '').trim();
+        if (!s) return [];
+        const driveId = extractDriveFileId(s);
+        if (!driveId) return [s];
+        return Array.from(new Set([
+            `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
+            `https://lh3.googleusercontent.com/d/${driveId}`,
+            `https://drive.google.com/uc?export=view&id=${driveId}`
+        ]));
+    }
+
+    function normalizeImageUrl(url) {
+        const candidates = getImageCandidates(url);
+        return candidates[0] || '';
+    }
+
+    const DRIVE_PROXY_CACHE_PREFIX = 'has_gems_img_proxy_v1_';
+    const driveProxyInFlight = new Map();
+
+    function getCachedProxyImage(fileId) {
+        try { return sessionStorage.getItem(DRIVE_PROXY_CACHE_PREFIX + fileId) || ''; }
+        catch { return ''; }
+    }
+
+    function setCachedProxyImage(fileId, dataUrl) {
+        try { sessionStorage.setItem(DRIVE_PROXY_CACHE_PREFIX + fileId, dataUrl); }
+        catch {}
+    }
+
+    async function fetchDriveImageViaApi(fileId) {
+        const cached = getCachedProxyImage(fileId);
+        if (cached) return cached;
+        if (driveProxyInFlight.has(fileId)) return driveProxyInFlight.get(fileId);
+
+        const promise = (async () => {
+            if (!isApiConfigured()) return '';
+            const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
+            const res = await fetch(`${API_URL}?action=getImage&id=${encodeURIComponent(fileId)}${keyParam}`);
+            if (!res.ok) return '';
+            const data = await res.json();
+            if (data?.ok && data.dataUrl) {
+                setCachedProxyImage(fileId, data.dataUrl);
+                return data.dataUrl;
+            }
+            return '';
+        })().finally(() => driveProxyInFlight.delete(fileId));
+
+        driveProxyInFlight.set(fileId, promise);
+        return promise;
+    }
+
+    function handleGemImgError(img) {
+        try {
+            const candidates = JSON.parse(img.dataset.candidates || '[]');
+            const nextIdx = Number(img.dataset.candIdx || '0') + 1;
+            if (nextIdx < candidates.length) {
+                img.dataset.candIdx = String(nextIdx);
+                img.src = candidates[nextIdx];
                 return;
             }
-            fetchDriveImageViaApi(driveId).then((dataUrl) => {
-                if (dataUrl && img.isConnected) {
-                    img.src = dataUrl;
-                } else if (img.isConnected) {
-                    img.outerHTML = renderNotImageHtml('');
-                }
-            }).catch(() => {
-                if (img.isConnected) img.outerHTML = renderNotImageHtml('');
-            });
-            return;
-        }
-    } catch {}
-    
-    img.outerHTML = renderNotImageHtml('');
-}
 
+            const originalSrc = candidates[0] || img.currentSrc || img.src || '';
+            const driveId = extractDriveFileId(originalSrc);
+            if (driveId && !img.dataset.proxyTried) {
+                img.dataset.proxyTried = '1';
+                const cached = getCachedProxyImage(driveId);
+                if (cached) { img.src = cached; return; }
+                fetchDriveImageViaApi(driveId).then((dataUrl) => {
+                    if (dataUrl && img.isConnected) img.src = dataUrl;
+                    else if (img.isConnected) img.outerHTML = renderNotImageHtml('');
+                }).catch(() => {
+                    if (img.isConnected) img.outerHTML = renderNotImageHtml('');
+                });
+                return;
+            }
+        } catch {}
 
-function handleGetImage(rawInput) {
-    try {
-        const fileId = extractDriveFileId(rawInput);
-        if (!fileId) {
-            return jsonResponse({ ok: false, error: 'Invalid Google Drive file ID or URL' });
-        }
-        
-        const cache = CacheService.getScriptCache();
-        const cacheKey = 'img_' + fileId;
-        const cached = cache.get(cacheKey);
-        if (cached) {
-            return jsonResponse({ ok: true, dataUrl: cached, cached: true });
-        }
-        
-        const file = DriveApp.getFileById(fileId);
-        const blob = file.getBlob();
-        const contentType = blob.getContentType() || 'image/jpeg';
-        const base64 = Utilities.base64Encode(blob.getBytes());
-        const dataUrl = 'data:' + contentType + ';base64,' + base64;
-        
-        if (dataUrl.length < 95000) {
-            cache.put(cacheKey, dataUrl, 21600);
-        }
-        
-        return jsonResponse({ ok: true, dataUrl: dataUrl, cached: false });
-    } catch (err) {
-        return jsonResponse({ ok: false, error: 'Drive image proxy failed: ' + err.message });
+        img.outerHTML = renderNotImageHtml('');
     }
-}
 
+    function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
+        const candidates = getImageCandidates(url);
+        if (!candidates.length) return renderNotImageHtml();
+        const encoded = escapeHtml(JSON.stringify(candidates));
+        return `<img src="${escapeHtml(candidates[0])}" data-candidates="${encoded}" data-cand-idx="0" alt="${escapeHtml(alt)}" ${extraAttrs} class="${imgClass}" onerror="handleGemImgError(this)">`;
+    }
 
-function renderGemImageHtml(url, alt = '', imgClass = 'w-full h-full object-cover', extraAttrs = '') {
-  const candidates = getImageCandidates(url);
-  if (!candidates.length) return renderNotImageHtml();
-  const encoded = escapeHtml(JSON.stringify(candidates));
-  return `<img src="${escapeHtml(candidates[0])}" data-candidates="${encoded}" data-cand-idx="0" alt="${escapeHtml(alt)}" ${extraAttrs} class="${imgClass}" onerror="handleGemImgError(this)">`;
-}
+    function getGemMediaList(gem) {
+        const normalized = normalizeGemRecord(gem);
+        const list = [];
+        const allImgs = Array.from(new Set([
+            ...parseUrlList([normalized.image, ...(normalized.images || [])])
+                .map(normalizeImageUrl)
+                .filter(Boolean)
+        ]));
+        allImgs.forEach((url, i) => list.push({ type: 'image', url, thumb: url, label: `Photo ${i + 1}` }));
 
-function getGemMediaList(gem) {
-  const normalized = normalizeGemRecord(gem);
-  const list = [];
-  const allImgs = Array.from(new Set([
-    ...parseUrlList([normalized.image, ...(normalized.images || [])])
-    .map(normalizeImageUrl)
-    .filter(Boolean)
-  ]));
-  allImgs.forEach((url, i) => list.push({ type: 'image', url, thumb: url, label: `Photo ${i + 1}` }));
-  
-  const videoUrl = String(normalized.video || '').trim();
-  if (videoUrl) {
-    const videoEmbed = getEmbedVideoUrl(videoUrl);
-    const ytMatch = videoUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-    const thumb = allImgs[0] || (ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : '');
-    list.push({ type: 'video', url: videoUrl, embedUrl: videoEmbed, thumb, label: 'Video' });
-  }
-  return list;
-}
+        const videoUrl = String(normalized.video || '').trim();
+        if (videoUrl) {
+            const videoEmbed = getEmbedVideoUrl(videoUrl);
+            const ytMatch = videoUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            const thumb = allImgs[0] || (ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : '');
+            list.push({ type: 'video', url: videoUrl, embedUrl: videoEmbed, thumb, label: 'Video' });
+        }
+        return list;
+    }
 
     function isCartOpen() {
         return !document.getElementById('cartDrawer').classList.contains('translate-x-full');
@@ -1105,10 +1164,22 @@ function getGemMediaList(gem) {
         btn.classList.toggle('flex', show);
     }
 
+    function openMyOrdersView() {
+        if (!currentUser) {
+            showToast('Please sign in to view your orders.');
+            openAuthModal('login', () => switchView('my-orders'));
+            return;
+        }
+        switchView('my-orders');
+    }
+
     function switchView(view, options = {}) {
         const { fromPopState = false, replace = false } = options;
 
-        if ((view === 'users' || view === 'orders' || view === 'order-details') && currentUser?.role !== 'admin') {
+        if ((view === 'users' || view === 'orders') && currentUser?.role !== 'admin') {
+            view = currentUser ? 'my-orders' : 'marketplace';
+        }
+        if (view === 'my-orders' && !currentUser) {
             view = 'marketplace';
         }
 
@@ -1134,12 +1205,14 @@ function getGemMediaList(gem) {
         currentView = view;
 
         const isOrders = view === 'orders';
+        const isMyOrders = view === 'my-orders';
         const isOrderDetails = view === 'order-details';
         const isGemDetails = view === 'gem-details';
         const isUsers = view === 'users';
 
-        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders || isOrderDetails || isGemDetails || isUsers);
+        document.getElementById('marketplaceView').classList.toggle('hidden', isOrders || isMyOrders || isOrderDetails || isGemDetails || isUsers);
         document.getElementById('gemDetailsView').classList.toggle('hidden', !isGemDetails);
+        document.getElementById('myOrdersView').classList.toggle('hidden', !isMyOrders);
         document.getElementById('ordersView').classList.toggle('hidden', !isOrders);
         document.getElementById('orderDetailsView').classList.toggle('hidden', !isOrderDetails);
         document.getElementById('usersView').classList.toggle('hidden', !isUsers);
@@ -1148,6 +1221,9 @@ function getGemMediaList(gem) {
             renderGemDetails(activeGemDetailId);
         } else if (isOrderDetails && activeOrderDetailId) {
             renderOrderDetails(activeOrderDetailId);
+        } else if (isMyOrders) {
+            renderMyOrders();
+            syncFromServer();
         } else if (isOrders) {
             renderOrdersDashboard();
             renderOrders();
@@ -1210,118 +1286,128 @@ function getGemMediaList(gem) {
     function openGemDetails(gemId) { activeGemDetailId = String(gemId); switchView('gem-details'); }
     function openOrderDetails(orderId) { activeOrderDetailId = String(orderId); switchView('order-details'); }
 
-let syncInFlightPromise = null;
+    let syncInFlightPromise = null;
 
-async function syncFromServer() {
-  if (syncInFlightPromise) return syncInFlightPromise;
-  
-  const icon = document.getElementById('syncIcon');
-  const dot = document.getElementById('syncDot');
-  
-  if (!isApiConfigured()) {
-    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
-    showToast('Offline Mode — paste your API_URL to sync.');
-    return;
-  }
-  
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
-    showToast('No internet — showing cached data.');
-    return;
-  }
-  
-  icon?.classList.add('fa-spin');
-  
-  syncInFlightPromise = (async () => {
-    const isAdmin = currentUser?.role === 'admin';
-    const endpoints = ['getGems', ...(isAdmin ? ['getOrders', 'getUsers'] : [])];
-    
-    const settled = await Promise.allSettled(
-      endpoints.map(action => {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
-        const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
-        return fetch(`${API_URL}?action=${encodeURIComponent(action)}${keyParam}`, {
-            signal: controller.signal
-          })
-          .then(res => {
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return res.json();
-          })
-          .finally(() => clearTimeout(timer));
-      })
-    );
-    
-    const byAction = Object.fromEntries(
-      endpoints.map((action, i) => [
-        action,
-        settled[i].status === 'fulfilled' ? settled[i].value : null
-      ])
-    );
-    
-    const gemsRes = byAction.getGems;
-    const ordersRes = byAction.getOrders;
-    const usersRes = byAction.getUsers;
-    
-    let anySucceeded = false;
-    
-    if (gemsRes?.ok && Array.isArray(gemsRes.gems)) {
-      const normalizedGems = gemsRes.gems.map((g, i) =>
-        typeof normalizeGemRecord === 'function' ? normalizeGemRecord(g, i) : g
-      );
-      saveState(STORAGE_KEYS.GEMS, normalizedGems);
-      anySucceeded = true;
-    }
-    
-    if (isAdmin && ordersRes?.ok && Array.isArray(ordersRes.orders)) {
-      const normalizedOrders = ordersRes.orders.map((o, i) =>
-        typeof normalizeOrderRecord === 'function' ? normalizeOrderRecord(o, i) : o
-      );
-      saveState(STORAGE_KEYS.ORDERS, normalizedOrders);
-      anySucceeded = true;
-    }
-    
-    if (isAdmin && usersRes?.ok && Array.isArray(usersRes.users)) {
-      saveState(STORAGE_KEYS.USERS, usersRes.users);
-      anySucceeded = true;
-    }
-    
-    if (anySucceeded) {
-      if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
-      renderGems();
-      
-      if (isAdmin) {
-        renderOrdersDashboard();
-        renderOrders();
-        renderUsers();
-        const orderDetailsEl = document.getElementById('orderDetailsView');
-        if (activeOrderDetailId && orderDetailsEl && !orderDetailsEl.classList.contains('hidden')) {
-          renderOrderDetails(activeOrderDetailId);
+    async function syncFromServer() {
+        if (syncInFlightPromise) return syncInFlightPromise;
+
+        const icon = document.getElementById('syncIcon');
+        const dot = document.getElementById('syncDot');
+
+        if (!isApiConfigured()) {
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+            showToast('Offline Mode — paste your API_URL to sync.');
+            return;
         }
-      }
-      
-      const gemDetailsEl = document.getElementById('gemDetailsView');
-      if (activeGemDetailId && gemDetailsEl && !gemDetailsEl.classList.contains('hidden')) {
-        renderGemDetails(activeGemDetailId);
-      }
-      
-      updateStats();
-      
-      const failedActions = endpoints.filter(action => !byAction[action]?.ok);
-      if (failedActions.length) {
-        showToast(`Partial sync (${failedActions.join(', ')} failed).`);
-      }
-    } else {
-      if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
-      showToast('Sync failed — showing cached data.');
+
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+            showToast('No internet — showing cached data.');
+            return;
+        }
+
+        icon?.classList.add('fa-spin');
+
+        syncInFlightPromise = (async () => {
+            const isAdmin = currentUser?.role === 'admin';
+            const canFetchOrders = Boolean(currentUser);
+            const endpoints = [
+                'getGems',
+                ...(canFetchOrders ? ['getOrders'] : []),
+                ...(isAdmin ? ['getUsers'] : [])
+            ];
+
+            const settled = await Promise.allSettled(
+                endpoints.map(action => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 12000);
+                    const keyParam = API_KEY ? `&apiKey=${encodeURIComponent(API_KEY)}` : '';
+                    return fetch(`${API_URL}?action=${encodeURIComponent(action)}${keyParam}`, {
+                        signal: controller.signal
+                    })
+                        .then(res => {
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            return res.json();
+                        })
+                        .finally(() => clearTimeout(timer));
+                })
+            );
+
+            const byAction = Object.fromEntries(
+                endpoints.map((action, i) => [
+                    action,
+                    settled[i].status === 'fulfilled' ? settled[i].value : null
+                ])
+            );
+
+            const gemsRes = byAction.getGems;
+            const ordersRes = byAction.getOrders;
+            const usersRes = byAction.getUsers;
+
+            let anySucceeded = false;
+
+            if (gemsRes?.ok && Array.isArray(gemsRes.gems)) {
+                saveState(STORAGE_KEYS.GEMS, gemsRes.gems.map((g, i) => normalizeGemRecord(g, i)));
+                anySucceeded = true;
+            }
+
+            if (canFetchOrders && ordersRes?.ok && Array.isArray(ordersRes.orders)) {
+                const normalizedOrders = ordersRes.orders.map((o, i) => normalizeOrderRecord(o, i));
+                if (isAdmin) {
+                    saveState(STORAGE_KEYS.ORDERS, normalizedOrders);
+                } else {
+                    const me = String(currentUser.username || '').toLowerCase();
+                    const mine = normalizedOrders.filter(o => String(o.customer || '').toLowerCase() === me);
+                    const existingOther = loadState(STORAGE_KEYS.ORDERS, []).filter(
+                        o => String(o.customer || '').toLowerCase() !== me
+                    );
+                    saveState(STORAGE_KEYS.ORDERS, [...mine, ...existingOther]);
+                }
+                anySucceeded = true;
+            }
+
+            if (isAdmin && usersRes?.ok && Array.isArray(usersRes.users)) {
+                saveState(STORAGE_KEYS.USERS, usersRes.users);
+                anySucceeded = true;
+            }
+
+            if (anySucceeded) {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse';
+                renderGems();
+
+                if (currentUser) renderMyOrders();
+
+                if (isAdmin) {
+                    renderOrdersDashboard();
+                    renderOrders();
+                    renderUsers();
+                }
+
+                const orderDetailsEl = document.getElementById('orderDetailsView');
+                if (activeOrderDetailId && orderDetailsEl && !orderDetailsEl.classList.contains('hidden')) {
+                    renderOrderDetails(activeOrderDetailId);
+                }
+
+                const gemDetailsEl = document.getElementById('gemDetailsView');
+                if (activeGemDetailId && gemDetailsEl && !gemDetailsEl.classList.contains('hidden')) {
+                    renderGemDetails(activeGemDetailId);
+                }
+
+                updateStats();
+
+                const failedActions = endpoints.filter(action => !byAction[action]?.ok);
+                if (failedActions.length) showToast(`Partial sync (${failedActions.join(', ')} failed).`);
+            } else {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
+                showToast('Sync failed — showing cached data.');
+            }
+        })().finally(() => {
+            syncInFlightPromise = null;
+            icon?.classList.remove('fa-spin');
+        });
+
+        return syncInFlightPromise;
     }
-  })().finally(() => {
-    syncInFlightPromise = null;
-    icon?.classList.remove('fa-spin');
-  });
-  
-  return syncInFlightPromise;
-}
 
     function toggleTheme() {
         const html = document.documentElement;
@@ -1436,16 +1522,29 @@ async function syncFromServer() {
 
     function updateHeaderAuthUI() {
         const label = document.getElementById('authHeaderLabel');
+        const footerLabel = document.getElementById('footerAuthLabel');
         const icon = document.getElementById('authHeaderIcon');
         const greeting = document.getElementById('userGreeting');
+        const myOrdersBtn = document.getElementById('navMyOrdersBtn');
+
         if (currentUser) {
             if (label) label.textContent = 'Logout';
+            if (footerLabel) footerLabel.textContent = 'Logout';
             if (icon) icon.className = 'fa-solid fa-right-from-bracket';
             if (greeting) greeting.textContent = `${currentUser.name} (${currentUser.role === 'admin' ? 'Seller / Admin' : 'Customer'})`;
+            if (myOrdersBtn) {
+                myOrdersBtn.classList.remove('hidden');
+                myOrdersBtn.classList.add('flex');
+            }
         } else {
             if (label) label.textContent = 'Sign In';
+            if (footerLabel) footerLabel.textContent = 'Sign In';
             if (icon) icon.className = 'fa-solid fa-right-to-bracket';
             if (greeting) greeting.textContent = 'Guest Browser • Sign in at checkout';
+            if (myOrdersBtn) {
+                myOrdersBtn.classList.add('hidden');
+                myOrdersBtn.classList.remove('flex');
+            }
         }
     }
 
@@ -1464,7 +1563,7 @@ async function syncFromServer() {
         });
 
         hydrateCheckoutContact();
-        renderCategories(); renderGems(); renderCart(); updateStats();
+        renderCategories(); renderGems(); renderCart(); renderMyOrders(); updateStats();
         if (isAdmin) {
             renderOrdersDashboard();
             renderOrders();
@@ -1597,12 +1696,9 @@ async function syncFromServer() {
         }
     }
 
-
     /* ================= PHOTO ZOOM LIGHTBOX ================= */
     function getPhotoSlides() {
-        return activeGemMediaList
-            .map((m, idx) => ({ ...m, idx }))
-            .filter(m => m.type === 'image');
+        return activeGemMediaList.map((m, idx) => ({ ...m, idx })).filter(m => m.type === 'image');
     }
 
     function applyZoomTransform() {
@@ -1614,18 +1710,13 @@ async function syncFromServer() {
     }
 
     function resetZoom() {
-        zoomState.scale = 1;
-        zoomState.tx = 0;
-        zoomState.ty = 0;
+        zoomState.scale = 1; zoomState.tx = 0; zoomState.ty = 0;
         applyZoomTransform();
     }
 
     function setZoomScale(nextScale, clientX = null, clientY = null) {
         const clamped = Math.min(5, Math.max(1, Number(nextScale.toFixed(2))));
-        if (clamped === 1) {
-            resetZoom();
-            return;
-        }
+        if (clamped === 1) { resetZoom(); return; }
         const viewport = document.getElementById('zoomViewport');
         if (viewport && clientX !== null && clientY !== null) {
             const rect = viewport.getBoundingClientRect();
@@ -1639,9 +1730,7 @@ async function syncFromServer() {
         applyZoomTransform();
     }
 
-    function stepZoom(delta) {
-        setZoomScale(zoomState.scale + delta);
-    }
+    function stepZoom(delta) { setZoomScale(zoomState.scale + delta); }
 
     function openPhotoZoom(mediaIndex = activeGemMediaIndex) {
         const photos = getPhotoSlides();
@@ -1657,10 +1746,7 @@ async function syncFromServer() {
         document.getElementById('photoZoomModal').classList.remove('hidden');
     }
 
-    function closePhotoZoom() {
-        document.getElementById('photoZoomModal').classList.add('hidden');
-        resetZoom();
-    }
+    function closePhotoZoom() { document.getElementById('photoZoomModal').classList.add('hidden'); resetZoom(); }
 
     function stepZoomSlide(dir) {
         const photos = getPhotoSlides();
@@ -1679,8 +1765,7 @@ async function syncFromServer() {
         viewport.addEventListener('wheel', (e) => {
             if (document.getElementById('photoZoomModal').classList.contains('hidden')) return;
             e.preventDefault();
-            const delta = e.deltaY < 0 ? 0.35 : -0.35;
-            setZoomScale(zoomState.scale + delta, e.clientX, e.clientY);
+            setZoomScale(zoomState.scale + (e.deltaY < 0 ? 0.35 : -0.35), e.clientX, e.clientY);
         }, { passive: false });
 
         img.addEventListener('dblclick', (e) => {
@@ -1690,8 +1775,7 @@ async function syncFromServer() {
         });
 
         viewport.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('button')) return;
-            if (zoomState.scale <= 1) return;
+            if (e.target.closest('button') || zoomState.scale <= 1) return;
             zoomState.dragging = true;
             zoomState.startX = e.clientX - zoomState.tx;
             zoomState.startY = e.clientY - zoomState.ty;
@@ -1716,18 +1800,14 @@ async function syncFromServer() {
 
         viewport.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
-                const dx = e.touches[0].clientX - e.touches[1].clientX;
-                const dy = e.touches[0].clientY - e.touches[1].clientY;
-                zoomState.pinchDist = Math.hypot(dx, dy);
+                zoomState.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
                 zoomState.pinchScale = zoomState.scale;
             }
         }, { passive: true });
 
         viewport.addEventListener('touchmove', (e) => {
             if (e.touches.length === 2 && zoomState.pinchDist > 0) {
-                const dx = e.touches[0].clientX - e.touches[1].clientX;
-                const dy = e.touches[0].clientY - e.touches[1].clientY;
-                const dist = Math.hypot(dx, dy);
+                const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
                 setZoomScale(zoomState.pinchScale * (dist / zoomState.pinchDist));
             }
         }, { passive: true });
@@ -2055,7 +2135,7 @@ async function syncFromServer() {
             orders.unshift(order);
             saveState(STORAGE_KEYS.ORDERS, orders);
             saveState(STORAGE_KEYS.CART, []);
-            renderCart(); updateStats();
+            renderCart(); renderMyOrders(); updateStats();
             if (currentUser?.role === 'admin') {
                 renderOrdersDashboard();
                 renderOrders();
@@ -2071,13 +2151,75 @@ async function syncFromServer() {
 
     function getStatusBadgeClass(status) {
         switch (status) {
-            case 'Delivered': return 'bg-green-500/15 text-green-400 border-gray-800/30';
-            case 'Shipped': return 'bg-cyan-500/15 text-cyan-400 border-gray-800/30';
+            case 'Delivered': return 'bg-green-500/15 text-green-800 border-gray-800/30';
+            case 'Shipped': return 'bg-cyan-500/15 text-cyan-800 border-gray-800/30';
             case 'Processing':
-            case 'Confirmed': return 'bg-amber-500/15 text-amber-400 border-gray-800/30';
-            case 'Cancelled': return 'bg-rose-500/15 text-rose-400 border-gray-800/30';
-            default: return 'bg-slate-500/15 text-slate-300 border-gray-800/30';
+            case 'Confirmed': return 'bg-amber-500/15 text-amber-800 border-gray-800/30';
+            case 'Cancelled': return 'bg-rose-500/15 text-rose-800 border-gray-800/30';
+            default: return 'bg-slate-500/15 text-slate-700 border-gray-800/30';
         }
+    }
+
+    function renderMyOrders() {
+        const container = document.getElementById('myOrdersListContainer');
+        if (!container) return;
+
+        if (!currentUser) {
+            container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Sign in to view your orders.</div>`;
+            return;
+        }
+
+        const me = String(currentUser.username || '').trim().toLowerCase();
+        const allMine = loadState(STORAGE_KEYS.ORDERS, [])
+            .map((o, i) => normalizeOrderRecord(o, i))
+            .filter(o => String(o.customer || '').trim().toLowerCase() === me);
+
+        document.getElementById('myOrdersCount').textContent = allMine.length;
+        document.getElementById('myOrdersActive').textContent = allMine.filter(o => ['Pending', 'Confirmed', 'Processing', 'Shipped'].includes(o.status)).length;
+        const spent = allMine.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + getOrderTotalRs(o), 0);
+        document.getElementById('myOrdersSpent').textContent = 'Rs.' + spent.toLocaleString();
+
+        const query = (document.getElementById('myOrderSearchInput')?.value || '').trim().toLowerCase();
+        const statusFilter = document.getElementById('myOrderStatusFilter')?.value || 'ALL';
+
+        const filtered = allMine
+            .filter(o => {
+                if (statusFilter !== 'ALL' && o.status !== statusFilter) return false;
+                if (!query) return true;
+                return `${o.orderId} ${o.address} ${o.status} ${formatOrderDate(o.createdAt)}`.toLowerCase().includes(query);
+            })
+            .sort((a, b) => compareOrderDateDesc(a, b));
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">You have no matching orders yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(o => {
+            const itemCount = Array.isArray(o.items) ? o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0) : 0;
+            const totalRs = getOrderTotalRs(o);
+            return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${escapeHtml(o.orderId)}</span>
+                        
+                        <span class="text-[10px] font-bold text-slate-400">${itemCount} item(s)</span>
+                    </div>
+                    <div class="text-[13px] text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span>Total: <strong class="font-bold text-sky-700">Rs.${totalRs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
+                        <span>Placed: <strong class="font-mono text-slate-800 dark:text-slate-300">${escapeHtml(formatOrderDate(o.createdAt))}</strong></span>
+                    </div>
+                    ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 break-words"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(o.address)}</div>` : ''}
+                </div>
+                <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
+                <span class="px-2 py-0.5 rounded-lg text-[13px] font-extrabold border-gray-100 ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-900 border border-gray-100 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
+                    <i class="fa-solid fa-up-right-from-square"></i> View Details
+                </button>
+                </div>
+            </div>`;
+        }).join('');
     }
 
     function renderOrdersDashboard() {
@@ -2101,25 +2243,13 @@ async function syncFromServer() {
 
     function escapeHtml(value) {
         return String(value ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function getOrderTotalRs(order) {
-        const raw =
-            order?.totalrs ??
-            order?.totalRs ??
-            order?.TotalRs ??
-            order?.total_rs ??
-            order?.total ??
-            order?.totalAmount ??
-            0;
-        const num = typeof raw === 'number'
-            ? raw
-            : Number(String(raw).replace(/[^0-9.-]/g, ''));
+        const raw = order?.totalrs ?? order?.totalRs ?? order?.TotalRs ?? order?.total_rs ?? order?.total ?? order?.totalAmount ?? 0;
+        const num = typeof raw === 'number' ? raw : Number(String(raw).replace(/[^0-9.-]/g, ''));
         return Number.isFinite(num) ? num : 0;
     }
 
@@ -2133,26 +2263,12 @@ async function syncFromServer() {
                 const matchesStatus = statusFilter === 'ALL' || o.status === statusFilter;
                 if (!matchesStatus) return false;
                 if (!query) return true;
-
-                const totalRs = getOrderTotalRs(o);
-                const haystack = [
-                    o.orderId,
-                    o.customer,
-                    o.mobile,
-                    o.address,
-                    o.status,
-                    formatOrderDate(o.createdAt),
-                    String(totalRs)
-                ]
-                    .join(' ')
-                    .toLowerCase();
-
+                const haystack = [o.orderId, o.customer, o.mobile, o.address, o.status, formatOrderDate(o.createdAt), String(getOrderTotalRs(o))].join(' ').toLowerCase();
                 return haystack.includes(query);
             })
             .sort((a, b) => {
                 const rankDiff = getOrderStatusRank(a.status) - getOrderStatusRank(b.status);
-                if (rankDiff !== 0) return rankDiff;
-                return compareOrderDateDesc(a, b);
+                return rankDiff !== 0 ? rankDiff : compareOrderDateDesc(a, b);
             });
 
         const container = document.getElementById('ordersListContainer');
@@ -2164,34 +2280,28 @@ async function syncFromServer() {
         }
 
         container.innerHTML = filtered.map(o => {
-            const itemCount = Array.isArray(o.items)
-                ? o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0)
-                : 0;
+            const itemCount = Array.isArray(o.items) ? o.items.reduce((sum, item) => sum + Math.max(1, Number(item?.qty || 1)), 0) : 0;
             const totalRs = getOrderTotalRs(o);
-            const formattedTotal = totalRs.toLocaleString(undefined, {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
             return `
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-mono font-black text-sm text-slate-900 dark:text-white">${escapeHtml(o.orderId)}</span>
-                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                        
                         <span class="text-[10px] font-bold text-slate-400">${itemCount} item(s)</span>
                     </div>
-                    <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div class="text-[13px] text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1">
                         <span>Customer: <strong class="text-slate-700 dark:text-slate-200 text-sm font-semibold">${escapeHtml(o.customer)}</strong></span>
                         ${o.mobile ? `<span>Mobile: <strong class="font-mono text-slate-700 dark:text-slate-200">${escapeHtml(o.mobile)}</strong></span>` : ''}
-                        <span>Total: <strong class="font-mono font-bold text-sky-400">Rs.${formattedTotal}</strong></span>
-                        <span>Order Date: <strong class="font-mono text-slate-600 dark:text-slate-300">${escapeHtml(formatOrderDate(o.createdAt))}</strong></span>
+                        <span>Total: <strong class="font-bold text-sky-700">Rs.${totalRs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
+                        <span>Order Date: <strong class="font-mono text-slate-800 dark:text-slate-300">${escapeHtml(formatOrderDate(o.createdAt))}</strong></span>
                     </div>
                     ${o.address ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 break-words"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(o.address)}</div>` : ''}
                 </div>
                 <div class="flex items-center justify-end gap-2 shrink-0 sm:ml-auto">
-                    <span class="px-2.5 py-1 rounded-lg text-[12px] font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-                    <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-600 border border-gray-800/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
+                
+                <span class="px-2 py-0.5 rounded-lg text-[13px] font-extrabold border-gray-100 ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                    <button type="button" data-order-id="${escapeHtml(o.orderId)}" onclick="openOrderDetails(this.dataset.orderId)" class="px-3 py-2 rounded-xl bg-gray-600/15 hover:bg-gray-600/25 text-sky-900 border border-gray-100 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
                         <i class="fa-solid fa-up-right-from-square"></i> Open Details
                     </button>
                 </div>
@@ -2201,7 +2311,14 @@ async function syncFromServer() {
 
     function renderOrderDetails(orderId) {
         const order = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i)).find(o => String(o.orderId) === String(orderId));
-        if (!order) { switchView('orders', { replace: true }); showToast('Order not found.'); return; }
+        if (!order) { switchView('marketplace', { replace: true }); showToast('Order not found.'); return; }
+
+        const isAdmin = currentUser?.role === 'admin';
+        if (!isAdmin && String(order.customer || '').toLowerCase() !== String(currentUser?.username || '').toLowerCase()) {
+            switchView('my-orders', { replace: true });
+            showToast('Access denied for this order.', 'error');
+            return;
+        }
 
         const dateStr = formatOrderDate(order.createdAt);
         document.getElementById('detailOrderId').textContent = order.orderId;
@@ -2215,7 +2332,12 @@ async function syncFromServer() {
         document.getElementById('detailDate').textContent = dateStr;
         document.getElementById('detailCarats').textContent = order.items.reduce((s, i) => s + i.carat * i.qty, 0).toFixed(2) + ' ct';
         document.getElementById('detailTotal').textContent = 'Rs.' + order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('detailStatusSelect').innerHTML = ORDER_STATUSES.map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`).join('');
+
+        const statusForm = document.getElementById('detailStatusForm');
+        statusForm.classList.toggle('hidden', !isAdmin);
+        if (isAdmin) {
+            document.getElementById('detailStatusSelect').innerHTML = ORDER_STATUSES.map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`).join('');
+        }
 
         const itemsContainer = document.getElementById('detailItemsContainer');
         itemsContainer.innerHTML = order.items.length
@@ -2259,16 +2381,8 @@ async function syncFromServer() {
     function getOrderTotal(order = {}, items = null) {
         const list = items ?? normalizeOrderItems(order);
         const direct = parseNumber(
-            order.totalrs ??
-            order.totalRs ??
-            order.TotalRs ??
-            order.total_rs ??
-            order.total ??
-            order.totalAmount ??
-            order.grandTotal ??
-            order.subtotal ??
-            order.amount ??
-            0
+            order.totalrs ?? order.totalRs ?? order.TotalRs ?? order.total_rs ??
+            order.total ?? order.totalAmount ?? order.grandTotal ?? order.subtotal ?? order.amount ?? 0
         );
         return direct > 0 ? direct : list.reduce((sum, item) => sum + parseNumber(item.price) * Math.max(1, Number(item.qty || 1)), 0);
     }
@@ -2287,11 +2401,12 @@ async function syncFromServer() {
 
     function handleDetailStatusSubmit(e) {
         e.preventDefault();
-        if (!activeOrderDetailId) return;
+        if (currentUser?.role !== 'admin' || !activeOrderDetailId) return;
         updateOrderStatus(activeOrderDetailId, document.getElementById('detailStatusSelect').value);
     }
 
     async function updateOrderStatus(orderId, status) {
+        if (currentUser?.role !== 'admin') return;
         const orders = loadState(STORAGE_KEYS.ORDERS, []);
         const target = orders.find(o => String(o.orderId ?? o.id ?? o.OrderId) === String(orderId));
         if (!target) return;
@@ -2299,7 +2414,7 @@ async function syncFromServer() {
         const prev = target.status;
         target.status = status;
         saveState(STORAGE_KEYS.ORDERS, orders);
-        renderOrdersDashboard(); renderOrders(); updateStats();
+        renderOrdersDashboard(); renderOrders(); renderMyOrders(); updateStats();
         if (String(activeOrderDetailId) === String(orderId)) renderOrderDetails(orderId);
 
         if (!isApiConfigured()) { showToast(`Updated locally to ${status}`); return; }
@@ -2310,72 +2425,45 @@ async function syncFromServer() {
         } catch (err) {
             target.status = prev;
             saveState(STORAGE_KEYS.ORDERS, orders);
-            renderOrdersDashboard(); renderOrders(); updateStats();
+            renderOrdersDashboard(); renderOrders(); renderMyOrders(); updateStats();
             if (String(activeOrderDetailId) === String(orderId)) renderOrderDetails(orderId);
             showToast(`Sheet update failed: ${err.message}`);
         }
     }
 
-    const ORDER_STATUS_PRIORITY = {
-        pending: 0,
-        confirmed: 1,
-        processing: 2,
-        shipped: 3,
-        delivered: 4,
-        cancelled: 5
-    };
+    const ORDER_STATUS_PRIORITY = { pending: 0, confirmed: 1, processing: 2, shipped: 3, delivered: 4, cancelled: 5 };
 
     function getOrderStatusRank(status) {
         const key = String(status ?? '').trim().toLowerCase();
-        return Object.prototype.hasOwnProperty.call(ORDER_STATUS_PRIORITY, key)
-            ? ORDER_STATUS_PRIORITY[key]
-            : 99;
+        return Object.prototype.hasOwnProperty.call(ORDER_STATUS_PRIORITY, key) ? ORDER_STATUS_PRIORITY[key] : 99;
     }
 
     function compareOrderDateDesc(a, b) {
         const ta = getOrderTimestamp(a?.createdAt);
         const tb = getOrderTimestamp(b?.createdAt);
         if (ta !== tb) return tb - ta;
-
         const sa = String(a?.createdAt ?? '');
         const sb = String(b?.createdAt ?? '');
         if (sa !== sb) return sb.localeCompare(sa);
-
         return String(b?.orderId ?? '').localeCompare(String(a?.orderId ?? ''));
     }
 
     function updateStats() {
         const orders = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i));
-        const pendingCount = orders.filter(
-            o => String(o.status ?? '').trim().toLowerCase() === 'pending'
-        ).length;
-
+        const pendingCount = orders.filter(o => String(o.status ?? '').trim().toLowerCase() === 'pending').length;
         document.getElementById('statTotalGems').textContent = getGems().length;
-
         const pendingEl = document.getElementById('statPendingOrders') || document.getElementById('statTotalOrders');
         if (pendingEl) pendingEl.textContent = pendingCount;
     }
 
-    function openPendingOrders() {
-        if (currentUser?.role !== 'admin') return;
-        const filter = document.getElementById('orderStatusFilter');
-        if (filter) filter.value = 'Pending';
-        switchView('orders');
-        renderOrders();
-    }
-function initTheme() {
-    const isDark = localStorage.theme === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
-    const icon = document.getElementById('themeIcon');
-    if (icon) {
-        icon.className = isDark ? 'fa-solid fa-moon text-base' : 'fa-solid fa-sun text-base';
-    }
-}
     document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.remove('dark');
         localStorage.theme = 'light';
         const themeIcon = document.getElementById('themeIcon');
         if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-base';
+
+        const yearEl = document.getElementById('footerYear');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
         try { window.history.replaceState({ view: 'marketplace' }, '', '#marketplace'); } catch {}
         applyBrandLogo();
