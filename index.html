@@ -87,14 +87,14 @@
 
         <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username or Email</label>
+                <label class="block text-[11px] font-bold text-slate-800 uppercase mb-1">Username or Email</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
                     <input type="text" id="loginUser" required placeholder="e.g. admin or customer" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
                 </div>
             </div>
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password</label>
+                <label class="block text-[11px] font-bold text-slate-800 uppercase mb-1">Password</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
                     <input type="password" id="loginPass" required placeholder="Enter password" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
@@ -108,23 +108,23 @@
 
         <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Full Name</label>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Full Name</label>
                 <input type="text" id="regName" required placeholder="Your full name" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username / Email</label>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email</label>
                 <input type="text" id="regUser" required placeholder="e.g. kamal@example.com" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number</label>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Mobile Number</label>
                 <input type="tel" id="regMobile" required placeholder="e.g. +94 77 123 4567" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address</label>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Delivery Address</label>
                 <textarea id="regAddress" rows="2" required placeholder="Street, city, postal code" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
             </div>
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password</label>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Password</label>
                 <input type="password" id="regPass" required placeholder="Create password" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
             </div>
             <button type="submit" id="registerSubmitBtn" class="w-full py-3.5 btn-gem-primary text-white font-extrabold rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
@@ -262,7 +262,7 @@
                 <!-- Type Switcher + Total Count -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-white/10">
-                        <button type="button" data-type-filter="ALL" onclick="setItemTypeFilter('ALL')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-sky-600 text-white shadow">
+                        <button type="button" data-type-filter="ALL" onclick="setItemTypeFilter('ALL')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-gray-800 text-white shadow">
                             <i class="fa-solid fa-border-all mr-1"></i> All Items
                         </button>
                         <button type="button" data-type-filter="gem" onclick="setItemTypeFilter('gem')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10">
@@ -280,21 +280,15 @@
                 </div>
 
                 <!-- Search, Min/Max Price, Sort -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-stretch bg-slate-900/90 rounded-2xl p-2">
+                <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-8 gap-2 items-stretch bg-slate-900/90 rounded-2xl p-2">
                     <div class="relative lg:col-span-4">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </span>
-                        <input type="text" id="gemSearchInput" oninput="renderMarketplace()" placeholder="Search title, category, material, origin..." class="w-full h-full pl-10 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
+                        <input type="text" id="gemSearchInput" oninput="renderMarketplace()" placeholder="Search title, category, material, origin..." class="w-full h-full pl-10 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-gray-700 outline-none">
                     </div>
 
-                    <div class="lg:col-span-2">
-                        <input type="number" id="filterMinPrice" min="0" oninput="renderMarketplace()" placeholder="Min Price (Rs.)" class="w-full h-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                    </div>
-
-                    <div class="lg:col-span-2">
-                        <input type="number" id="filterMaxPrice" min="0" oninput="renderMarketplace()" placeholder="Max Price (Rs.)" class="w-full h-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                    </div>
+                    
 
                     <div class="lg:col-span-3">
                         <select id="gemSortSelect" onchange="renderMarketplace()" class="w-full h-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
@@ -1329,8 +1323,7 @@
 
     function resetMarketplaceFilters() {
         document.getElementById('gemSearchInput').value = '';
-        document.getElementById('filterMinPrice').value = '';
-        document.getElementById('filterMaxPrice').value = '';
+      
         document.getElementById('gemSortSelect').value = 'newest';
         setItemTypeFilter('ALL');
     }
@@ -1345,15 +1338,14 @@
         bar.innerHTML = cats.map(cat => {
             const active = cat === activeCategory;
             const isJewelerCat = JEWELER_CATEGORIES.includes(cat);
-            const activeCls = isJewelerCat ? 'bg-amber-600 text-white border-amber-500 shadow-sm' : 'bg-sky-700 text-white border-sky-500 shadow-sm';
-            return `<button onclick="activeCategory='${cat.replace(/'/g, "\\'")}'; renderCategories(); renderMarketplace();" class="px-3 py-1 rounded-xl text-[11px] font-extrabold border transition ${active ? activeCls : 'bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400'}">${cat === 'ALL' ? 'All Categories' : cat}</button>`;
+            const activeCls = isJewelerCat ? 'bg-gray-700 text-white border-gray-500 shadow-sm' : 'bg-gray-700 text-white border-gray-500 shadow-sm';
+            return `<button onclick="activeCategory='${cat.replace(/'/g, "\\'")}'; renderCategories(); renderMarketplace();" class="px-3 py-1 rounded-xl text-[11px] font-bold border transition ${active ? activeCls : 'bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-300 border-gray-200 dark:border-slate-800 hover:border-gray-400'}">${cat === 'ALL' ? 'All Categories' : cat}</button>`;
         }).join('');
     }
 
     function renderMarketplace() {
         const query = (document.getElementById('gemSearchInput').value || '').trim().toLowerCase();
-        const minVal = parseFloat(document.getElementById('filterMinPrice').value);
-        const maxVal = parseFloat(document.getElementById('filterMaxPrice').value);
+        
         const sort = document.getElementById('gemSortSelect').value;
 
         let items = [];
@@ -1363,8 +1355,7 @@
 
         let list = items.filter(item => {
             if (activeCategory !== 'ALL' && item.category !== activeCategory) return false;
-            if (!Number.isNaN(minVal) && item.price < minVal) return false;
-            if (!Number.isNaN(maxVal) && item.price > maxVal) return false;
+           
             if (query) {
                 const blob = `${item.title} ${item.category} ${item.material || ''} ${item.gemstone || ''} ${item.origin || ''} ${item.cert || ''} ${item.color || ''} ${item.desc || ''}`.toLowerCase();
                 if (!blob.includes(query)) return false;
@@ -1496,12 +1487,12 @@
         stockBadge.className = `px-2.5 py-1 rounded-xl text-[11px] font-black border ${soldOut ? 'bg-rose-500/15 text-rose-600 border-rose-500/30' : 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30'}`;
 
         document.getElementById('detailSpecsGrid').innerHTML = isJeweler
-            ? `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Material</div><div class="font-bold mt-0.5">${escapeHtml(item.material || '-')}</div></div>
-               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Gemstone</div><div class="font-bold mt-0.5">${escapeHtml(item.gemstone || '-')}</div></div>
-               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Color</div><div class="font-bold mt-0.5">${escapeHtml(item.color || '-')}</div></div>`
-            : `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Origin</div><div class="font-bold mt-0.5">${escapeHtml(item.origin || 'Sri Lanka')}</div></div>
-               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Certification</div><div class="font-bold mt-0.5 text-sky-600">${escapeHtml(item.cert || 'Certified')}</div></div>
-               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-extrabold uppercase text-slate-400">Treatment</div><div class="font-bold mt-0.5">${escapeHtml(item.treatment || 'Natural')}</div></div>`;
+            ? `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Material</div><div class="font-bold mt-0.5">${escapeHtml(item.material || '-')}</div></div>
+               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Gemstone</div><div class="font-bold mt-0.5">${escapeHtml(item.gemstone || '-')}</div></div>
+               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Color</div><div class="font-bold mt-0.5">${escapeHtml(item.color || '-')}</div></div>`
+            : `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Origin</div><div class="font-bold mt-0.5">${escapeHtml(item.origin || 'Sri Lanka')}</div></div>
+               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Certification</div><div class="font-bold mt-0.5 text-sky-600">${escapeHtml(item.cert || 'Certified')}</div></div>
+               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Treatment</div><div class="font-bold mt-0.5">${escapeHtml(item.treatment || 'Natural')}</div></div>`;
 
         const addBtn = document.getElementById('detailAddCartBtn');
         addBtn.disabled = soldOut;
@@ -2037,7 +2028,8 @@
         document.getElementById('dashDeliveredOrders').textContent = orders.filter(o => o.status === 'Delivered').length;
     }
 
-    function renderOrders() {
+
+function renderOrders() {
         const container = document.getElementById('ordersListContainer');
         const q = (document.getElementById('orderSearchInput')?.value || '').toLowerCase();
         const st = document.getElementById('orderStatusFilter')?.value || 'ALL';
@@ -2046,13 +2038,27 @@
             return !q || `${o.orderId} ${o.customer} ${o.mobile} ${o.address}`.toLowerCase().includes(q);
         });
         container.innerHTML = orders.length
-            ? orders.map(o => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-                <div><div class="font-mono font-black text-sm">${escapeHtml(o.orderId)}</div><div class="text-xs text-slate-500">${escapeHtml(o.customer)} • Rs.${o.total.toLocaleString()}</div></div>
-                <div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 text-xs font-extrabold">Details</button></div>
+            ? orders.map(o => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 grow min-w-0">
+                    <!-- Column 1: Order ID & Customer Name -->
+                    <div class="min-w-0 flex flex-col justify-center">
+                        <div class="font-mono font-black text-sm text-slate-900 dark:text-white truncate">${escapeHtml(o.orderId)}</div>
+                        <div class="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Name: ${escapeHtml(o.customer)}</div>
+                    </div>
+                    <!-- Column 2: Price & Delivery Address -->
+                    <div class="min-w-0 flex flex-col justify-center">
+                        <div class="font-bold text-sm text-sky-700 dark:text-sky-400">Price :  Rs.${o.total.toLocaleString()}</div>
+                        <div class="text-[12px] font-bold text-slate-800 dark:text-slate-300 truncate mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i>Address :  ${escapeHtml(o.address || 'No address provided')}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                    <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 text-xs font-extrabold">Details</button>
+                </div>
               </div>`).join('')
             : `<div class="text-center py-10 text-slate-400 text-xs">No matching orders.</div>`;
     }
+
 
     function renderOrderDetails(orderId) {
         const order = loadState(STORAGE_KEYS.ORDERS, []).map((o, i) => normalizeOrderRecord(o, i)).find(o => o.orderId === String(orderId));
