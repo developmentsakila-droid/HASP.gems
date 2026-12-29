@@ -503,29 +503,29 @@
                 <h3 class="font-extrabold text-sm uppercase tracking-wider text-gray-900">Summary, Delivery & Status</h3>
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
-                        <span class="text-gray-700">Customer</span>
+                        <span class="text-gray-700 dark:text-slate-400">Customer</span>
                         <span id="detailCustomer" class="font-bold text-slate-900 dark:text-white"></span>
                     </div>
                     <div class="flex justify-between items-center gap-2 py-1.5 border-b border-slate-200/70 dark:border-slate-800">
-                        <span class="text-gray-700">Mobile No</span>
+                        <span class="text-gray-700 dark:text-slate-400">Mobile No</span>
                         <span class="inline-flex items-center gap-1.5 font-mono font-bold text-slate-900 dark:text-white">
                             <i class="fa-solid fa-phone text-green-600 text-xs" aria-hidden="true"></i>
                             <span id="detailMobile"></span>
                         </span>
                     </div>
                     <div class="py-1.5 border-b border-slate-200/70 dark:border-slate-800 space-y-1">
-                    <div class="text-gray-700">Delivery Address</div>
+                    <div class="text-gray-700 dark:text-slate-400">Delivery Address</div>
                     <div class="flex items-start gap-1.5 font-semibold text-slate-900 dark:text-white leading-relaxed">
                         <i class="fa-solid fa-location-dot text-red-600 mt-1 shrink-0" aria-hidden="true"></i>
                         <span id="detailAddress" class="break-words"></span>
                     </div>
                 </div>
                     <div class="flex justify-between py-1.5 border-b border-slate-200/70 dark:border-slate-800">
-                        <span class="text-gray-700">Date Placed</span>
+                        <span class="text-gray-700 dark:text-slate-400">Date Placed</span>
                         <span id="detailDate" class="font-semibold"></span>
                     </div>
                     <div class="flex justify-between py-2">
-                        <span class="text-gray-700 font-bold">Order Total</span>
+                        <span class="text-gray-700 dark:text-slate-400 font-bold">Order Total</span>
                         <span id="detailTotal" class="font-black text-lg text-sky-700"></span>
                     </div>
                 </div>
@@ -540,7 +540,7 @@
             </div>
 
             <div class="lg:col-span-2 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-lg space-y-4">
-                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-800">Items in Order</h3>
+                <h3 class="font-extrabold text-sm uppercase tracking-wider dark:text-slate-400 text-slate-800">Items in Order</h3>
                 <div id="detailItemsContainer" class="space-y-3"></div>
             </div>
         </div>
@@ -561,33 +561,33 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl h-fit space-y-4">
-                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-user-plus text-sky-400"></i> Add New User
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-800 flex items-center gap-2 dark:text-slate-400">
+                    <i class="fa-solid fa-user-plus text-sky-400 "></i> Add New User
                 </h3>
 
                 <form id="adminAddUserForm" onsubmit="handleAdminAddUser(event)" class="space-y-3">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Full Name *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Full Name *</label>
                         <input type="text" id="newUserName" required placeholder="e.g. Kamal Perera" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Username / Email *</label>
                         <input type="text" id="newUserUsername" required placeholder="e.g. kamal@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Mobile Number</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Mobile Number</label>
                         <input type="tel" id="newUserMobile" placeholder="e.g. +94 77 123 4567" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Delivery Address</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Delivery Address</label>
                         <textarea id="newUserAddress" rows="2" placeholder="Street, city, postal code" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500"></textarea>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Password *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Password *</label>
                         <input type="password" id="newUserPassword" required placeholder="Create password" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Role *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Role *</label>
                         <select id="newUserRole" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="customer">Customer</option>
                             <option value="admin">Admin / Seller</option>
@@ -676,7 +676,7 @@
                     <input type="number" id="postPrice" min="1" step="0.01" required placeholder="e.g. 125000" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono font-bold outline-none">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 dark:text-slate-300 uppercase mb-1">Origin</label>
+                    <label class="block text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase mb-1">Origin</label>
                     <input type="text" id="postOrigin" value="Ratnapura, Sri Lanka" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none">
                 </div>
             </div>
@@ -1422,7 +1422,7 @@
                                 ? `${item.material ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">${escapeHtml(item.material)}</span>` : ''}
                                    ${item.gemstone ? `<span class="px-2 py-0.5 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">${escapeHtml(item.gemstone)}</span>` : ''}`
                                 : `<span class="px-2 py-0.5 rounded-lg bg-sky-700/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">${escapeHtml(item.cert)}</span>
-                                   <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(item.origin)}</span>`
+                                   <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200">${escapeHtml(item.origin)}</span>`
                             }
                             ${item.color ? `<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(item.color)}</span>` : ''}
                         </div>
@@ -1498,9 +1498,9 @@
             ? `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Material</div><div class="font-bold mt-0.5">${escapeHtml(item.material || '-')}</div></div>
                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Gemstone</div><div class="font-bold mt-0.5">${escapeHtml(item.gemstone || '-')}</div></div>
                <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Color</div><div class="font-bold mt-0.5">${escapeHtml(item.color || '-')}</div></div>`
-            : `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Origin</div><div class="font-bold mt-0.5">${escapeHtml(item.origin || 'Sri Lanka')}</div></div>
-               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Certification</div><div class="font-bold mt-0.5 text-sky-600">${escapeHtml(item.cert || 'Certified')}</div></div>
-               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase text-slate-700">Treatment</div><div class="font-bold mt-0.5">${escapeHtml(item.treatment || 'Natural')}</div></div>`;
+            : `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] font-bold uppercase dark:text-slate-400 text-slate-700">Origin</div><div class="font-bold mt-0.5">${escapeHtml(item.origin || 'Sri Lanka')}</div></div>
+               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] dark:text-slate-400 font-bold uppercase text-slate-700">Certification</div><div class="font-bold mt-0.5 dark:text-sky-400 text-sky-600">${escapeHtml(item.cert || 'Certified')}</div></div>
+               <div class="col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-[10px] dark:text-slate-400 font-bold uppercase text-slate-700">Treatment</div><div class="font-bold mt-0.5">${escapeHtml(item.treatment || 'Natural')}</div></div>`;
 
         const addBtn = document.getElementById('detailAddCartBtn');
         addBtn.disabled = soldOut;
@@ -2025,7 +2025,7 @@
                 <div class="text-xs font-bold text-sky-700">Rs.${o.totalrs.toLocaleString()} </div>
                 <div class="text-xs text-Black-700">Rs.${escapeHtml(formatOrderDate(o.createdAt))}</div></div>
                 <div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 text-xs font-extrabold">View</button></div>
+                <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 dark:text-sky-600 text-xs font-extrabold">View</button></div>
               </div>`).join('')
             : `<div class="text-center py-10 text-slate-400 text-xs">No orders yet.</div>`;
     }
@@ -2063,7 +2063,7 @@ function renderOrders() {
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-                    <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 text-xs font-extrabold">Details</button>
+                    <button onclick="openOrderDetails('${o.orderId}')" class="px-3 py-1.5 rounded-xl bg-sky-600/15 text-sky-700 dark:text-sky-600 text-xs font-extrabold">Details</button>
                 </div>
               </div>`).join('')
             : `<div class="text-center py-10 text-slate-400 text-xs">No matching orders.</div>`;
