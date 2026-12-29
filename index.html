@@ -518,7 +518,7 @@
                     </div>
                     <div class="flex justify-between py-2">
                         <span class="text-slate-500 font-bold">Order Total</span>
-                        <span id="detailTotal" class="font-mono font-black text-lg text-sky-400"></span>
+                        <span id="detailTotal" class="font-black text-lg text-sky-700"></span>
                     </div>
                 </div>
 
@@ -2071,7 +2071,7 @@ function renderOrders() {
         document.getElementById('detailMobile').textContent = order.mobile || '-';
         document.getElementById('detailAddress').textContent = order.address || '-';
         document.getElementById('detailDate').textContent = formatOrderDate(order.createdAt);
-        document.getElementById('detailTotal').textContent = 'Rs.' + order.total.toLocaleString();
+        document.getElementById('detailTotal').textContent = 'Rs.' + order.totalrs.toLocaleString();
         document.getElementById('detailStatusForm').classList.toggle('hidden', !isAdminUser());
         if (isAdminUser()) {
             document.getElementById('detailStatusSelect').innerHTML = ORDER_STATUSES.map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`).join('');
