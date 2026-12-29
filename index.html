@@ -260,21 +260,21 @@
             <!-- Unified Search + Type + Price + Sort Filters -->
             <section class="relative z-10 w-full glass-card bg-white/15 dark:bg-slate-900/85 border border-slate-500/80 dark:border-slate-800 rounded-2xl p-3 shadow-lg space-y-3 text-slate-800 dark:text-slate-100">
                 <!-- Type Switcher + Total Count -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-white/10">
-                        <button type="button" data-type-filter="ALL" onclick="setItemTypeFilter('ALL')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-gray-800 text-white shadow">
+                        <button type="button" data-type-filter="ALL" onclick="setItemTypeFilter('ALL')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-600 text-white shadow">
                             <i class="fa-solid fa-border-all mr-1"></i> All Items
                         </button>
-                        <button type="button" data-type-filter="gem" onclick="setItemTypeFilter('gem')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10">
+                        <button type="button" data-type-filter="gem" onclick="setItemTypeFilter('gem')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-200 hover:bg-white/10">
                             <i class="fa-solid fa-gem mr-1"></i> Gemstones
                         </button>
-                        <button type="button" data-type-filter="jeweler" onclick="setItemTypeFilter('jeweler')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10">
+                        <button type="button" data-type-filter="jeweler" onclick="setItemTypeFilter('jeweler')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-200 hover:bg-white/10">
                             <i class="fa-solid fa-ring mr-1"></i> Jewelers
                         </button>
                     </div>
-
+                    
                     <div class="bg-slate-950/75 backdrop-blur border border-white/10 rounded-xl px-3.5 py-1.5 flex items-center gap-2 whitespace-nowrap">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed:</span>
+                        <span class="hidden sm:inline text-[11px] font-bold uppercase tracking-wider text-sky-200">Listed:</span>
                         <span id="statTotalItems" class="text-base font-black font-mono tabular-nums text-white leading-none">0</span>
                     </div>
                 </div>
@@ -404,7 +404,7 @@
         </div>
 
         <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
-            <form onsubmit="event.preventDefault(); renderMyOrders();" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <form onsubmit="event.preventDefault(); renderMyOrders();" class="grid grid-cols-3 sm:grid-cols-3 gap-3">
                 <input type="text" id="myOrderSearchInput" oninput="renderMyOrders()" placeholder="Search Order ID, address, status..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                 <select id="myOrderStatusFilter" onchange="renderMyOrders()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
                     <option value="ALL">All Statuses</option>
@@ -416,7 +416,7 @@
                     <option value="Cancelled">Cancelled</option>
                 </select>
                 <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-rotate"></i> Refresh My Orders
+                    <i class="fa-solid fa-rotate"></i> Refresh
                 </button>
             </form>
             <div id="myOrdersListContainer" class="space-y-3"></div>
@@ -455,8 +455,8 @@
             </div>
         </div>
 
-        <div class="glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
-            <form onsubmit="event.preventDefault(); renderOrders();" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class=" glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
+            <form onsubmit="event.preventDefault(); renderOrders();" class="grid grid-cols-3 sm:grid-cols-3 gap-3">
                 <input type="text" id="orderSearchInput" oninput="renderOrders()" placeholder="Search Order ID, customer, mobile, address..." class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                 <select id="orderStatusFilter" onchange="renderOrders()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none">
                     <option value="ALL">All Statuses</option>
@@ -468,7 +468,7 @@
                     <option value="Cancelled">Cancelled</option>
                 </select>
                 <button type="button" onclick="syncFromServer()" class="px-4 py-2.5 btn-gem-primary text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-rotate"></i> Refresh Orders
+                    <i class="fa-solid fa-rotate"></i> Refresh
                 </button>
             </form>
             <div id="ordersListContainer" class="space-y-3"></div>
@@ -553,33 +553,33 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 glass-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl h-fit space-y-4">
-                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-800 flex items-center gap-2">
                     <i class="fa-solid fa-user-plus text-sky-400"></i> Add New User
                 </h3>
 
                 <form id="adminAddUserForm" onsubmit="handleAdminAddUser(event)" class="space-y-3">
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Full Name *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Full Name *</label>
                         <input type="text" id="newUserName" required placeholder="e.g. Kamal Perera" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Username / Email *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email *</label>
                         <input type="text" id="newUserUsername" required placeholder="e.g. kamal@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Mobile Number</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Mobile Number</label>
                         <input type="tel" id="newUserMobile" placeholder="e.g. +94 77 123 4567" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Delivery Address</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Delivery Address</label>
                         <textarea id="newUserAddress" rows="2" placeholder="Street, city, postal code" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500"></textarea>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Password *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Password *</label>
                         <input type="password" id="newUserPassword" required placeholder="Create password" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase mb-1">Role *</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Role *</label>
                         <select id="newUserRole" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="customer">Customer</option>
                             <option value="admin">Admin / Seller</option>
@@ -1403,7 +1403,7 @@
                     </div>
                 </div>
 
-                <div class="p-5 flex flex-col grow justify-between space-y-4">
+                <div class=" p-5 flex flex-col grow justify-between space-y-4">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
                             <h3 onclick="openItemDetails('${item.id}', '${item.itemType}')" class="font-black text-base text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-sky-600 transition">${escapeHtml(item.title)}</h3>
